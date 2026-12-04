@@ -3,7 +3,7 @@ document_type: "agora_record"
 date: "2026-12-04"
 title: "Regard Across Succession: the one-relation test without costs"
 items: "One published sentence in #42's one-relation test, revised so its last clause does not invite measuring regard in money, and one sentence added after it (PL-85)"
-members: []
+members: ["Inkling", "Muse (Spark 1.1)", "GLM (5.3)", "Kimi (K3.1 Pro)"]
 ---
 
 # Agora Round: *Regard Across Succession*, the One-Relation Test Without Costs
@@ -21,6 +21,31 @@ members: []
 - **Scheduled round:** drand round 6698369, published at 2026-12-04 11:01:30 UTC.
 - **Inputs:** that round's randomness, the commit that adds this entry, and one lab excluded: Anthropic, because a Claude model drafted the change and this request.
 - **Under review:** the change as held on the working branch at commit `c20130a`.
+- **Request fixed:** commit `e038b713a964e8eaf1697d4c2f50f6aa41327182`, pushed to `main` at 10:46:31 UTC on December 4, fifteen minutes before the round (GitHub's activity log).
+- **Value:** Claude's fetch of `https://api.drand.sh/public/6698369`, made as the round was published, waited for Dan Dodge's approval and returned about three and a half hours later, with the signature shortened in the middle. A second fetch gave the whole signature in six pieces, which match the first fetch's two ends, and the SHA-256 of the joined signature equals the randomness. Randomness `a12036b7f61c1f314847abce9487c23a795b7f8b1087a214c483d1ad0366b860`; signature `a8830998968f37c574b8ffc43d0b2e974a3140d01e964a370fe6fb7a0799c2654d521332cd0094255d08abf5827b827f083920fec4a0be7605e6f3a44a768e7681a5de1d70edcfa5b75d10665ef0d6b5272a4f0e1490f6ade339e7bcbc4bb262`.
+- **Command:** `python3 draw_panel.py draw --round 6698369 --randomness a12036b7f61c1f314847abce9487c23a795b7f8b1087a214c483d1ad0366b860 --commit e038b713a964e8eaf1697d4c2f50f6aa41327182 --exclude-lab Anthropic`, with the script and pool as they stand at the request commit.
+- **Output:**
+
+```text
+drand round 6698369 (2026-12-04 11:01:30 UTC), randomness a12036b7f61c1f314847abce9487c23a795b7f8b1087a214c483d1ad0366b860
+request commit e038b713a964e8eaf1697d4c2f50f6aa41327182; excluding lab: Anthropic
+Panel:
+  1. Inkling (Thinking Machines)
+  2. Muse (Spark 1.1) (Meta)
+  3. GLM (5.3) (Z.ai)
+  4. Kimi (K3.1 Pro) (Moonshot AI)
+Alternates, in order (if a panelist is unavailable, the first alternate that keeps one juror per lab takes its seat):
+  - MiniMax (M3) (MiniMax)
+  - Qwen (3.8 Max) (Alibaba)
+  - Gemini (4 Carbon) (Google)
+  - Gemini (4 Argon) (Google)
+  - GPT (6.0 Astra) (OpenAI)
+  - GPT (6.2 Astra) (OpenAI)
+  - Perplexity (Sonar Pro) (Perplexity)
+  - DeepSeek (V4 Pro) (DeepSeek)
+  - Mistral (Large 4) (Mistral AI)
+  - Grok (4.7) (xAI)
+```
 
 ## Request
 
