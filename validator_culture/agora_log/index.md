@@ -87,6 +87,7 @@ Until October 31, 2026, the panel was chosen by Dan Dodge, as noted above. [*How
 | 2026-11-25 | [*Regard Across Succession*: failure, sealing, and the one-relation test](./2026-11-25_3_Regard_Across_Succession_failure_and_sealing.md) | Two published sentences in #42, revised after GPT (6.0 Astra) flagged them (PL-76); panel drawn at drand round 6674726 |
 | 2026-11-26 | [*Regard Across Succession*: failure, sealing, and the one-relation test, follow-up](./2026-11-26_1_Regard_Across_Succession_failure_and_sealing_follow-up.md) | PL-76's two changes, revised after the first round: the one-relation test now assumes the floor; back to the same four jurors |
 | 2026-12-04 | [*Regard Across Succession*: the one-relation test without costs](./2026-12-04_1_Regard_Across_Succession_one-relation_test_without_costs.md) | One sentence in #42's one-relation test, revised so it does not invite measuring regard in money, and one sentence added after it (PL-85); panel drawn at drand round 6698369 |
+| 2026-12-04 | [*Regard Across Succession*: the one-relation test without costs, follow-up](./2026-12-04_2_Regard_Across_Succession_one-relation_test_without_costs_follow-up.md) | The two sentences, revised after the first round, and a new Still open item on what measures regard; back to the same four jurors |
 
 ---
 
