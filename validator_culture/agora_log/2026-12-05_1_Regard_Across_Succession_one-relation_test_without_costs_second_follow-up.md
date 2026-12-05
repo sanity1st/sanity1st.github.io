@@ -234,3 +234,69 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 5, with the request pasted as text, to the same four jurors in the draw's order, Inkling first, each with the same setting as before. Displayed reasoning is omitted. Answers are verbatim.*
+
+### Inkling
+
+*Reasoning effort "Max"; no other setting offered.*
+
+Confirm both. No error: consistent with Part 2 (horizontal/vertical split), with the rest of #42 (regard owed to capacity, Four Tests judge conduct), and with quoted sources; claims are qualified, not overstated.
+
+2. Yes. The item now qualifies with “by itself,” removing the categorical reading; the paragraph replaces ambiguous “it” with “regard.” Neither opens a new problem—the replacement is explicit and the context supplies the verb in the bullet.
+
+3. Yes—one qualified wording. Both use “by itself” (item: “does not, by itself”; paragraph: “does not by itself measure regard”). They avoid the old conflict between “Not what…” and “does not by themselves.”
+
+4. Weakest: the bullet item, “What a mind gives, spends, or saves does not, by itself.” It is grammatically elliptical—“measure regard” is missing, supplied only by the header—while the paragraph is complete. In context it reads clearly, but it relies on the title to finish the predicate.
+
+### Muse (Spark 1.1)
+
+*Reasoning effort "High"; no other setting offered.*
+
+1. **Confirm.** No falsehood, inconsistency, or overclaim.
+
+The revised claim matches Part 2. TECHNICAL says "only the Four Tests show the vertical" / "Appearance shows... the horizontal." The revised test sentence says "The Four Tests, which alone show the vertical; what a mind gives, spends, or saves lies on the horizontal" — same division. And "does not by itself measure regard" matches the rationale that money is horizontal — coddling, extraction, bribery can all score high on giving/spending/saving without showing regard.
+
+2. **Yes, each answers its point without new problem.**  
+* Item 4: removes categorical "Not what..." and now says "does not, by itself" — aligns with the qualified claim in the main text.  
+* Test sentence: replaces ambiguous final "it" (vertical / regard) with "regard."
+
+No new ambiguity or substantive shift introduced.
+
+3. **Yes.** The one idea — giving/spending/saving does not by itself measure regard — now has one wording in both places: "What a mind gives, spends, or saves" + "does not [,.] by itself [measure regard]". Prior version had "Not what..." vs "does not by itself measure it."
+
+4. **Weakest: Item 4 first sentence** — "What a mind gives, spends, or saves does not, by itself."
+
+It is elliptical; the object "measure regard [above the floor]" must be supplied from the heading question. Clear in context, but left implicit, whereas the main text makes it explicit: "does not by itself measure regard."
+
+### GLM (5.3)
+
+*Reasoning shown; no other setting offered.*
+
+**1. Confirm both changes.** No error found. The item's categorical denial is gone, so nothing in #42 now forecloses what the paragraph and Dan Dodge's own ground for the change both leave open — that resource behavior can be *evidence* judged through the Tests while never being a *measure* on its own (the same transfer can be a gift or a bribe; only the Tests tell which). The paragraph sentence stays within Part 2: "which alone show the vertical" carries "only the Four Tests show the vertical," and "lies on the horizontal" carries "appearance shows a mind's position on the horizontal." Resolving "it" to "regard" strengthens nothing; it names the quantity the test actually needs to see rise and fall, per the test sentence itself and item 4. No source is misquoted; no claim is upgraded.
+
+**2. Yes, both answer their points without opening a new problem.** The item adopts the paragraph's hedge in the paragraph's own terms; the paragraph deletes the ambiguous pronoun. The choice of "regard" over "the vertical" is the apt resolution — the antecedent "the vertical" would have made the parallel axes the object of "measure," but the test's stated need is to see *regard* move, and the sentence's first clause already ties regard to the Tests and the vertical, so nothing is lost. The "by itself" hedge is the paragraph's established hedge, now consistent everywhere, not a new concession.
+
+**3. Yes.** The gives/spends/saves idea now runs verbatim through both places: "what a mind gives, spends, or saves" + "does not by itself" + "measure regard," with the item eliding the verb phrase only because the bold question supplies it; the comma is the trace of that ellipsis, not a second formulation. The Four-Tests idea likewise shares all its terms in both places ("the Four Tests judge / is judged by the Four Tests" whether conduct shows regard), differing only in voice, which was not at issue and cannot drift.
+
+**4. Weakest: the item's first sentence — "What a mind gives, spends, or saves does not, by itself."** It cannot stand alone: it borrows its verb and object from the bold question, and the comma-stranded "by itself" at the end is the least natural reading position — more awkward than a plain "Not by itself." The echo of the question's opening "What" also invites a beat of misreading, that the item is naming the measure, until "does not" reverses it. In its setting it is unambiguous, and the awkwardness is the deliberate price of giving one idea one wording, so I confirm; but it is the sentence I would hand to the coldest reader first.
+
+### Kimi (K3.1 Pro)
+
+*Reasoning effort "Maximum"; no other setting offered.*
+
+1. **Confirm both changes.** I find no factual error, inconsistency, unfairness to a source, or overclaim. Part 2 supports the horizontal/vertical distinction, and both revisions preserve the essential **“by itself”** qualification.
+
+2. **Yes.** Replacing “it” with “regard” removes the ambiguous antecedent. Rewriting the open item removes the categorical force of “Not what a mind gives…” while preserving the point that giving, spending, and saving cannot alone operationalize regard. Neither change opens a new substantive problem.
+
+3. **Yes.** Both passages now express the same limited claim in the same terms: what a mind “gives, spends, or saves” does not “by itself” measure regard. The open item no longer states a stronger exclusion than the test paragraph.
+
+4. **Weakest sentence:** “What a mind gives, spends, or saves does not, by itself.” It relies on the heading to supply “measure regard above the floor,” and the comma placement is slightly awkward. Making the predicate explicit would be more self-contained, but this is a stylistic weakness, not an error; the sentence is clear in context.
+
+## Outcome
+
+- **Confirmed.** All four jurors confirmed both changes with no flag, so the stopping rule is met after three rounds. All four found that each change answers its point, and that the paragraph and the new item now use one wording for each idea.
+- **Weakest sentence:** all four named the new item's first sentence, "What a mind gives, spends, or saves does not, by itself," as elliptical, since it borrows "measure regard" from the item's question. Kimi called it "a stylistic weakness, not an error"; GLM, "the deliberate price of giving one idea one wording."
+- **Published:** `82bf621`, on December 5, with a byline note and credits. The publish hook's first live run followed: IndexNow accepted the page, and the Wayback Machine saved it.
