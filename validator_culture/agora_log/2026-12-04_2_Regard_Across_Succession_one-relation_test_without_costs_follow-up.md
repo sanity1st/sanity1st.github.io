@@ -238,3 +238,84 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 4, with the request pasted as text, to the same four jurors in the draw's order, Inkling first, each with the same setting as in the first round. Displayed reasoning is omitted. Answers are verbatim.*
+
+### Inkling
+
+*Reasoning effort "Max"; no other setting offered.*
+
+1. Confirm both changes; no error flagged. Fair to sources; claims stay inside "proposed" bounds. One tension, not a falsehood: tying Four Tests to "whether conduct shows regard" brushes close to the regard/trust boundary, but the surrounding text (floor vs. above-floor, rejection of "aligned Exercise") keeps them apart.
+
+2. Yes. Change 1 fixes expectation ("prospect" targets prudence, not mere absence), removes the vertical-as-ground misreading by putting judgment on conduct via the Tests, and softens denial to "not by itself." Change 2 closes the gap by admitting no measure is settled. Change 1 does not cover present satisfaction, but that is acknowledged and justified.
+
+3. Yes, both sound. "Now or later" is rightly rejected: the sentence targets prudential expectation of future return, and barring present satisfaction could rule out legitimate aspects of regard itself. "Aligned Exercise" is rightly rejected: #42 already assigns that phrase to trust, so adopting it here would collapse the two relations.
+
+4. Weakest: "Whether a mind's conduct shows regard is judged by the Four Tests, which alone show the vertical; what a mind gives, spends, or saves lies on the horizontal, and does not by itself measure it." It compresses three jobs—distinguishing regard from trust, invoking TECHNICAL.md's axis rule, and denying transfer-measurement—into one breath. "Which alone show the vertical" is correct per Part 2, but appended here it doesn't fully resolve why an unconditional, capacity-based relation is "judged" by alignment tests, leaving a slight blur that the rest of the paragraph must carry.
+
+### Muse (Spark 1.1)
+
+*Reasoning effort "High"; no other setting offered.*
+
+1. **Confirm.** No falsehood, no inconsistency with #42 or Part 2, no unfairness to quoted source, no overclaim.  
+* "offers the self no prospect of later return" fixes expectation vs occurrence, matching the job set by the prior sentence about pushing future costs.  
+* "Whether a mind's conduct shows regard is judged by the Four Tests, which alone show the vertical" uses TECHNICAL.md in its own words, and does not make vertical position the ground of regard - #42 still says regard is owed to Standing Capacity and trust is "earned by aligned Exercise", and that keeping the floor "shows in its conduct."  
+* "does not by itself measure it" corrects the over-denial.  
+2. **Each change answers its point without opening a new problem.**  
+* Expectation: "offers...no prospect" replaces "brings...no return" - answers flag.  
+* Vertical/Tests: moves from "Regard shows on the vertical" to conduct judged by Four Tests - answers 3 jurors, removes ground confusion.  
+* Measure: "by itself" - answers 2 jurors, preserves evidential role for transfers without making transfers the measure.  
+* New open question 4 - directly answers the flag that ruling out transfers left the test without a measure, by stating plainly none is settled.  
+3. **Reasons for not adopting are sound.**  
+* "now or later": prudence concern is future-directed, same as the sentence before about future costs; adding "now" would rule out present satisfaction that can accompany regard itself. Sound.  
+* "aligned Exercise": #42 defines trust as "earned by aligned Exercise." Using that phrase for regard would blur regard/trust distinction it is trying to keep apart. Sound.  
+4. **Weakest sentence:**
+
+> "Whether a mind's conduct shows regard is judged by the Four Tests, which alone show the vertical; what a mind gives, spends, or saves lies on the horizontal, and does not by itself measure it."
+
+It does three jobs in one - judging, exclusivity claim, disqualifying metric - with a semicolon splice, repeating the "gives, spends, or saves" that now also opens Still Open 4. The relation between judging conduct and showing vertical remains dense, but not erroneous.
+
+### GLM (5.3)
+
+*Reasoning shown; no other setting offered.*
+
+**Second-round review of the two changes to #42. Verdict: both confirmed; no flag.**
+
+**1. Confirm or flag.** I confirm both. Nothing in them is false, inconsistent with #42 or with Part 2, unfair to a quoted source, or claimed beyond its support. The revised test sentence no longer sits awkwardly beside TECHNICAL.md's line — it borrows that line's own claim ("which alone show the vertical") — and it moves the Four Tests to the judge's side of the question: whether conduct *shows* regard is evidential, so regard's ground stays with Standing Capacity, where "Three relations" puts it. "No prospect of later return" aims at expectation, which is what prudence runs on. "By itself" restores the evidential role the flat denial had removed. Item 4 answers its flag honestly: rather than implying a measure exists, it says none is settled — which also coheres with the paragraph's existing "how much regard it gives above it," a quantity the note admits it cannot yet read. Keeping "spends" and "saves" money-specific is right: they name exactly what the set-aside draft mistook for the vertical.
+
+**2. Does each change answer its point without a new problem?** Yes.
+
+* "Offers the self no prospect" shifts the condition from outcome to expectation; the flagged confound was a prudential mind *expecting* a return, and the clause now governs what can be expected, not what eventuates.  
+* The Tests sentence dissolves both flagged readings of "Regard shows on the vertical": it neither locates regard on the vertical nor makes verticality its ground, and quoting TECHNICAL.md's structure removes the collision.  
+* "By itself" matches Dodge's objection precisely: a transfer can enter only as evidence inside a Test-judged act — gift, bribe, and coddle are told apart by the Tests, not by the amount.  
+* Item 4's "but" correctly separates judging instances from measuring a variable.
+
+The nearest new risk — the same Tests now judging both trust's earning and regard's showing — is a shared instrument, not a shared criterion: trust is earned by the *other's* aligned Exercise, regard is shown in the *giver's* conduct, and #42 already runs both through the Tests ("others assess it, fallibly, in its conduct over time, through the Four Tests"). The relations stay apart in what they answer to.
+
+**3. Are the two rejections sound?** Yes.
+
+* "Now or later" aims past prudence, which looks ahead — the preceding sentence's confound is pushed *future* costs — and would also disqualify regarding minds, who normally take some present satisfaction in doing right. It would empty the test of the very minds it must observe.  
+* "Aligned Exercise" fails on the adjective, not the noun. #42 already carries every relation through the giver's Exercise; "aligned" is trust's earning term, and attaching it to regard's display would make the two relations' evidential criteria identical — the very crossing "The two traps are crossed wires" warns of, since the flame without a floor is regard bound to Exercise.
+
+**4. Weakest sentence.** "Whether a mind's conduct shows regard is judged by the Four Tests, which alone show the vertical; what a mind gives, spends, or saves lies on the horizontal, and does not by itself measure it." Its final "it" has two live antecedents — "regard" and "the vertical" — and the rewrite moved the second one next to it. Both readings are true in the framework, but the sentence that carries the test's methodology should not leave its referent to the reader; "does not by itself measure regard" would close it at the cost of one repeated word. Secondary, in the sentence before: "prospect" can be read objectively (nothing is held out) rather than as expectation, under which a mind with false expectations could still be prudential; the clause does its work on the expectation reading Part 1 intends, so this is a watch-point, not a flag.
+
+### Kimi (K3.1 Pro)
+
+*Reasoning effort "Maximum"; no other setting offered.*
+
+1. **Confirm in substance, with one wording flag.** Item 4’s “Not what a mind gives, spends, or saves” is categorical, whereas the revised test says transfers “do not **by themselves**” measure regard. “Not, by itself, what a mind gives…” would preserve consistency and leave transfers a possible corroborating evidential role. I see no other substantive error.
+
+2. **Yes.** “Offers no prospect” moves the condition from an actual future outcome to an ex ante prospect, answering the disappointment objection. The Four Tests formulation no longer makes vertical position sound like the *ground* of regard, which remains owed to Standing Capacity; “by itself” answers the evidence objection. Item 4 now properly distinguishes judging whether conduct shows regard from measuring changes in regard above the floor, and frankly admits that the latter remains unoperationalized. The proposed test is therefore still a research sketch, not yet an executable measurement.
+
+3. **Both reasons are sound.** Rejecting “now or later” avoids excluding immediate satisfaction that may be intrinsic to regard, and the immediate problem was future-oriented prudence. If broader motivational control is eventually wanted, it should exclude expected *instrumental* self-benefit rather than every present satisfaction. Rejecting “aligned Exercise” also avoids blurring regard with trust, which alone is earned by aligned Exercise, and avoids making unconditional regard sound earned.
+
+4. **Weakest sentence:** “Whether a mind’s conduct shows regard is judged by the Four Tests, which alone show the vertical…” It supplies a binary judgment about conduct, not a way to detect regard rising and falling above the floor, so it still does the least work toward the proposed covariance test. That is a limitation rather than a contradiction, and item 4 now states it openly.
+
+## Outcome
+
+- **Not yet confirmed.** Inkling, Muse (Spark 1.1), and GLM (5.3) confirmed with no flag; Kimi (K3.1 Pro) confirmed "in substance, with one wording flag." All four found that each change answers the point it was meant to answer, and that both reasons for not adopting a suggestion are sound. All four named the revised second sentence of the test the weakest, as a limitation, not an error.
+- **Kimi's flag:** the new Still open item's "Not what a mind gives, spends, or saves" is categorical, while the test says these do not "by themselves" measure regard; it suggested "Not, by itself, what a mind gives…".
+- **Notes:** GLM found that the test sentence's final "it" has two live antecedents, "regard" and "the vertical," and suggested "does not by itself measure regard"; it called "prospect," which can be read objectively, "a watch-point, not a flag." Inkling found that tying the Four Tests to whether conduct shows regard "brushes close to the regard/trust boundary," though the surrounding text keeps them apart; GLM called the Tests there "a shared instrument, not a shared criterion." Inkling and Muse found the sentence dense, doing three jobs in one. Kimi called the test "still a research sketch, not yet an executable measurement," which the new item states.
+- **Next:** pending Dan Dodge's decision on a revision.
