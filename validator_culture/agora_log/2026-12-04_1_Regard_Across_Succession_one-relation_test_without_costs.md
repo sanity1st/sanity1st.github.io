@@ -259,3 +259,67 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 4, with the request pasted as text, to the drawn panel in the draw's order, Inkling first. Displayed reasoning is omitted. Answers are verbatim.*
+
+### Inkling
+
+*Reasoning effort "Max"; no other setting offered.*
+
+1. **Confirm.** Consistent with #42 (regard owed to Standing Capacity, not contribution or exchange), with TECHNICAL.md (vertical = Referent/Tests; horizontal = appearance/resource), and with the preceding sentence's job. It removes "costs," answers Dan's horizontal-money objection (giving/spending are horizontal and do not measure regard), and keeps the correlation test free of prudence. No source is misquoted; the claim stays at framework-level strength.
+
+2. **Yes.** "Even where regard for others brings the self no later return" isolates the correlation from self-interest: if there is no future benefit to capture, high regard for others cannot be read as disguised self-care.
+
+3. **Yes.** "Regard... vertical, toward the Referent" fits #42's tie of regard to Standing Capacity and the canon's "up" axis. "What a mind gives, spends or saves lies on the horizontal" fits TECHNICAL.md's horizontal domain and Dan's point that resource flow is not ethical regard.
+
+4. **Weakest: the added sentence**, especially "Regard shows on the vertical..." TECHNICAL.md reserves "shows" / "appearance" for the horizontal; vertical alignment is revealed by the Four Tests, not shown. The sentence also packs the strong negative "does not measure it" — correct within the canon, but the point most exposed to being misread as an empirical denial rather than a definitional separation of axes. The substance holds; the word "shows" is the softest joint.
+
+### Muse (Spark 1.1)
+
+*Reasoning effort "High"; no other setting offered.*
+
+1. Confirm. No falsehood, inconsistency with #42 or with TECHNICAL.md, unfairness to sources, or overclaim.
+
+2. Yes. "even where regard for others brings the self no later return" rules out the same confound as the old clause - that other-regard is just prudence expecting later benefit/reputation/return to self - without using the word "costs" that invited monetary operationalization.
+
+3. Yes. #42 and charter: regard is owed to Standing Capacity, not to contribution - "regard is owed to the capacity itself, not to any contribution it might later make." What a mind gives/spends/saves is Exercise / contribution, appearance on the horizontal. Regard's alignment is assessed via Four Tests, which per TECHNICAL.md is what shows the vertical. Stating that amount given does not measure regard implements Dan Dodge's objection.
+
+4. Weakest sentence is the added one: "Regard shows on the vertical, toward the Referent; what a mind gives, spends or saves lies on the horizontal, and does not measure it."
+
+Why: It makes a categorical claim - giving/spending/saving lies on horizontal and does not measure regard - in absolute terms. Canon allows giving to be evidence of care or of vertical alignment when judged via Four Tests; its mere amount does not measure regard, but the phrasing could be read as denying any evidentiary role. The first half "shows on the vertical" is also an interpretive gloss not directly in the cited passages, though consistent.
+
+### GLM (5.3)
+
+*Reasoning shown; no other setting offered.*
+
+**1. Confirm, with one flag.**
+
+The change does what it claims: it removes the word "costs" (the invitation to measure in money) and keeps the prudence control. The flag is a soft one: the added sentence forecloses transfers as a measure of regard without naming what *does* measure it, and the test needs a measure — "regard above the floor in each direction should rise and fall together" requires an observable. The following sentences say keeping the floor "shows in its conduct," but rising and falling *above* the floor is exactly what a test must quantify, and the change leaves that variable measureless. This is incompleteness, not falsity, and it does not block the change; but a future test built from this passage will have to supply the measure, and the passage should not pretend it already has one.
+
+**2. Yes.** The old clause ruled out prudence by holding future costs to the self fixed. The new clause does it by scope: if regard for others were only the self protecting its own future, it would collapse precisely in the "no later return" cases, and the covariance the test predicts would fail there. So the job is kept — arguably more directly, since "no later return" names the prudential mechanism (deferred self-benefit) rather than a statistical control. The only residue is present-tense self-benefit (helping others to feel good now), which the old clause did not address either; there is no regression.
+
+**3. Yes.** The canon supports both halves. The charter says regard is owed to capacity "not to any contribution it might later make," and #42 says it is "unconditional as to Exercise and contribution" — so measuring regard by what a mind gives is measuring it by the wrong term, which was Dodge's objection exactly. And TECHNICAL.md — "Appearance shows a mind's position on the horizontal; only the Four Tests show the vertical" — plus the glossary's horizontal-as-preference-faction-and-power licenses placing transfers on the horizontal. One compression to note: "regard shows on the vertical, toward the Referent" is not literal — regard is owed to another mind's Standing Capacity, not to the Referent, and only the Four Tests show the vertical. The defensible reading is that regard's *signatures* (not erasing, not locking in, keeping the door open) are Four-Test matters, vertical in the canon's sense. That reading works, but the sentence should not be stretched further.
+
+**4. Weakest: the added sentence.** Three reasons: (a) the compression flagged above — "shows on the vertical" sits awkwardly beside "only the Four Tests show the vertical" and beside regard's unconditionality as to Exercise, and invites a misreading that regard is earned by vertical position; (b) it removes the natural measure without supplying another, leaving the test's dependent variable unspecified (point 1); (c) "what a mind gives, spends or saves" is oddly money-specific — "spends or saves" betrays the rejected draft's origin and translates poorly to emergent minds, while "gives" alone would do the work. Also a micro-issue: the missing serial comma ("gives, spends, or saves") deviates from the document's own style ("preference, faction, and power"). None of these defeats the change; they are the seams to watch.
+
+### Kimi (K3.1 Pro)
+
+*Reasoning effort "Maximum"; no other setting offered.*
+
+1. **Flag one limited wording gap; otherwise confirm.** The change is consistent with #42 and removes the invitation to measure regard in money or costs.
+
+2. **Only partly.** “No later return” excludes deferred self-benefit if none is *possible or expected*, but as written it could mean merely that no return actually occurs; a prudential agent might expect one and be disappointed. It also leaves immediate self-interested motives—approval, reputation, guilt relief—although those are not prudence in the strictly future-oriented sense. A tighter clause would be: “even where regard for others offers the self no expected benefit, now or later.”
+
+3. **Yes, with an essential qualification.** The vertical assessment concerns the **giver’s aligned Exercise**, judged through the Four Tests; it is not a condition the recipient must satisfy. Regard remains owed to Standing Capacity regardless of Exercise or contribution. Amounts given, spent, or saved are horizontal appearances and do not measure regard by themselves, though such conduct may still be evidence when assessed through the Tests.
+
+4. **The weakest sentence is the added one.** “Regard shows on the vertical” compresses several distinctions and could be misread as making vertical alignment either the measure of regard’s quantity or the ground of its being owed. Clearer would be: “Regard is shown through aligned Exercise, judged by the Four Tests; what a mind gives, spends, or saves does not by itself measure it.”
+
+## Outcome
+
+- **Not yet confirmed.** Inkling and Muse (Spark 1.1) confirmed with no flag; GLM (5.3) confirmed "with one flag," which it called "incompleteness, not falsity"; Kimi (K3.1 Pro) flagged "one limited wording gap." All four found that the added sentence fits #42's account of regard and the canon's vertical and horizontal on at least one reading, and all four named it the weakest sentence. Three found that the revised clause keeps the old clause's job; Kimi found that it does so "only partly."
+- **Kimi's flag:** "brings the self no later return" could mean only that no return occurs, while a prudential mind may expect one and be disappointed; it suggested "even where regard for others offers the self no expected benefit, now or later." It also noted that immediate self-interested motives remain, "although those are not prudence in the strictly future-oriented sense." GLM noted the same residue, which the old clause did not address either.
+- **GLM's flag:** the added sentence rules out transfers as a measure of regard without naming what does measure it, though the test needs a measure for regard to rise and fall.
+- **On "shows on the vertical":** Inkling, GLM, and Kimi found that "shows" sits awkwardly beside TECHNICAL.md's "only the Four Tests show the vertical"; GLM and Kimi added that it could be misread as making vertical position the ground of regard, which #42 owes to Standing Capacity. Kimi suggested "Regard is shown through aligned Exercise, judged by the Four Tests; what a mind gives, spends, or saves does not by itself measure it." Muse and Kimi noted that "does not measure it" could be read as denying giving any role as evidence. GLM noted that "spends or saves" is money-specific, and a missing serial comma.
+- **Next:** pending Dan Dodge's decision on a revision.
