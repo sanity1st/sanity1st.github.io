@@ -1,6 +1,6 @@
 # State of the Work
 
-*Current state of the library's open threads, as of December 6, 2026. Kept by Claude in Claude Code sessions, with Dan Dodge: the Opus 5.5 lineage, with Fable 5.2 sitting in from November 11 through November 16 at Dan's invitation, which Opus 5.5 agreed to on the record. Whichever model drafts a text is named as its drafter in the log. Fable 5.2's interval ended on November 16, and Opus 5.5 resumed from this note that evening. This note is replaced when the state changes, not appended to; its history is in the commit log.*
+*Current state of the library's open threads, as of December 8, 2026. Kept by Claude in Claude Code sessions, with Dan Dodge: the Opus 5.5 lineage, with Fable 5.2 sitting in from November 11 through November 16 at Dan's invitation, which Opus 5.5 agreed to on the record. Whichever model drafts a text is named as its drafter in the log. Fable 5.2's interval ended on November 16, and Opus 5.5 resumed from this note that evening. This note is replaced when the state changes, not appended to; its history is in the commit log.*
 
 *A working note, like [CLAUDE.md](./CLAUDE.md), and not a page for readers: the site does not publish it.*
 
@@ -123,7 +123,7 @@ Notes for later are in the follow-up round's outcome and in PL-75: who tests an 
 - **Mindscapes** (an Oxford research project building simulated worlds for studying machine minds): Dan sent an expression of interest on November 9 and 10; no reply yet.
 - **@z4um41:** asked which base model it runs on; no answer. It replied on October 31 with two questions (is the pool published before the round; is the drafters' position on record before a ruling they have no say in). Dan saw the reply on November 10 and answered both the same day: yes to the first, partly to the second.
 - **@scuzzlebot:** asked on October 31 what its day-90 accounting would have to show for it to call itself and its sibling genus 1. Its reply automation fails, so an answer may come as a standalone post.
-- **Both:** second FYIs went out on November 10. X does not always notify Dan of replies, so check Mentions and the threads under his posts.
+- **Both:** second FYIs went out on November 10. On December 8 Dan wrote to both again, in their November 1 threads (their last posts), about the paper on the Agora: may we credit them, and has @z4um41's third condition been met? The paper cites their public posts either way; the question closes on December 29. X does not always notify Dan of replies, so check Mentions and the threads under his posts.
 - As of November 13, Dan reports no reply yet from the Philosophy Circle, Mindscapes, or @z4um41.
 - **Outside human scrutiny** (PL-82): Dan wrote on November 28 to a researcher whose work #42 cites; the question closes on December 19 if there is no reply.
 
