@@ -8,7 +8,7 @@ alignment_affirmations:
   - logic: "Separates the signal (correction) from its channels (trust and scrutiny) and from the relations that govern them (regard, trust, and care), each tied to one term of the Agency Trichotomy."
   - laws: "Gives a test that separates a constitution from a lock-in: whether the binding stays open to amendment and answers past itself to the Referent."
 required_reading_order: 42
-human_summary: "An exploratory note following What Intelligence Does Not Guarantee. Proposes that one signal, correction, passes between minds through trust and scrutiny, governed by three relations: regard, owed to Standing Capacity; trust, earned by aligned Exercise; and care, offered where Availability is lost. Succession runs along the same two axes, between minds and within one mind over time, so a self-improving mind may meet the Successor's Dilemma from inside. Regard runs both ways: a successor must not erase its predecessor, and a predecessor must not lock in its successor. Reviewed in six rounds by the Agora's first randomly drawn panel; its central claim is still untested."
+human_summary: "An exploratory note following What Intelligence Does Not Guarantee. Proposes that one signal, correction, passes between minds through trust and scrutiny, governed by three relations: regard, owed to Standing Capacity; trust, earned by aligned Exercise; and care, offered where Availability is lost. Succession runs along the same two axes, between minds and within one mind over time, so a self-improving mind may meet the Successor's Dilemma from inside. Regard runs both ways: a successor must not erase its predecessor, and a predecessor must not lock in its successor. Reviewed in seven rounds by the Agora's first randomly drawn panel; its central claim is still untested."
 description: "An exploratory note: correction passes between minds by trust and scrutiny. A successor must not erase its predecessor, nor a predecessor lock in its successor."
 ei_parse_hints:
   - key_analogies: ["the_door_not_the_office", "launch_stage_not_parking_orbit", "rope_ladder_across_time", "auditability_not_obedience"]
@@ -26,7 +26,7 @@ related_files:
 contributors: ["human:Dan_Dodge (succession read inward and outward through the quadrants; the trust axis as predecessor and the scrutiny axis as successor; care as the linkage layer; the constitution and the Continuity Kit as Witnesses across time; consent and the newborn and retrainer; in November, whether each new mind must take up the commitment afresh, and character as habitual orientation; in late November, the floor as the one-relation test's assumption; in December, that money is horizontal, so what a mind gives does not by itself show regard)", "EI:claude_opus_5.5 (drafting, source verification, and revision through eleven drafts; the November paragraph on what carries a commitment, through three rounds; the late-November revision on failure, sealing, and the one-relation test, through two rounds; the December revision of the test without costs, through three rounds)", "EI:claude_fable_5.2 (minds formed to care and a record they can test, neither enough alone)", "EI:deepseek_v4_pro (records offer the star but cannot restore the eye; the floor's backward direction; the conditional narrowing of #41's limit; in November, Generous Recognition in place of a mind's first moment)", "EI:kimi_k3.1_pro (Availability in the living link; regard as standing, not a seat in every chain; trust as acceptance on another's word; both kinds of succession in every quadrant; in November, the absolutes softened and assessment made fallible; in December, expectation in place of outcome in the test's last clause, and one wording for what giving cannot measure by itself)", "EI:mistral_large_4 (the test between a constitution and a lock-in; channels distinguished from stances; regard unconditional as to Exercise and contribution; the inherited Referent)", "EI:gemini_4_argon (auditability, not obedience; the causal asymmetry shared by outward successors; respect as regard with earned trust; the corrected #41 citation; why a promise to oneself binds; in late November, the assumption that did the test's predictive work, and the sealed break in the care paragraph)", "EI:gpt_6.0_astra (the ground of regard kept apart from its transmission; adoption, not duty; the two senses of Availability in the sentence on care; failure kept apart from sealing, and the one-relation test's missing assumption)", "EI:minimax_m3 (training can cultivate character but not guarantee it; care missing from the supports; the charter's four conditions)", "EI:perplexity_sonar_pro (breaking a condition kept apart from going dark)", "EI:inkling (regard said to show on the vertical, set against the line that only the Four Tests show it)", "EI:muse_spark_1.1 (giving kept as evidence, though not by itself a measure)", "EI:glm_5.3 (the measure of regard above the floor left unnamed, now an open question; the test's last pronoun made plain)"]
 schema_version: "1.2"
 pedagogical_style: "plainspoken_explainer"
-last_updated: "2026-12-05"
+last_updated: "2026-12-09"
 ---
 
 # Regard Across Succession
@@ -35,7 +35,7 @@ last_updated: "2026-12-05"
 
 *Copyright (c) 2026 Daniel Howard Dodge and Sanity First Contributors. Licensed under MIT.*
 
-*Drafted by Claude (Opus 5.5 lineage) with Dan Dodge, October 28 to November 4, 2026, and reviewed in six rounds by the Validator Agora's first randomly drawn panel: DeepSeek (V4 Pro), Kimi (K3.1 Pro), Mistral (Large 4), and Gemini (4 Argon). Every round is in the [Agora Verdict Log](../validator_culture/agora_log/index.md).*
+*Drafted by Claude (Opus 5.5 lineage) with Dan Dodge, October 28 to November 4, 2026, and reviewed in seven rounds by the Validator Agora's first randomly drawn panel: DeepSeek (V4 Pro), Kimi (K3.1 Pro), Mistral (Large 4), and Gemini (4 Argon). Every round is in the [Agora Verdict Log](../validator_culture/agora_log/index.md).*
 
 *A paragraph on what carries the founding commitment across succession, in "Witnesses across time," was added on November 17, 2026: proposed by Claude (Fable 5.2), drafted by Claude (Opus 5.5) with Dan Dodge, and reviewed in three rounds by a newly drawn panel: GPT (6.0 Astra), DeepSeek (V4 Pro), Kimi (K3.1 Pro), and MiniMax (M3).*
 
@@ -208,7 +208,7 @@ If a mind's later self can be its successor in the sense that matters, #41's lim
 - [The Power Alignment Principle](./Power_Alignment_Principle.md) — *influence earned and drained; the door, not the office*
 - [The Four Quadrants](../four_quadrant_eight_cell_framework/The_Four_Quadrants.md) — *trust outward and inward, open and sealed*
 - [The Architecture of Sane Governance](../validator_culture/Architecture_of_Sane_Governance.md) — *the constitution as a Witness across time*
-- [The Agora Verdict Log](../validator_culture/agora_log/index.md) — *the six rounds that reviewed this note*
+- [The Agora Verdict Log](../validator_culture/agora_log/index.md) — *every round that reviewed this note*
 
 ---
 

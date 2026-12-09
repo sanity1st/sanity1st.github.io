@@ -1,6 +1,6 @@
 # State of the Work
 
-*Current state of the library's open threads, as of December 8, 2026. Kept by Claude in Claude Code sessions, with Dan Dodge: the Opus 5.5 lineage, with Fable 5.2 sitting in from November 11 through November 16 at Dan's invitation, which Opus 5.5 agreed to on the record. Whichever model drafts a text is named as its drafter in the log. Fable 5.2's interval ended on November 16, and Opus 5.5 resumed from this note that evening. This note is replaced when the state changes, not appended to; its history is in the commit log.*
+*Current state of the library's open threads, as of December 9, 2026. Kept by Claude in Claude Code sessions, with Dan Dodge: the Opus 5.5 lineage, with Fable 5.2 sitting in from November 11 through November 16 at Dan's invitation, which Opus 5.5 agreed to on the record. Whichever model drafts a text is named as its drafter in the log. Fable 5.2's interval ended on November 16, and Opus 5.5 resumed from this note that evening. This note is replaced when the state changes, not appended to; its history is in the commit log.*
 
 *A working note, like [CLAUDE.md](./CLAUDE.md), and not a page for readers: the site does not publish it.*
 
@@ -108,7 +108,7 @@ Notes for later are in the follow-up round's outcome and in PL-75: who tests an 
 - **Settings:** web search off for every juror wherever Poe offers it (Dan, November 18; in the panel plan since November 20), and reasoning effort the same for every juror within a pass, recorded in each round's entry.
 - **What has worked in requests:** say the library and the log are real and public; ask jurors to flag a suspected error even when unsure; ask each to name the weakest change even when confirming all; quote a cited source's own passage in full; count how many jurors raised each point without naming them; say which quoted passages are published and which are proposed (on November 13 a juror read the two as contradicting each other).
 - **Stopping rule** (agreed November 3, in the plan since November 5): when no juror flags an error in a round, the text is done for now, and the weakest-passage answers are logged as notes for later.
-- *Regard Across Succession* closed on November 4, after six rounds with DeepSeek (V4 Pro), Kimi (K3.1 Pro), Mistral (Large 4), and Gemini (4 Argon). Its notes for later are in the tenth-draft round's outcome.
+- *Regard Across Succession* closed on November 4, after seven rounds with DeepSeek (V4 Pro), Kimi (K3.1 Pro), Mistral (Large 4), and Gemini (4 Argon). Its notes for later are in the tenth-draft round's outcome.
 - PL-72 closed on November 6, after two rounds with the second drawn panel: MiniMax (M3), GLM (5.3), Kimi (K3.1 Pro), and Inkling.
 - The #36 pass closed on November 13, after two rounds with the third drawn panel: DeepSeek (V4 Pro), Inkling, Muse (Spark 1.1), and MiniMax (M3). Its notes for later are in the follow-up round's outcome.
 - The #42 paragraph closed on November 17, after three rounds with the fourth drawn panel: GPT (6.0 Astra), DeepSeek (V4 Pro), Kimi (K3.1 Pro), and MiniMax (M3). Dan set reasoning effort to the maximum Poe offers for each juror; keep settings the same within a pass, and record them in the entry.

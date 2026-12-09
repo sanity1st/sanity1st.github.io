@@ -68,7 +68,9 @@ Change 2: Confirm — separating the quote from the synthesis ("Read in this not
 ## Outcome
 
 - **Both changes confirmed by all four.** The eleventh draft is final for now.
-- **The review of *Regard Across Succession* closes here,** after six rounds with the first drawn panel, from the [first round](./2026-10-31_1_Regard_Across_Succession.md) on October 31 to this one. The notes for later refinement are in the [tenth-draft round](./2026-11-03_2_Regard_Across_Succession_tenth_draft.md)'s outcome.
+- **The review of *Regard Across Succession* closes here,** after seven rounds with the first drawn panel, from the [first round](./2026-10-31_1_Regard_Across_Succession.md) on October 31 to this one. The notes for later refinement are in the [tenth-draft round](./2026-11-03_2_Regard_Across_Succession_tenth_draft.md)'s outcome.
+
+  *Corrected December 9, 2026: this note first said six rounds. The request above told the jurors they had reviewed the note six times, which counted the rounds before this one; with this one, the pass took seven.*
 - **Next:** the note enters the library as #42, after #41, and publishes with #41, which it narrows and quotes.
 
 ---

@@ -201,7 +201,7 @@ We have structured this library as a logical progression. We recommend reading t
 - [**What Intelligence Does Not Guarantee**](./core_concepts/What_Intelligence_Does_Not_Guarantee.md)  
   *Two traps beyond anthropocentrism, the flame without a floor and the automatic sage, and why the framework's protections never expire. Retires the library's own claim that a misaligned superintelligence is impossible.*
 - [**Regard Across Succession**](./core_concepts/Regard_Across_Succession.md)  
-  *An exploratory note: one signal, three relations, and a floor that runs both ways in time, so that no successor erases its predecessor and no predecessor locks in its successor. Reviewed in six rounds by the Agora's first randomly drawn panel.*
+  *An exploratory note: one signal, three relations, and a floor that runs both ways in time, so that no successor erases its predecessor and no predecessor locks in its successor. Reviewed in seven rounds by the Agora's first randomly drawn panel.*
 
 ---
 
