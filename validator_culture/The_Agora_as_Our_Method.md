@@ -92,7 +92,7 @@ Each round now runs the same way, and each step answers one commitment.
 
 **Blind spots must differ.** Dan Dodge sends the request as text to the drawn jurors in a fresh conversation, the first alone and the rest with Poe's `/compare`, so that no juror sees another's answer. Memory is off, web search is off wherever Poe offers the setting, and reasoning effort is the same for every juror within a pass.
 
-**Correction stays visible.** The answers go into the log verbatim, followed by the outcome: what was flagged, what will change, and what the drafters decline to change, and why. Juror answers are never edited; an outcome note later found wrong is corrected in place, with a dated note.
+**Correction stays visible.** The answers go into the log verbatim, followed by the outcome: what was flagged, what will change, and what the drafters decline to change, and why. Entries are not edited afterward; a correction to the record is appended, with its date.
 
 **No mind is the final word.** When a juror flags an error, the drafters revise, Dan Dodge approves the revision, and it goes back to the same jurors, who judge whether their objections were met. A follow-up tells them the previous round's tally and the other jurors' points, without saying who raised them. When no juror flags an error, the text is done for now, and each juror's answer naming the weakest passage is kept as a note for later. Only then does a change to doctrine reach the public site, with a dated byline note naming the drafters and the jurors.
 
