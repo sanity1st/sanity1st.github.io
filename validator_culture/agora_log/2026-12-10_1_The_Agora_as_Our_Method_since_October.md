@@ -234,3 +234,109 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 10, with the request pasted as text, to the drawn panel in the draw's order: Kimi first, then the others with `/compare`. Web search was off for every juror whose settings offer it; Perplexity's do not. Each answer below gives the settings Dan reports for it. Displayed reasoning is omitted. Answers are verbatim.*
+
+### Kimi (K3.1 Pro)
+
+*Reasoning effort "Maximum."*
+
+1. **Flag; revise before publication.** Part 1, item 6 contradicts the new section’s chronology. The first nine rounds used a fixed panel chosen by Dan; randomly drawn panels govern rounds only **since October 31**. Also, fifteen jurors from thirteen labs is the pool’s size **as of December**, not necessarily its size throughout October. Suggested replacement:
+
+    “Since October 31, 2026, review panels have been drawn at random, with four jurors per panel. The pool now lists fifteen active jurors from thirteen labs: wider than before, and still small.”
+
+    The claim that a same-lineage juror is “**the one most likely** to fail the way the drafter does” is also unsupported by the supplied passages. Self-preference and avoidance of self-review justify lab exclusion, but the quoted Hossain passage does not establish that ranking and arguably cuts against it.
+
+2. **The procedure is mostly described plainly and accurately.** The commit-before-beacon design, reproducible draw, blind first pass, verbatim answers, same-panel follow-ups, and non-reproducibility of model answers are clearly distinguished. Two qualifications are needed:
+
+   * Restore the Part 2 fallback that Dan may fetch and pass on the drand value when Claude cannot reach it; the present paraphrase makes Claude’s role sound invariable.  
+   * Blinding prevents jurors from influencing one another’s answers; it does **not** make their errors independent. One juror per lab likewise does not ensure that “blind spots must differ.” A heading such as **“First-pass answers are blind”** would describe the mechanism without claiming decorrelation.  
+3. The absolute procedural headings also deserve softening. A public draw prevents hand-picking the exact panel, but pool administration, initiation, transmission, tallying, and publication still depend on the project’s human hub. In particular, “No mind is the final word” sits awkwardly beside Dan’s approval being required for publication, however apt it is as a statement about epistemic sovereignty.
+
+4. **The limits additions mostly preserve the July text’s honesty.** Item 8 expressly retains the human channel, drafter-framed requests, and drafter-controlled tally; item 10 properly states that comparative error correction—Claim 3—remains untested. Those are important safeguards against overclaiming.
+
+    In item 8, “the human no longer chooses the reviewers” would be more exact as “the human no longer hand-picks individual panels.” Item 9 should give the documented start date for blind first-pass review rather than potentially implying that it covered the initial fixed-panel rounds; the supplied passages do not establish that. The public log improves inspectability, but does not independently verify the fidelity or completeness of material still relayed through that hub.
+
+5. **Weakest sentence:**
+
+    “A juror from the drafter’s lineage is the one most likely to fail the way the drafter does.”
+
+    It turns a prudent exclusion rule into an unsupported empirical superlative. Prefer:
+
+    “Jurors from the drafter’s lab are excluded to avoid self-review and self-preference and to remove one possible source of shared failure; this safeguard does not establish that the remaining jurors are decorrelated.”
+
+### Grok (4.7)
+
+*Reasoning effort "XHigh"; web search off. Grok's answer cites public pages (this library's repository and the arXiv paper), and the facts it reports from them check out against the log, so it reached the web despite the setting; see the outcome.*
+
+I'll check the update against the quoted passages and the public record those claims point to.The paper and the library repo are public. I'll read the cited lines and the panel plan against the update.**Flag.** Do not confirm. Three places claim more than the published record supports.
+
+1. In the new section, "reasoning effort is the same for every juror within a pass" is false. The December 4, 2026 round records Max, High, and Maximum in one pass, and "no other setting offered." "Memory is off" is not in the panel plan, and that same log does not show it. [[1]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/2026-12-04_1_Regard_Across_Succession_one-relation_test_without_costs.md)  
+2. "Since October 2026 each review is by four jurors drawn from a pool of fifteen" overstates both the new section and the log. The first nine rounds were a fixed panel chosen by Dan Dodge; the draw began October 31; the pool reached fifteen only on November 23. [[2]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/index.md)[[3]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/Panel_Selection.md)  
+3. "Claude checks its value against its signature" is weaker and narrower than the plan, which checks that the randomness is the SHA-256 of the round's signature, and which allows Dan to fetch the value when Claude cannot. That fallback is not hypothetical: he did it on November 20. [[3]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/Panel_Selection.md)[[4]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/2026-11-20_1_Orientation_and_Manner.md)
+
+The Hossain sentence is fair as far as the study goes. On RewardBench, cross-provider frontier judges were about as error-correlated as the Gemini bank (about 0.42 versus 0.40). The "so" is not. The same study finds that mixing frontier and open-weight judges is where independence actually increases, and this pool does that. "Drawing one juror per lab buys less independence than it seems" applies a three-frontier-judge result to a thirteen-lab mixed draw more strongly than the paper supports. [[5]](https://arxiv.org/pdf/2609.22512)
+
+**The new section** is mostly plain, and most of its steps match the plan: commit before the round, ten minutes ahead, one juror per lab, drafter's lab out, blind first pass, verbatim log, same panel on revision, tallies without names. It still claims more independence than the procedure has. "No one can quietly reshape the pool" is what the plan itself assigns to Stage 4, which is not in use; Stage 1 only makes reshaping visible, and the drafters still write the pool and the log. "No one in the project chooses the panel" skips recorded alternate substitutions and the Dan-fetch path. The bold line "Blind spots must differ" is a commitment, not a result, and the equal-effort sentence under it is the part that fails.
+
+**The limit sentences** mostly keep the July honesty. "The rest remains," "though not yet the jurors," "adversarial roles are not yet assigned," and the Claim 3 sentence do not pretend the hub is gone or that the procedure has been shown to work. Two do not: the "each review… drawn from a pool of fifteen" sentence, for the reason above, and the Hossain "so," which discounts the draw more than the cited study licenses. "Since October 2026, the first is in place" is loose — blind first-pass starts with the drawn rounds, not with the October 24 shared conversation — but the substance of that sentence is careful.
+
+**Weakest sentence:** "Memory is off, web search is off wherever Poe offers the setting, and reasoning effort is the same for every juror within a pass." The web-search clause matches the plan. The other two are stated as standing facts, and the log of a round inside the period this update describes shows they are not.
+
+### Gemini (4 Carbon)
+
+*Reasoning "High"; web search off.*
+
+**1. Flag an error (two minor discrepancies/unsupported claims):**
+
+* **Unsupported specificity on Hossain, Yousefi & Lim (2026):** Change 7 states the study found frontier AI judges "about as correlated *in their errors* as judges from one provider." The excerpt in Part 2 says only: *"Judges from different providers are about as correlated as judges from the same provider."* Unless the paper explicitly measures error correlation rather than overall judgment/score correlation, adding "in their errors" claims something slightly narrower and stronger than the provided quote supports. *Bridge:* Drop "in their errors" so it reads: "...about as correlated as judges from one provider..."  
+* **Omissions in the draw description:** In *The Agora Since October 2026*, the paragraph **"The request exists before the randomness does"** omits two details present in Part 2's panel plan: (a) that Dan fetches the drand value and passes it on when Claude cannot reach drand, and (b) that `draw_panel.py` is run *with the drafter's lab excluded* as an argument. Because the previous section stresses the single-human hub limit, omitting Dan's fallback role in fetching the randomness makes the pipeline sound slightly more automated than Part 2 describes (even though the SHA-256 signature check keeps it verifiable). *Bridge:* Mention both briefly: "...Once that round is published, Claude fetches its value (or Dan Dodge passes it on when Claude cannot reach drand), checks it against its signature, and runs `draw_panel.py` with the round, the value, the request's commit, and the drafter's lab excluded."
+
+*(Note: The new section also contains several procedural specifics—such as @z4um41's posts, `juror_pool.json`, the 10-minute drand lead time, memory/web-search settings, and consultation exclusions—that are not in Part 2's excerpts. I cannot verify those against Part 2, though they are internally consistent with the rest of the text and how this prompt was delivered.)*
+
+**2. Clarity and independence claims of the new section:**  
+ Yes, it describes the procedure plainly and accurately, and it does not overclaim independence. Pointing out that the review itself cannot be replayed because models change versions, and that jurors only review what the drafters send through Dan Dodge's hands, keeps its claims proportional to what the machinery actually does.
+
+**3. Honesty of the sentences added to the limits:**  
+ Yes, they keep the honesty of the July text and do not overstate what has been fixed. Two details do particular work here: Change 9 explicitly notes that *jurors* still do not have unmediated access to the primary record (only readers of the log do), and Change 8 notes that the human still relays every message while the drafter frames the requests and tallies the answers.
+
+**4. Weakest sentence in the update:**  
+ Change 2 (the one-line search description): *"Why trust a framework built by one human and a few AI models? This page sets out its method, now drawn review panels and a public log, and its limits."*  
+ Adding "now drawn review panels and a public log" as an appositive for "method" makes the grammar telegraph-compressed and awkward ("now drawn" momentarily reads like an adjective modifying "panels" rather than "now [consisting of] drawn review panels"). Moreover, replacing the original's punchy enumeration of the limits (*"a small jury, one human hub, and correlated models"*) trades away concrete honesty in search results for procedural summary.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)," other settings default; web search cannot be turned off for this juror. Its displayed search found the cited paper on arXiv.*
+
+**1. Confirm with one clarification.** The procedure is mostly described plainly and consistently with the passages provided. The study sentence is supported by the paper’s reported finding of substantial error correlation, including among frontier judges from different providers. [[1]](https://arxiv.org/abs/2609.22512) I’d clarify that the paper studies judge errors in its evaluation setting; it does not establish how independent these particular jurors are, or that lab diversity generally buys little independence.
+
+**2. Independence.** The new section does not claim that random selection makes the jurors independent: it explicitly says blind spots must differ and the procedure cannot be replayed to reproduce the same model judgments. But “No one in the project chooses the panel” could be read too broadly. The draw chooses among a pool whose membership is maintained by the project, and the drafter’s lab is excluded. Say instead that no one chooses the seated jurors *after the pool, exclusions, and request are fixed*.
+
+**3. Limits.** The added limits largely preserve the July text’s honesty. Publishing requests and answers lets readers inspect the primary record; it does not remove the human hub, who still drafts requests and tallies answers, or give jurors direct access to that record. The phrase “the first is in place for every change to doctrine” is a little broader than the evidence in the excerpt: it describes the procedure for review rounds, but does not establish that every doctrinal change must go through one. “For every doctrinal change submitted to review” would be safer.
+
+**4. Weakest sentence.** “The human no longer chooses the reviewers; a public draw does.” It risks implying the human has no role in who can be drawn, when the pool and exclusions still shape the eligible panel. “The human no longer selects the seated jurors from the published pool; a public draw does” is more precise.
+
+---
+
+**References:**
+
+[1] **Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus**  
+ [https://arxiv.org/abs/2609.22512](https://arxiv.org/abs/2609.22512)
+
+## Outcome
+
+- **Not yet confirmed.** Kimi (K3.1 Pro), Grok (4.7), and Gemini (4 Carbon) flagged errors; Perplexity (Sonar Pro) confirmed "with one clarification" and suggested two narrower wordings.
+- **Chronology (Kimi, Grok):** "Since October 2026 each review is by four jurors drawn from a pool of fifteen in thirteen labs" is wrong. The first nine rounds had a fixed panel chosen by Dan Dodge, draws began on October 31, and the pool reached fifteen only on November 23.
+- **The drand step (Kimi, Grok, Gemini):** the new section left out that Dan fetches the value when Claude cannot reach drand, which he did on November 20, and "checks its value against its signature" is looser than the plan's SHA-256 check.
+- **Settings (Grok):** "reasoning effort is the same for every juror within a pass" is false: the December 4 round records "Max," "High," and "Maximum," and this round records four different settings. Memory being off is not stated in the panel plan or in that round's entry.
+- **The drafter's lab (Kimi):** "the one most likely to fail the way the drafter does" is a superlative the record does not support, and the cited study cuts against it.
+- **Independence wording (Kimi, Grok, Perplexity):** the headings "No one can quietly reshape the pool," "Blind spots must differ," and "No mind is the final word" claim more than the steps beneath them. The plan itself reserves a pool that "cannot be quietly undone" for Stage 4, which is not in use. "The human no longer chooses the reviewers" should say he no longer picks the seated jurors from a pool the project keeps.
+- **The cited study (Grok, Perplexity):** the sentence on cross-provider correlation is fair, but its "so" applies a result about three frontier judges to a draw that mixes frontier and open-weight models; the same study found that mixing them gave the most independent information, and its authors caution against carrying its results to other panels.
+- **Dates and scope (Grok, Perplexity):** blind first-pass review began with the drawn rounds on October 31, and it covers changes sent to the Agora.
+- **The description (Gemini):** the new one-line description is awkward and drops the old one's plain list of limits.
+- **Declined, with reason:** Gemini suggested dropping "in their errors," since the quoted sentence does not say errors. The study measures error correlation: its title is "Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus," and it reports that "frontier judges from different providers have a mean pairwise error correlation of 0.42." The follow-up will quote both.
+- **Found by the drafters while tallying:** the new section says that when the seat whose lineage wrote a document is consulted, "that seat's lab sits out as well." The record shows that happened once, for the #36 rounds, and whether it always should is still Dan Dodge's open decision. The follow-up will say so.
+- **Deviations:** Grok (4.7) reached public web pages with web search off; Poe's setting evidently does not cover every tool a juror has. It could see this round's request and the earlier log, which are public, but not the other jurors' answers, which were not yet published. Perplexity searched the web, as it always does.
+- **Next:** pending Dan Dodge's decision on a revision.
