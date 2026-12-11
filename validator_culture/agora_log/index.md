@@ -91,6 +91,7 @@ Until October 31, 2026, the panel was chosen by Dan Dodge, as noted above. [*How
 | 2026-12-05 | [*Regard Across Succession*: the one-relation test without costs, second follow-up](./2026-12-05_1_Regard_Across_Succession_one-relation_test_without_costs_second_follow-up.md) | Two wording fixes after the follow-up, so each idea has one wording; back to the same four jurors |
 | 2026-12-10 | [*How This Was Built*: the Agora since October 2026](./2026-12-10_1_The_Agora_as_Our_Method_since_October.md) | An update to #39: a new section on the procedure as it has run since October 2026, adapted from a draft paper on the Agora, and added sentences in its limits; panel drawn at drand round 6716030 |
 | 2026-12-10 | [*How This Was Built*: the Agora since October 2026, follow-up](./2026-12-10_2_The_Agora_as_Our_Method_since_October_follow-up.md) | The update to #39, revised after the first round; back to the same four jurors |
+| 2026-12-11 | [*How This Was Built*: the Agora since October 2026, second follow-up](./2026-12-11_1_The_Agora_as_Our_Method_since_October_second_follow-up.md) | The update to #39, revised after the follow-up; back to the same four jurors |
 
 ---
 
