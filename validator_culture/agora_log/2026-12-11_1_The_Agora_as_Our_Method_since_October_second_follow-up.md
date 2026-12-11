@@ -227,3 +227,95 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 11, with the request pasted as text, to the same four jurors in the same order: Kimi first, then the others with `/compare`. Web search was off for every juror whose settings offer it, and "Open links in app" stayed off; Perplexity's settings do not offer search off. Displayed reasoning is omitted. Answers are verbatim. Held on the working branch until the pass closes, under Dan Dodge's December 11 decision.*
+
+### Kimi (K3.1 Pro)
+
+*Reasoning effort "Maximum."*
+
+1. **Confirm.** I find no remaining falsehood, internal inconsistency, unfairness to a quoted source, or material overclaim in the revised update.
+
+2. **Yes; each change answers its point without opening a new substantive problem.**
+
+   * **1:** It now distinguishes Stage 1 from the harder Stage 4 condition and states only what the log actually guarantees.  
+   * **2:** “Reading, not of judgment” prevents the entry test from being mistaken for a review-competence test.  
+   * **3:** “Exclusions” correctly covers both the drafter’s lab and any consulted seat’s lab.  
+   * **4:** Three passes matches the November 12, 20, and 22 passages.  
+   * **5:** In context, “the change” is the change undergoing the described Agora review; it no longer asserts a gate over every doctrinal change.  
+   * **6:** It properly limits exact replayability to the draw, includes the previously omitted inputs and substitutions, and separately denies equivalent replayability for the review. The limits section retains the necessary caveat that readers must trust the transcript to match what was sent and received.  
+   * **7:** The caution is now confined to ρˉbar{rho}ρˉ​ and neffn_{mathrm{eff}}neff​, rather than improperly encompassing every result in the study.  
+3. **Weakest sentence:** “The review cannot: models change version, and the same request may not draw the same answers a month later.” Its practical meaning is clear, but “cannot” is slightly more categorical than the explanation establishes: version drift makes exact reproduction unreliable, not logically impossible. “The review is not reliably reproducible in the same way: model versions and behavior can drift, and the same request may elicit different answers” would be tighter. This is a precision note, not grounds to withhold confirmation.
+
+### Grok (4.7)
+
+*Reasoning effort "XHigh"; web search off. Grok's answer again says it read the public record.*
+
+I'll check the revised wording against the Part 2 passages and the public record those claims point to.The log and the paper are public. I'll read the passages the revision depends on.
+
+1. **Confirm.** I do not flag an error. The revised sentences match the passages they rely on: the log’s rule (every round sent, within a week, whatever it shows), Stage 4 as the version of the first condition that cannot be quietly undone, three consulted-seat exclusions (12, 20, and 22 November), and a caution about two estimates rather than about every result.  
+2. **Yes.** Each change answers its point and does not open a new falsehood. One residual, not an error: in change 5, “the change” no longer claims a gate on every change to doctrine, but its antecedent is thinner than “a change sent to the Agora.”
+
+3. **Weakest sentence:** “Its authors caution that their estimates of how correlated the judges were, and of how many independent judges a bank was worth, should not be assumed to carry over to substantially different panels or tasks, so how independent the Agora’s jurors are must be measured, not assumed.”
+
+The limitation is about estimates of mean pairwise error correlation and of effective independent judges, and it says those should not be assumed to transfer to substantially different **banks** or tasks. “How correlated” and “was worth” are fair glosses in context. “Panels” is this document’s word, not the authors’. That is looseness, not a false claim: the sentence does not say the estimates fail to carry, only that they should not be assumed to.
+
+### Gemini (4 Carbon)
+
+*Reasoning "High"; web search off.*
+
+###### **1. Verdict: Flag one error (in Change 4)**
+
+I flag an error in **Change 4**, under **The drafter's lab sits out**:
+
+> "In the three passes so far in which the seat whose lineage wrote a document was consulted on its revision, that seat's lab sat out as well; whether it always must is still open."
+
+This carries over the specific description of the November 12 pass to two later passes in Part 2 that do not fully match it—most clearly **November 22, 2026**:
+
+* **November 22** excluded xAI `"because a Grok model wrote the Declaration and proposed the revision"` (while a Claude model `"wrote the request and edited the proposed wording"`). A model that *proposed the revision* was not merely `"consulted on its revision"`—it originated/co-drafted the change. Treating that pass as mere consultation also clashes with `"whether it always must is still open"`: when a model proposes the revision itself, excluding its lab falls under (or right beside) the main rule that a drafter's lab does not grade its own work.  
+* **November 20** (`"a Claude model drafted the entry"` and `"a Grok model wrote the companion and was consulted on its new name"`) is closer if renaming the companion counts as revising a document in that pass, though still narrower than revising the primary text under review.
+
+**Bridge:** Broaden the description to match what all three passes actually share, and limit the open question to consultation—for example: *"In the three passes so far in which another lab's model wrote the underlying or companion text and proposed or was consulted on the change, that lab sat out as well; whether consultation alone always requires that is still open."* (Alternatively, treat November 22 as a co-drafter exclusion and count only November 12 and November 20 under consultation.)
+
+Everything else in the update checks out against #39 and Part 2.
+
+---
+
+###### **2. Do the changes in Part 1 answer their points without opening new problems?**
+
+* **1 (The conditions):** Yes. It drops the overclaim about Stage 1 and states accurately what the log's one-week rule commits to.  
+* **2 (The entry test):** Yes. `"a short test of reading, not of judgment"` cleanly prevents misreading the entry test as a quality filter.  
+* **3 (The draw — `"the exclusions"`):** Yes in substance, with a small sequencing hitch: three sentences earlier the same paragraph still says `draw_panel.py` runs with `"the drafter's lab excluded"` (singular), and the possibility of a second excluded lab is not introduced until the next paragraph. (It also leaves implicit that any extra exclusion is fixed in the pre-drand commit, not chosen after the beacon is published.)  
+* **4 (The consulted seat):** No. It fixes the undercount (`"Once"`), but opens the mismatch with Part 2 flagged in #1 by applying November 12's consultation phrasing to November 22's co-proposed revision (and November 20's companion rename).  
+* **5 (The gate — `"the change"`):** Yes. It removes the unintended gate on changes not sent to the Agora. (Minor stylistic side-effect: nothing earlier in that paragraph uses the noun `"change"`—it speaks of `"the revision"` and `"the text"`—though the meaning is clear.)  
+* **6 (Replaying a draw):** Yes. Narrowing `"check a round"` to `"replay a draw"` and adding the signature, excluded labs, and recorded substitutions resolves both points cleanly.  
+* **7 (The study's caution):** Yes. It accurately translates Hossain, Yousefi & Lim's limitation on ρˉbar{rho}ρˉ​ and neffn_{text{eff}}neff​ into plain English without overstating or understating its scope.
+
+---
+
+###### **3. Weakest sentence in the update**
+
+Setting aside the sentence flagged in #1, the weakest sentence is in the closing paragraph of **The Honesty the Method Requires**:
+
+> "Since October 31, 2026, the first is in place for every change to doctrine sent to the Agora, and the published log gives readers, though not yet the jurors, the primary record; adversarial roles are not yet assigned."
+
+Here `"the first"` refers back to July's `"blind first-pass review on every document."` In the Agora's internal usage (quoted in Part 2), `"blind"` means jurors cannot see *one another's* answers; they are still told who drafted the text and request (and therefore which lab sat out). Because Part 3 never defines `"blind"` in that narrower co-juror sense—the new procedure section says `"Each juror answers alone"` without using the word—outside readers used to standard peer-review terminology can easily read `"the first is in place"` as claiming author-blind review. Secondarily, `"sent to the Agora"` quietly carries load that only becomes explicit in the next section (`"they review what the drafters send them"`).
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)," other settings default.*
+
+1. **Confirm the update; I found no clear error** in the proposed changes or their consistency with the quoted passages.
+
+2. **Each change addresses its stated point without an evident new problem.** In particular, the revised wording distinguishes the plan’s later-stage independence from the stage currently in use, and clarifies that the public record lets readers replay the draw—not the review itself.
+
+3. **Weakest sentence:** “Poe’s account-wide memory setting is off.” The cited log passage establishes that setting for November 23, but the sentence presents it as a standing feature of the procedure. “The November 23 entry records that Poe’s account-wide memory setting was off” would match the evidence more precisely.
+
+## Outcome
+
+- **Not yet confirmed.** Kimi (K3.1 Pro), Grok (4.7), and Perplexity (Sonar Pro) confirmed; Gemini (4 Carbon) flagged one error.
+- **Gemini's flag, on the consulted seat:** "consulted on its revision" fits November 12 but understates November 20 and November 22, where the Grok seat proposed the wording under review. The drafters checked the log and found the flag stronger than stated: in all three passes the seat helped shape or proposed the text under review (the November 12 consultation's note says Google's lab sat out "because the Gemini seat helped shape the text"). So in each, its lab sat out much as a drafter's does, and what remains open is whether a lab must sit out when its seat only comments.
+- **Weakest sentences, kept as notes for later:** "The review cannot: …" is more categorical than its reason (Kimi); "panels" is this document's word where the paper says "banks," and "the change" has a thin antecedent (Grok); "blind" in "the first is in place" means blind to other jurors, not to the author, and the update never says so (Gemini); and "Poe's account-wide memory setting is off" rests in Part 2 on one dated entry (Perplexity). Gemini also noted that the draw's sentence names only the drafter's lab before "exclusions" appears.
+- **Next:** pending Dan Dodge's decision on a revision of the one flagged sentence.
