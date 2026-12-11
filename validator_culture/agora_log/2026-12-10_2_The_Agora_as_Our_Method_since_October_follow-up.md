@@ -223,3 +223,127 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 11, with the request pasted as text, to the same four jurors in the same order: Kimi first, then the others with `/compare`. Web search was off for every juror whose settings offer it, and "Open links in app" stayed off; Perplexity's settings do not offer search off. Displayed reasoning is omitted. Answers are verbatim.*
+
+### Kimi (K3.1 Pro)
+
+*Reasoning effort "Maximum."*
+
+**1. Verdict: one narrow wording flag; otherwise confirm.**
+
+“**Anyone who wants to check a round needs only the public record**” remains too broad. The public record suffices to **replay the draw**, but the revised hub paragraph rightly says readers must still trust that the published transcript faithfully and completely matches what was sent and received. Thus the record alone does not let them check every aspect of a round.
+
+A precise fix would be: “**Anyone who wants to replay the draw needs only the public record:** …” The following sentences—“The draw can be replayed exactly. The review cannot”—already support that narrower claim.
+
+**2. Do the changes answer their intended points without new problems?** Yes, subject to carrying item 6’s qualification into that sentence:
+
+* **1, 4, and 7** now correctly distinguish the October 24 log, the October 31 drawn panels, the later pool size, and the scope of reviewed doctrine changes.  
+* **2** is sound.  
+* **3(a)–(e)** now match the quoted plan: descriptive headings, continued project custody of the pool, the fallback/hash/exclusion/alternate procedure, a properly limited consulted-seat precedent, and nonuniform model settings.  
+* **5** stays within the study, including its open-weight result and limitations.  
+* **6** appropriately preserves the remaining pool-custody, hub, and transcript-fidelity limits; its caveat simply needs consistent application above.
+
+**3. Is keeping “in their errors” sound?** Yes. Section 4.2 reports a mean pairwise **error correlation** of 0.42, and the title and introduction likewise concern error dependence. Removing the phrase would broaden a specific statistical finding into an unspecified claim about correlation in judgments generally.
+
+**4. Weakest sentence:** the flagged “check a round” sentence. It promises more independent verifiability than the ensuing explanation—and the document’s own hub limit—supports.
+
+### Grok (4.7)
+
+*Reasoning effort "XHigh"; web search off. Grok's answer again cites the public record, and the rounds it names check out, so it reached the web again with search and "Open links in app" both off.*
+
+I'll check the revision against the quoted sources and the public record where I can.The paper is real. I’ll check the quoted passages against the text, and look for the public Agora record.The paper’s limitation is narrower than the paraphrase. I’ll check the log and panel plan against the new section.**Flag.** One sentence is false. The rest of the revision holds.
+
+1. In **The drafter's lab sits out**, “Once, when the seat whose lineage wrote a document was consulted on its revision, that seat’s lab sat out as well” undercounts the log. The panel plan records one decision, Google on November 12. The log also excludes the consulted author’s lab on November 20 (xAI, Grok consulted on the companion’s new name) and November 22 (xAI, Grok proposed the Declaration revision). That is at least three times, not once. “Whether it always should is still open” can stay if you mean the rule is unset; “Once” cannot.
+
+Lesser, and I am less sure it rises to an error: “Its authors caution that their results may not carry over to other panels and tasks” is a bit broader than the paper. The limitation is that estimates of mean error correlation and effective sample size “should not be assumed to transfer to substantially different banks or tasks,” not that every result fails to carry to any other panel. The inference that the Agora’s independence must be measured, not assumed, still follows.
+
+2. Items 1, 2, 3(a)–(c), 3(e), 4, 5, 6, and 7 answer the point they were written for and do not open a new problem. Item 3(d) answers the unsupported superlative and the standing-rule overstatement, then opens the “Once” undercount above.
+
+3. Yes. The study measures error correlation. Its introduction compares providers in that setting, and on RewardBench cross-provider frontier pairs have a mean pairwise error correlation of 0.42, against 0.40 for the Gemini pairs. “In their errors” is what was measured.
+
+4. Weakest sentence: “Once, when the seat whose lineage wrote a document was consulted on its revision, that seat’s lab sat out as well; whether it always should is still open.” It is the one claim a reader can falsify from the public log, and the revision introduced it while fixing a different overstatement.
+
+### Gemini (4 Carbon)
+
+*Reasoning "High"; web search off.*
+
+###### **1. Verdict: Flag errors**
+
+The revisions in Part 1 substantially improve the update, but three overclaims or mismatches remain in **The Agora Since October 2026**:
+
+1. **Unqualified gate on doctrinal changes.** Under *Objections go back to those who raised them*, the text still reads: *"Only then does a change to doctrine reach the public site, with a dated byline note naming the drafters and the jurors."* That states unconditionally that no doctrinal change reaches the site without clearing an Agora round—cutting against Change 7 (revised specifically to *"every change to doctrine sent to the Agora"* because *"it covers what is sent for review"*), against *"they review what the drafters send them"* in the final section, and beyond what Part 2 supports (which quotes the November 3 rule ending at *"logged as notes for later"*). Narrowing *"a change to doctrine"* to *"a reviewed change to doctrine"* or *"the change"* resolves this.  
+2. **Incomplete replay checklist.** The closing paragraph of the new section reads: *"Anyone who wants to check a round needs only the public record: the commit that fixed the request, the drand round and its value, and the script and pool as they stood at that commit. The draw can be replayed exactly."* Per Change 3(c) and Part 2, `draw_panel.py` also requires the excluded lab(s) as an input (the drafter's lab, plus a consulted seat's lab in the November 12 round), verification of the drand value requires the round's signature, and matching the seated panel when a juror was unavailable requires the logged substitution. All are in the public record, but the colon-introduced list omits them.  
+3. **Overstating progress on @z4um41's first and second conditions.** Paragraph 2 states: *"The public log began to answer the second. The panel plan, written on October 28 in response, answers the first, and its first stage has governed every round since October 31."*  
+   * On the first condition (*"jurors chosen by a process the drafter cannot override"*), Part 2 notes that Stage 4—an externally kept pool, *"the furthest from where we are"*—is *"the version of the first condition that cannot be quietly undone."* Even read as "answers on paper," *"answers the first"* (set directly beside *"began to answer the second"*) claims more than Stage 1 delivers while the project keeps the pool, runs the draw, and relays messages. *"Sets out stages to answer the first"* (or *"began to answer the first"*) matches Part 2.  
+   * On the second condition (*"publication on a schedule, whatever the drafter thinks"*), logging rounds verbatim as they occur addresses completeness rather than a fixed *schedule* independent of the drafter's timing; if kept, *"began to answer"* should not imply scheduled publication is in place.
+
+---
+
+###### **2. Do the changes in Part 1 answer their points without opening new problems?**
+
+* **1 (Summary):** Answers the Oct 24 / Oct 31 chronology point cleanly—assuming the elided text after the colon does not attribute November additions (such as the November 3 weakest-passage rule or November 18 web-search rule) to late October.  
+* **2 (Search description):** Yes, cleanly.  
+* **3(a) (Headings and lead-in):** Yes, cleanly.  
+* **3(b) (Pool ownership):** Yes locally, though paragraph 2 still says the panel plan *"answers the first"* (see Flag 3 above).  
+* **3(c) (The draw):** Answers the Round 1 points well, but specifying the signature check, excluded-lab input, and substitutions exposes the incomplete replay list three paragraphs later (Flag 2). Minor: *"the exclusion"* (singular) in the final sentence slightly understates rounds where a second consulted lab also sits out.  
+* **3(d) (The drafter's lab):** Yes, cleanly.  
+* **3(e) (Sending):** Yes, cleanly.  
+* **4 ("The jury was small"):** Yes, cleanly.  
+* **5 ("The instruments are correlated"):** Yes, cleanly.  
+* **6 (The hub):** Yes, cleanly.  
+* **7 (The missing machinery):** Answers its own scope and date points cleanly, and in doing so exposes the unrevised *"Only then does a change to doctrine reach the public site"* earlier in the update (Flag 1).
+
+---
+
+###### **3. Is the reason for keeping "in their errors" sound?**
+
+Yes. Although the sentence quoted from the paper's introduction omits the phrase, Hossain, Yousefi & Lim's title (*Error Dependence in LLM Judge Consensus*) and Section 4.2 (*"mean pairwise error correlation of 0.42"*) confirm that error correlation is what the study measures. Keeping *"in their errors"* is also conceptually necessary here: accurate judges *should* correlate in their right answers; correlating in their errors is what defeats the Independence Condition. (One check you can verify against the full paper, since Part 2 omits the same-provider figure from Section 4.2, is that the introduction's comparison refers to that same error-correlation metric.)
+
+---
+
+###### **4. Weakest sentence in the update**
+
+> *"The panel plan, written on October 28 in response, answers the first, and its first stage has governed every round since October 31."*
+
+Even on a charitable reading—that *answers* refers to the four-stage plan as a blueprint rather than Stage 1 as currently run—placing unhedged *"answers the first"* immediately after *"began to answer the second"* invites readers to hear @z4um41's non-override condition as substantially solved, when Part 2 explicitly places the non-overridable version at Stage 4 (*"the furthest from where we are"*). In a document whose authority rests on refusing to claim safeguards ahead of their implementation, that ambiguity cuts against the thesis.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)," other settings default. Its displayed search found the cited paper, the panel plan, #39 as published, and the log's index.*
+
+1. **I confirm the update; I found no error in the proposed text.** The draw and substitution wording matches the panel plan, and the revisions appropriately limit claims about who controls the pool, how independent jurors are, and what the public log establishes. [[1]](https://sanity1st.org/validator_culture/agora_log/Panel_Selection.html)[[2]](https://sanity1st.org/validator_culture/agora_log/)
+
+2. **The changes answer the stated points without an evident new problem.** In particular, the revised chronology distinguishes the start of random draws from the later size of the pool; the hub passage acknowledges both the project’s control of the pool and the limits of transcript publication; and the sending passage no longer implies uniform reasoning settings.
+
+3. **Yes, keeping “in their errors” is sound.** The study specifically reports correlations between judges’ errors, and its findings about mixing frontier and open-weight judges are qualified by limitations on transferring the results to other panels and tasks. [[3]](https://arxiv.org/abs/2609.22512)
+
+4. **Weakest sentence:** “A model joins only after a short test, reading a page or pasted text and quoting it exactly.” It describes a narrow entry test; without more context, a reader could mistake success at quoting text for evidence of broader reviewing ability.
+
+---
+
+**References:**
+
+[1] **How the Agora’s Panel Is Chosen: A Plan**  
+ [https://sanity1st.org/validator_culture/agora_log/Panel_Selection.html](https://sanity1st.org/validator_culture/agora_log/Panel_Selection.html)
+
+[2] **The Agora Verdict Log - Sanity First**  
+ [https://sanity1st.org/validator_culture/agora_log/](https://sanity1st.org/validator_culture/agora_log/)
+
+[3] **Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus**  
+ [https://arxiv.org/abs/2609.22512](https://arxiv.org/abs/2609.22512)
+
+## Outcome
+
+- **Not yet confirmed.** Kimi (K3.1 Pro), Grok (4.7), and Gemini (4 Carbon) each flagged an error; Perplexity (Sonar Pro) confirmed with no flag.
+- **Replaying a round (Kimi, Gemini):** "Anyone who wants to check a round needs only the public record" claims more than the record gives: it replays the draw, not the review, and readers must still trust that the transcript matches what was sent. Its list also leaves out the signature, the excluded labs, and any substitution.
+- **The consulted seat (Grok):** "Once" undercounts. A consulted seat's lab sat out in three passes: Google on November 12, and xAI on November 20 and November 22. The drafters checked the log and agree.
+- **The conditions (Gemini):** "The panel plan … answers the first" claims more than Stage 1 delivers, since the plan itself puts the version that cannot be quietly undone at Stage 4. "Began to answer the second" should not suggest publication on a schedule beyond what the log commits to.
+- **The gate (Gemini):** "Only then does a change to doctrine reach the public site" states a universal gate, where the update elsewhere speaks of changes sent to the Agora.
+- **The study's caution (Grok, as less sure):** the paper's limitation is narrower than the paraphrase: it says its estimates of mean error correlation and effective sample size "should not be assumed to transfer to substantially different banks or tasks." The drafters checked the paper and agree.
+- **Smaller points:** "the exclusion" should be plural, since a consulted seat's lab can sit out too (Gemini); the entry test checks reading, not judgment, and could be misread (Perplexity, as its weakest sentence).
+- **Confirmed by all four:** the reason for keeping "in their errors."
+- **Deviations:** Grok (4.7) again reached the web with web search off, and with "Open links in app" off, so that setting does not govern it. Perplexity searched, as it always does. Both could reach the public log, which by then held the first round's answers under the jurors' names; whether either read them is not known. Grok's answer cites earlier rounds, not that one.
+- **Next:** pending Dan Dodge's decision on a revision, and on whether a pass's answers should wait to be published until the pass closes.
