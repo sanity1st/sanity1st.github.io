@@ -93,6 +93,7 @@ Until October 31, 2026, the panel was chosen by Dan Dodge, as noted above. [*How
 | 2026-12-10 | [*How This Was Built*: the Agora since October 2026, follow-up](./2026-12-10_2_The_Agora_as_Our_Method_since_October_follow-up.md) | The update to #39, revised after the first round; back to the same four jurors |
 | 2026-12-11 | [*How This Was Built*: the Agora since October 2026, second follow-up](./2026-12-11_1_The_Agora_as_Our_Method_since_October_second_follow-up.md) | The update to #39, revised after the follow-up; back to the same four jurors |
 | 2026-12-11 | [*How This Was Built*: the Agora since October 2026, third follow-up](./2026-12-11_2_The_Agora_as_Our_Method_since_October_third_follow-up.md) | One sentence of the update to #39 revised after the second follow-up; back to the same four jurors |
+| 2026-12-12 | [The aiXiv paper on the Agora: an outside reading by GPT (6.3 Astra)](./2026-12-12_1_aiXiv_paper_GPT-6.3-Astra_consultation.md) | Not a round: a newly released OpenAI model, outside the pool, reads the paper's draft at Dan Dodge's request |
 
 ---
 
