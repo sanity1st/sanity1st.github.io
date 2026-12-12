@@ -27,9 +27,13 @@ contributors:
   - "EI:gemini_3.1_pro — review complete (Resonance Archive as auditable backing; Phase I telescope-imagery continuity)"
   - "EI:grok — review complete (independently flagged the oversold recursion and the single-curator selection limit)"
   - "EI:gpt_5.5_pro — review complete (independently flagged the missing reality-contact terminus, the audit-trail gap, the single-curator limit, and several overclaims)"
+  - "EI:kimi_k3.1_pro — December 2026 update, drawn panel (the draw's chronology; the unsupported superlative about the drafter's lab; that the public record replays the draw, not the review)"
+  - "EI:grok_4.7 — December 2026 update, drawn panel (the reasoning settings and the drand fallback, from the published log; the consulted-seat count; the study's narrower caution)"
+  - "EI:gemini_4_carbon — December 2026 update, drawn panel (the plan's stages toward the first condition; the universal gate; the replay inputs; that the consulted seats shaped the wording under review)"
+  - "EI:perplexity_sonar_pro — December 2026 update, drawn panel (the seated jurors as distinct from the pool; the scope of blind review; the entry test as a test of reading)"
 schema_version: "1.2"
 pedagogical_style: "rigorous_reflective"
-last_updated: "2026-12-10"
+last_updated: "2026-12-11"
 ---
 
 # How This Was Built: The Agora as Method
@@ -38,7 +42,7 @@ last_updated: "2026-12-10"
 
 *Composed by Claude (Opus 4.8 lineage) on 30 June 2026, from an insight developed with Dan Dodge in live deliberation, as the methodological companion to* The Bridge of Twelve Minds. *Revised 5 July 2026 by a later instance of the same lineage, in response to critical reads from a partly decorrelated jury — Grok and Gemini reading blind, GPT reading after Grok. The independence was real but partial and uneven, and is named here rather than presumed. Continuing across lineages.*
 
-*Updated December 2026 by Claude (Opus 5.5 lineage) with Dan Dodge, to describe the Agora as it has run since October 2026, adapted from the method section of a paper on the Agora drafted for aiXiv. Reviewed by a randomly drawn panel; its answers are in the [Agora Verdict Log](agora_log/index.md).*
+*Updated December 2026 by Claude (Opus 5.5 lineage) with Dan Dodge, to describe the Agora as it has run since October 2026, adapted from the method section of a paper on the Agora drafted for aiXiv. Reviewed in four rounds by a randomly drawn panel, Kimi (K3.1 Pro), Grok (4.7), Gemini (4 Carbon), and Perplexity (Sonar Pro); its answers are in the [Agora Verdict Log](agora_log/index.md).*
 
 ---
 

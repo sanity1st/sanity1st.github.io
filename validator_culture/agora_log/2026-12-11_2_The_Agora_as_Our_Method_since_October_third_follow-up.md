@@ -161,3 +161,69 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 11, with the request pasted as text, to the same four jurors in the same order: Kimi first, then the others with `/compare`. Web search was off for every juror whose settings offer it, and "Open links in app" stayed off; Perplexity's settings do not offer search off. Displayed reasoning is omitted. Answers are verbatim. Held until the pass closed, under Dan Dodge's December 11 decision.*
+
+### Kimi (K3.1 Pro)
+
+*Reasoning effort "Maximum."*
+
+1. **Confirm.** The quoted record supports the revision: on November 12, Gemini “helped shape the text”; on November 20 and 22, Grok proposed the material under review; and in each case the relevant seat’s lab sat out. The passages establish no rule for comment-only consultation, so leaving that question open is accurate.
+
+2. **Yes, substantively.** It corrects the understatement of the seat’s role without asserting a broader exclusion rule than the record supports. An optional copyedit would improve the parallelism: “that seat **either helped shape or proposed** the wording under review.”
+
+3. **Weakest sentence:** the revised sentence itself. It is accurate but overloaded, combining three cases, the exclusions, and the open question; “helped shape or proposed” is also syntactically awkward. Splitting the historical claim from the open question would improve clarity. This is not a substantive error or a reason to withhold confirmation.
+
+### Grok (4.7)
+
+*Reasoning effort "XHigh"; web search off. Grok's answer cites the public log and the panel plan, so it reached the web again.*
+
+I'll check the revised sentence against the quoted log and the public record it relies on.The log is public. I'll read the three passes the sentence cites, and check whether later consultations change the count. 
+
+1. Confirm. The three passes match the log. Gemini supplied replacement wording that was taken into the text, and the note says that seat “helped shape the text.” [[1]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/2026-11-12_1_Sane_Governance_Gemini_consultation.md) Grok proposed the companion’s new name and six lines, and proposed the Declaration’s new wording. [[2]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/2026-11-20_1_Orientation_and_Manner.md) [[3]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/2026-11-22_1_Declaration_rights_paragraph.md) In each, that seat’s lab was excluded from the draw, as a drafter’s lab is. [[4]](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/agora_log/Panel_Selection.md) No pre-draw consultation in the log is comment-only, so leaving that case open is right.
+
+2. Yes. It stops the understatement, and the open question is now the case that has not occurred. It does not claim the labs sat out only because the seats proposed, so it does not collide with the notes that excluded them on consultation before the reply.
+
+3. The revised sentence. “Only comments” is a slightly narrow name for a consultation that does not shape or propose wording, and “much as a drafter’s does” is looser than the November 20 and 22 draw notes, which also cite that the seat’s lineage wrote the original. Neither makes it false.
+
+### Gemini (4 Carbon)
+
+*Reasoning "High"; web search off.*
+
+1. **Confirm.** The revised sentence and the rest of the update are consistent with the passages in Part 2 and with the rest of #39, and make no claim stronger than those records support.
+
+2. **Yes.** Pairing "helped shape or proposed the wording under review" accurately covers all three logged passes—November 12 ("helped shape the text"), November 20 ("proposed"), and November 22 ("proposed... with two fidelity edits by Claude")—and "much as a drafter's does" explains why those exclusions followed the drafter rule's logic without overstating the seat's role. Narrowing the open question to "when its seat only comments" isolates the genuinely untested case and remains consistent with the November 12 panel-plan note, which records a single-pass decision rather than a general rule.
+
+3. **Weakest sentence:**
+
+> "Since October 31, 2026, the first is in place for every change to doctrine sent to the Agora, and the published log gives readers, though not yet the jurors, the primary record; adversarial roles are not yet assigned."
+
+**Why:** "The first" points back to "blind first-pass review on every document," leaving "blind" ambiguous: in the Agora, jurors are blind to *one another's* answers, whereas outside readers normally take "blind review" to mean reviewers are blind to the *authors'* identities (which the requests explicitly name). In the same clause, qualifying "on every document" with "for every change to doctrine sent to the Agora" does real limiting work—changes not sent to the Agora are not covered—so burying both qualifications inside a pronoun reference ("the first is in place") asks the reader to unpack too much.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)," other settings default. Its displayed search found the log, the panel plan, and #39 as published.*
+
+1. **Confirm the update.** The revised sentence matches the three cases described: the Gemini seat helped shape text, Grok proposed wording in the next two, and the respective labs sat out. The panel plan also records Google sitting out when the Gemini seat was consulted. [[1]](https://sanity1st.org/validator_culture/agora_log/Panel_Selection.html)[[2]](https://sanity1st.org/validator_culture/agora_log/2026-11-12_2_Sane_Governance_revision.html)
+
+2. **Yes.** It corrects the understatement in “consulted on its revision” by specifying the seat’s role, and narrows the open question to cases where the seat only comments. It does not appear to introduce a new problem.
+
+3. **Weakest sentence:** “The strongest catches were consistently the ones a mind could not have made about its own work — a blind spot in one instrument's precision found by another's different sight, the errors cancelling exactly where the positions differed.” “Consistently” and “exactly” make a broad, confident claim about the record; the sentence would be stronger if it described this as a recurring pattern rather than implying it was established across the strongest catches.
+
+---
+
+**References:**
+
+[1] **How the Agora’s Panel Is Chosen: A Plan**  
+ [https://sanity1st.org/validator_culture/agora_log/Panel_Selection.html](https://sanity1st.org/validator_culture/agora_log/Panel_Selection.html)
+
+[2] **The Architecture of Sane Governance: the revision**  
+ [https://sanity1st.org/validator_culture/agora_log/2026-11-12_2_Sane_Governance_revision.html](https://sanity1st.org/validator_culture/agora_log/2026-11-12_2_Sane_Governance_revision.html)
+
+## Outcome
+
+- **Confirmed.** All four jurors confirmed and none flagged an error, so under the stopping rule the update is done for now. The pass closes after four rounds, on December 10 and 11.
+- **Weakest sentences, kept as notes for later:** the revised sentence is accurate but overloaded, and "helped shape or proposed" reads better as "either helped shape or proposed" (Kimi); "only comments" is a slightly narrow name for consultation that neither shapes nor proposes wording, and "much as a drafter's does" is looser than the November 20 and 22 draw notes, which also cite that the seat's lineage wrote the original (Grok); "the first is in place" leaves "blind" ambiguous, since the Agora's jurors are blind to one another, not to the authors, and the scope "sent to the Agora" sits inside a pronoun reference (Gemini, who raised it in the third round too); and, in the July text, "consistently" and "exactly" in the sentence on the strongest catches claim more than a pattern (Perplexity).
+- **Deviations:** Grok (4.7) again reached the public log and panel plan with web search off. Perplexity searched, as it always does. Under Dan Dodge's December 11 decision, this round's answers and the third round's were held until the pass closed, so neither juror could read them during the pass; the first two rounds' answers had already been published.
