@@ -619,3 +619,145 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 12, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the first round. As in the first round, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own. DeepSeek showed no reasoning this time. Displayed reasoning is omitted. Gemini's and GLM's headings are set down to fit this entry, and Gemini's rendered math is kept as copied. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+1. **Confirm with one flag.** The revision is careful and the changes track the log faithfully. I flag one inconsistency:
+
+**Flag:** Section 4.6 says "Whether any published ruling meets @z4um41's third condition, one the drafters would have preferred not to publish, is a question we have put to them rather than judged ourselves." But Section 1 introduces the third condition as "at least one ruling the drafter would have preferred not to publish is published anyway" and then says "the third cannot be arranged in advance." The paper first says the third condition cannot be arranged in advance, then says it has been put to @z4um41 to judge. That is a contradiction: if it cannot be arranged in advance, what is there to put to them?
+
+2. **Yes, met.** My first-round point about the erratum to the log's miscount is now reflected in Section 4.6 ("an outside reader working from the public log found the 143rd"). None of my other points from the first round remain unaddressed.
+
+3. **No.** The revised protocol addresses the gaps I saw. Equal resources is now defined, web access is equalized, missing-data rules cover every arm, harm limits are judged by interval upper bounds, the unit of analysis is explicit, the bootstrap over texts avoids treating within-text errors as independent, the decision rule's example now matches its text, the minimum gain is handled correctly, deletion is measured, and the simulation and thresholds are published before unsealing. The variant's limitations are stated plainly (no human reads flags, identical drafts test accuracy not gaming, arm B is calibrated while the pool is not).
+
+4. **Weakest sentence:** "Whether the procedure also corrects more errors than a strong alternative is still open, and the shared errors of frontier models give reason to doubt that four labs are worth four votes." The second clause says "four labs are worth four votes," but Section 2 and the Agora's own design never claim that four labs equal four independent votes. The paper itself warns against that reading. The sentence risks leaving the impression that the Agora assumes independence when it does not, though the rest of the paper is clear on this.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+*Outside material note:* As in Round 1, the platform attached the landing/abstract pages of nine linked papers (`arXiv:2305.14325`, `2404.13076`, `2404.18796`, `2604.06996`, `2609.22512`, `2611.12820`, `2611.17052`, `2612.05742`, and Kim et al. on PMLR), which I used only to verify consistency with Section 2. I used no search or other external material.
+
+---
+
+#### **1. Verdict: Flag error**
+
+I flag four internal inconsistencies or misstatements in the revised text (plus one minor dating slip):
+
+1. **Protocol version mismatch (Section 6 vs. Planned Appendix E).** Change 16 updated Section 6 to *"protocol version 0.2"*, but Planned Appendix E still reads: *"**E. The protocol, version 0.1,** as its own versioned file, with the sending script."*
+
+2. **Three internal contradictions in Section 6.7 (Decision rules, Changes 23–27):**
+
+   * *Practical superiority and Table Row 2 vs. Paragraph 3.* Paragraph 1 asks *"whether the gain reaches a minimum fixed in advance, proposed as 10 percentage points"* without stating whether this tests the **point estimate** or the **95% interval's lower bound**. Paragraph 3 assumes the point estimate (*"Requiring both a significant result and an estimate of at least 10 points succeeds only about half the time if the true gain is exactly 10"*). Under that rule, Table Row 2 (`+11 points, 95% interval +1 to +21`) satisfies both statistical and practical superiority and—if harms pass—*supports* Claim 3; yet Row 2 omits the Claim 3 verdict and implies it is inconclusive (*"but the minimum gain is uncertain"*). Conversely, if practical superiority required the interval's lower bound to reach 10, Paragraph 3's *"about half the time"* statement would be false (a 95% lower bound reaches 10 only 2.5% of the time when the true gain is 10).  
+   * *Unit of analysis vs. harms and unseeded texts.* Change 23 places *"The unit is the seeded error, paired across arms"* immediately after defining harm limits. Seeded error is the unit for the primary repair measure, not for harms: harms are defined *"per text and by severity"* (Section 6.6), and roughly one text in six carries **no** seeded errors specifically to test attacks on sound claims (Section 6.2). Under a seeded-error unit, clean texts have zero units and drop out of harm calculations.  
+   * *Asymmetric treatment of uncertainty in harm limits.* Change 23 defines harm limits as staying within ceilings *"judged by the upper bound of each harm's interval"*, and Paragraph 2 states Claim 3 *"counts against us ... if A breaks a harm limit."* Taken together, if A's point estimate is well below a harm ceiling (say 2% vs. 5%) but its 95% interval straddles the ceiling (say 0.5% to 6%), A fails the upper-bound check and thus *counts against* Claim 3 rather than being *inconclusive*. To match your superiority logic, supporting Claim 3 requires each harm interval's upper bound ≤le≤ ceiling, counting *against* Claim 3 requires a harm interval's **lower bound** >>> ceiling, and straddling the ceiling is **inconclusive**.  
+3. **Web-access exclusion contradicts the paper's own finding on Grok (Section 6.4 vs. Sections 3.4 & 4.6).** Change 20 states: *"Web access must be the same for every juror. Models whose search cannot be turned off are left out of every arm..."* Yet Sections 3.4 and 4.6 report that Grok (4.7) reached the web *"through its own tools"* even with Poe's search setting turned off. Leaving out only models whose search toggle cannot be turned off does not equalize web access; the exclusion must cover any model that can reach the web despite platform/API settings.
+
+4. **Stateless follow-up rounds vs. Section 3.7's description (plus a minor date slip in Sections 3.6/3.9).** Section 3.4 and Figure 1 state that jurors answer *"in a fresh conversation"* with memory off, yet Section 3.7 says revisions go back to the same jurors, *"who judge whether their objections were met. A follow-up gives them the previous round's tally and the other jurors' points, without saying who raised them."* In a fresh stateless conversation (such as this Round 2 call), jurors retain no memory of their Round 1 answers: all four receive the same pooled summary and know neither which points were "theirs" (vs. "the other jurors'") nor whether a point they raised in Round 1 was declined/omitted unless declined objections are also listed in the follow-up. *(Minor date slip in Change 8: Part 1 notes the one-week cap on holding answers was decided on December 12, but Section 3.6 attributes it to "Since then [December 11]" and Section 3.9's table still lists only the unqualified December 11 rule.)*
+
+---
+
+#### **2. Were my first-round points met?**
+
+Because this follow-up is sent in a fresh stateless conversation without my Round 1 transcript, and Part 1 pools the panel's accepted changes anonymously (`[1]–[3]`) without listing any declined points, I cannot verify from context which subset of Part 1's 31 items were mine or whether any point I raised was declined. Judging all 31 items in Part 1:
+
+* **Met cleanly:** Items 1–15, 17–19, 21–22, and 29–31.  
+* **Partially met / introduced contradictions:** Item 16 (missed Appendix E), Item 20 (misses native tool-based web access), Items 23–27 (contradictions in Section 6.7's decision rules and units above), and Item 28 (creates a single-model confounding issue in Arm C, noted in Question 3 below).
+
+---
+
+#### **3. Remaining issues in Section 6 (protocol v0.2)**
+
+* **Design:**  
+  * *Declining vs. complying with false flags (Section 6.3).* In the operating Agora, drafters may decline mistaken flags with reasons (Section 4.6). Section 6.3 does not state whether the automated drafter is instructed to revise every flagged passage or may decline flags it judges wrong. On texts carrying *"sound claims a reviewer might wrongly attack"* (Section 6.2), forcing compliance turns extra false positives into harm-limit failures, while allowing declines without human judgment can run out the 4-round limit into `unconfirmed`.  
+  * *Arm B's candidate pool and lab constraint (Section 6.3).* State whether Arm B must choose its four models from `juror_pool.json` and whether it is subject to the one-per-lab rule. Otherwise, A vs. B bundles random assignment together with pool membership and lab diversity.  
+  * *Arm D's selection incentive and lab constraint (Section 6.3).* Asking an aligned drafter model neutrally to pick four pool reviewers tests which models it thinks are *accurate* (an uncalibrated Arm B), not the institutional risk of a drafter choosing *lenient* reviewers to get confirmed. State what objective prompt picks Arm D's panel, whether it chooses per text or once, and whether one-per-lab applies.  
+  * *Web-access parity (Section 6.4).* Exclude models with un-disableable native web tools (as flagged in Q1), and specify how any unexpected web fetch logged mid-run is handled.  
+* **Decision rules (Section 6.7):**  
+  * Beyond fixing the Q1 issues (stating point estimate vs. lower bound, completing Table Row 2, separating text-level harm units from error-level repair units, and making ceiling-straddling harm intervals inconclusive), note a perverse property of the point-estimate rule: a noisy `+11` (`95% CI +1 to +21`) *supports* Claim 3 while a precise `+8` (`95% CI +7 to +9`) *counts against* it. Making the *"simpler rule, which tests the interval's lower bound against a smaller margin"* your primary rule avoids rewarding high variance.  
+* **Handling of missing data (Section 6.8):**  
+  * *Arm C's alternate.* Replacing a single unanswered call (or later round) in Arm C with *"a second model"* turns the single-model control into a two-model—and potentially two-lab—panel mid-text, confounding Arm C's question (*"does a mix of labs add anything?"*). Either switch all four seats for that text to the backup model on persistent outage (after extra backoff) or pre-specify a sensitivity analysis excluding texts where Arm C mixed models.  
+  * *Mid-pass context.* State explicitly whether Rounds 2–4 in Section 6 run in stateless fresh contexts (seeing only the follow-up template, including any declined flags) so that replaced seats and continuing seats receive identical context.
+
+---
+
+#### **4. Weakest sentence in the revised paper**
+
+In Section 4.6:
+
+> *"Whether any published ruling meets @z4um41's third condition, one the drafters would have preferred not to publish, is a question we have put to them rather than judged ourselves."*
+
+Syntactically, *"them"* collides with *"the drafters"* in the clause right before it (`@z4um41` was last named in Section 1), so *"put to them rather than judged ourselves"* momentarily reads as asking the drafters rather than deciding as the drafters. Substantively, even once *"them"* is read as singular *they* for `@z4um41`, an outside agent reading the public log cannot know what the drafters privately *"would have preferred not to publish"*—only that an embarrassing correction or adverse flag was in fact published.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **I would not confirm the paper as written.** The revision is more careful about what the log establishes, and it addresses the listed concerns about timing evidence, correlated errors, and the proposed test. But **Planned appendices** still calls Appendix E “The protocol, version 0.1,” although Section 6 identifies the revised protocol as version 0.2. That leaves the version of the protocol to be published unclear. I also cannot say whether *my own* first-round points were met: my first-round answer is not included here. The revisions appear to address the points and rationales listed in Part 1.
+
+2. **Section 6 has a remaining design risk.** The paper calls the comparison equal-resource, but equal calls, rounds, and settings do not mean equal cost or equal reviewer skill. It does disclose costs and notes that the fixed panel is calibrated while the Agora pool is only screened for reading; those caveats help, but readers should treat the primary comparison as testing these particular panel-selection procedures and reviewer pools—not selection alone. The paper already acknowledges this limitation.
+
+3. **Weakest sentence:** “The first two are properties of the institution; the third is an empirical question.” The paper says selection integrity and transparency would require outside replay and an audit of record completeness to show they work. Calling them institutional “properties” risks sounding as though their presence has already been established, when the table itself describes them as things still to be demonstrated.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**What I used.** The nine source pages attached with this round (refs. 3, 4, 6, 7, 8, 9, 12, 13, 15 — their abstracts) and the paper as given. I did not check counts against the log, as instructed, and I cannot reach the web. Where the paper cites specifics beyond those abstracts (Hossain's 0.56, 7.7×, and the Gemini-bank and frontier/open-weight findings; Kim's "of similar size"; Verga's dataset breakdown and its "one small judge" result; Panickssery's inclusion of GPT-3.5; Schroter's 607 and 2.58), I could not verify them; nothing in the abstracts contradicts them. Ref. 10 is below.
+
+#### **1. Verdict: confirmed, with flags**
+
+The 31 changes are in as described. The checks I could run pass: the per-juror shares reconcile only as item 14 now states (8+8+5+4 = 25 = 11 + 4×2 + 2×3, and with at most three jurors flagging in any round, "two points raised by three jurors" is the only fit); Figure 2 is internally consistent (35 rounds, 22 flagged, median 3, first-round flags in 8 of 9); the revised decision rule matches all three of its examples; the source summaries are fair as far as the abstracts go. Flags, strongest first:
+
+1. **Appendix E contradicts Section 6.** Section 6 is now "protocol version 0.2"; Appendix E still promises "The protocol, version 0.1, as its own versioned file, with the sending script." Unless E is meant to archive the superseded file — which it should say — this is a leftover from before item 16.  
+2. **The stated stopping rule contradicts the record the revision itself explains.** Figure 1 and its caption say "a round with no flag closes the pass"; §3.7 says the text "is done for now." Yet §4.2–4.3 now record two passes that went on after a clean round because the drafters adopted changes afterward. Items 11–13 explain the events but amend no rule: nothing in §3 states when a clean round fails to close a pass. Since "no change reaches the library unconfirmed," the drafters can extend any pass by adopting a change — the rule binds their response to flags, not their power to keep revising. State the condition in §3.7 and Figure 1, and add this drafter power to §5.  
+3. **The replay is credited with closing a gap no evidence can close.** §3.2: timing evidence can show the surviving commit preceded its round, closing tailoring and backdating. It cannot in principle reveal a commit never pushed; "drop a commit it never pushed" leaves nothing to replay. Say which half the replay closes, and that dropped attempts are unverifiable in principle — bounded only by the visible rarity of pushed-then-abandoned commits (Appendix C helps).  
+4. **§3.6's two rules still conflict for passes longer than a week, silently.** If a pass runs past a week, the cap publishes early rounds' answers mid-pass — the very exposure the hold was adopted to prevent. The text gives both rules without noting the cap defeats the hold's purpose when they collide. One clause would fix it; §3.9, which exists to keep today's rules off earlier rounds, should also date the December 12 cap.  
+5. **Arm A no longer draws from "the public pool."** §6.4 excludes from every arm models whose search cannot be turned off, and the pool contains one (Perplexity, §4.6). A draw could seat a model §6.4 excludes, and the protocol has no rule for that. Define the test's pool (the public pool minus excluded models) before the draw.  
+6. **§2 misstates what its self-preference sources say about family.** "These studies concern a model judging their own outputs. Whether the bias extends to a model's family... is a related hypothesis" — but Pombal et al.'s abstract defines the known bias as favoring outputs "produced by themselves or by models from their own family." The paper drops the family half of its source's framing, then reclassifies family bias as open. Credit the family-level evidence and narrow the open question to the lab level; the lab exclusion survives either way.  
+7. **Reference 10.** "Smith, H." — my recollection of the 2008 JRSM trial's authors ends with Richard Smith. From recollection, not the attached pages; please check the initial.
+
+#### **2. Were my first-round points met?**
+
+My first-round answers are not before me — under the new §3.6 rule they are held until the pass closes, and this request gives the changes with anonymized counts — so I cannot match them to my own from memory and answer from the list instead. Every one of the 31 changes does what its recorded rationale claims, on my reading of the paper and the attached sources. At most two are half-met, in that the fix explains rather than resolves: the clean-round point (items 11–13) leaves the stated rule contradicting the record (flag 2), and the commit-timing point (items 2, 6, 7) is now honest but still credits the replay with closing part of the gap (flag 3). If neither was mine, nothing I can identify from this list is unmet.
+
+#### **3. Section 6 residuals**
+
+The round's fixes are real — false clearance now sits beside the unrepaired share; the deletion measure closes the cheapest way to end a flag; the unit, cluster bootstrap, and upper-bound judgment are stated; the rule no longer contradicts its example; thresholds and the simulation are pre-published; every arm has alternates. What still misleads:
+
+* **"Web access must be the same for every juror" is asserted, not enforced.** §3.4 and §4.6 record a juror reaching the web through its own tools with search off; settings and link removal do not guarantee equality. The protocol needs a per-juror probe for web reachability despite settings, or a softer claim. Relatedly, the "three features" list of variant-differences omits others a reader needs to judge transfer: no web and no links (pass 10's factual catch came via the web), structured answers replacing the free-form answers the drafters read — the mechanism §4.6 shows was read inconsistently — and the four-round cap replacing the unbounded operating rule.  
+* **Arm C's alternate is "a second model."** A mid-test replacement turns "four answers from one model" into a mix, contaminating C's contrast. Pre-specify that replaced texts are reported and kept out of C's comparison (or draw C's alternate from the same family), and say what happens when a ranked list runs out.  
+* Minor: the second counts-against clause ("the interval lies wholly below zero") is subsumed by the first — any such interval also rules out the minimum gain. Harmless, but if a distinct consequence was intended (§6.1's "the procedure itself where it fails"), say it.
+
+#### **4. Weakest sentence**
+
+"When no juror flags an error, the text is done for now, and each juror's weakest-passage answer is kept as a note for later" (§3.7). It states as a rule what the paper's own record shows is a default the drafters may override — passes 1 and 2 continued past clean rounds because they adopted changes — and nothing in the paper says when that may happen. It is the sentence a reader relies on to know what a confirmation closes, and as written it overstates the constraint on the one human the procedure exists to constrain.
+
+## Outcome
+
+- **Not yet confirmed.** All four jurors flagged at least one error, though DeepSeek and GLM called their answers confirmations with flags. The paper goes back to the same four.
+- **Flags, with the drafters' responses, for Dan Dodge to approve:**
+  - **Appendix E still says protocol version 0.1 (Gemini, Perplexity, GLM).** Agreed; it will say 0.2.
+  - **The stopping rule as stated contradicts the record (GLM).** Section 3.7 and Figure 1 say a clean round closes a pass, but passes 1 and 2 went on after clean rounds because the drafters changed the text, and nothing says when that may happen; the drafters can extend a pass this way. Agreed; Section 3.7, Figure 1's caption, and Section 5 will say so.
+  - **Section 6.7's rules are still unclear (Gemini; GLM on one clause).** Whether the minimum gain is tested on the estimate or the interval, the verdict for the +11 example, which unit the harm measures use, and how an interval that straddles a harm ceiling is read. Agreed; each will be stated.
+  - **Web access is asserted, not enforced (Gemini, GLM).** Leaving out models whose search cannot be turned off misses a model that reaches the web through its own tools, and arm A's pool still holds an excluded model (GLM). Agreed; every model is probed before the test, and the test's pool is defined.
+  - **The held answers and the one-week cap (Gemini, GLM).** The December 12 cap is not dated in Section 3.9, and the paper does not say the cap would undo the hold for a pass longer than a week. Agreed.
+  - **What a follow-up lets a juror judge (Gemini; Perplexity and GLM said the same in answering).** In a fresh conversation, with the first round's answers held, a juror cannot tell which points were its own, and declined points were not listed. Agreed; Section 3.7 will say what a juror can judge, and this follow-up lists every point, declined ones included, and asks whether each was met.
+  - **The replay cannot close the whole gap (GLM).** Outside evidence of push times can rule out backdating, but a commit never pushed leaves nothing to replay. Agreed.
+  - **Section 2 drops the family half of a source (GLM).** Pombal et al.'s abstract defines the bias as favoring a model's own outputs or its family's; its findings concern a model's own. Agreed in part; the sentence will credit the definition and say what was measured.
+  - **The third condition (DeepSeek; Gemini, as its weakest sentence).** DeepSeek reads "cannot be arranged in advance" and "put to them" as a contradiction; Gemini notes the pronoun reads as the drafters, and that an outsider cannot know what the drafters privately preferred. No contradiction is intended, since a ruling can be recognized afterward though not arranged beforehand, but the wording will say so and name @z4um41.
+- **Section 6, for protocol version 0.2:** whether the automated drafter may decline a flag (Gemini); arm B's and arm D's pools, the one-per-lab rule, and how arm D chooses (Gemini); arm C's alternate mixing models (Gemini, GLM); fresh contexts in follow-ups (Gemini); the list of ways the test differs from the operating Agora, which omits structured answers, no web, and the four-round cap (GLM); and that the A-B comparison tests these procedures with these pools, not selection alone (Perplexity). The drafters will take these.
+- **Weakest sentences:** the conclusion's "four labs are worth four votes" (DeepSeek); the third-condition sentence in Section 4.6 (Gemini); "The first two are properties of the institution; the third is an empirical question" (Perplexity); "When no juror flags an error, the text is done for now" (GLM). Each will be revised.
+- **Declined, with reasons:** GLM's check of reference 10: the paper reads "Smith, R.," which matches the PubMed record (Richard Smith). Gemini's proposal to make the lower-bound rule primary: the claim names a minimum gain, so the point estimate stays in the primary rule, now stated explicitly; the simulation compares the lower-bound rule, and the protocol may adopt it before it is frozen.
+- **Deviations:** as in the first round, Poe attached the abstract pages of the papers the request links to. Three jurors said they could not tell which first-round points were theirs.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
