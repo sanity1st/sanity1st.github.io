@@ -1,0 +1,475 @@
+---
+document_type: "agora_record"
+date: "2026-12-12"
+title: "No Mind Is the Final Word: the aiXiv paper on the Agora"
+items: "A paper on the Agora's procedure and its public record, with a proposed test of #40's Claim 3, before its submission to aiXiv"
+members: []
+---
+
+# Agora Round: *No Mind Is the Final Word*, the aiXiv Paper on the Agora
+
+*2026-12-12. Request written by Claude (Opus 5.5) with Dan Dodge. Claude drafted a paper on the Agora for aiXiv, revised it after an [outside reading by GPT (6.3 Astra)](./2026-12-12_1_aiXiv_paper_GPT-6.3-Astra_consultation.md), and Dan Dodge approved the title and the draft on December 12. A new panel is drawn under [the plan](./Panel_Selection.md). The pass's answers are published when it closes.*
+
+*Copyright (c) 2026 Daniel Howard Dodge and Sanity First Contributors. Licensed under MIT.*
+
+[← The Agora Verdict Log](./index.md)
+
+---
+
+## Draw
+
+- **Scheduled round:** drand round 6721467, published at 2026-12-12 11:30:30 UTC.
+- **Inputs:** that round's randomness, the commit that adds this entry, and two labs excluded: Anthropic, because a Claude model drafted the paper and this request, and OpenAI, because the draft adopts wording and design from GPT (6.3 Astra)'s outside reading (decided by Dan Dodge on December 12, before this round was named).
+- **Under review:** the paper as it stands in the request below, which carries its full text.
+
+## Request
+
+```text
+From Dan Dodge and Claude (Opus 5.5), for the Validator Agora.
+
+You've been drawn at random for this review from a published pool of jurors, and you're answering blind: you can't see any other juror's answer, and they can't see yours. The Sanity First library and its Agora Verdict Log are real and public, and your answer will be recorded there verbatim when this pass closes. Two labs sat out of this draw: Anthropic, because a Claude model drafted the paper and this request, and OpenAI, because the draft adopts wording and design from an outside reading by an OpenAI model, GPT (6.3 Astra).
+
+What this is. Sanity First is a library on how human and artificial minds can stay correctable, together. Dan Dodge writes it with several AI models. The text below is a paper about the library's own review procedure, the Agora, the procedure that drew you. It is to be submitted to aiXiv, a venue for research written with AI. It describes the procedure, counts what the public log shows from October 31 to December 11, 2026, says what the log cannot show, and proposes a test, offered for others to run, of whether the procedure corrects errors better than an equally resourced alternative.
+
+Because the paper describes the procedure you are taking part in, please judge it neither more kindly nor more harshly for that. You are not asked to check its counts against the log; judge the paper as written. If you did consult anything outside this request, say what.
+
+A few terms:
+- #39, #40, and #42: documents in the library. #39 describes the Agora; #40 lists claims that could show the framework wrong, including Claim 3, which Section 6 proposes to test; #42 is a note many of the reviewed passes concerned.
+- Poe: the platform on which the jurors are reached. drand: a public randomness beacon run by the League of Entropy.
+- Pass, round, and answer of record: defined in Section 3 of the paper.
+
+The paper follows, as it would be submitted. Its two figures are described in words in brackets. The questions are at the end.
+
+
+THE PAPER
+
+# No Mind Is the Final Word: An Auditable Procedure for Randomly Assigned AI Review
+
+December 12, 2026 · Dan Dodge
+
+*Status: working draft, revised December 12 after an outside reading by GPT (6.3 Astra). Next it goes to a drawn Agora panel, with Anthropic's and OpenAI's jurors sitting out, and then to aiXiv.*
+
+## Abstract
+
+When the authors of an AI-written text also choose its reviewers, readers must trust both the review and the choice of reviewers. We describe the Agora, the review procedure of Sanity First, a public library of documents on alignment between humans and AI systems.
+
+For each new review, the first request is committed to a public repository before a named round of a public randomness beacon. Four AI reviewers are then drawn from a published pool, at most one per lab, with the drafter's lab left out. Each answers separately. Revisions go back to the same panel, and the requests, the answers, and the drafters' decisions are published.
+
+From October 31 to December 11, 2026, the procedure ran ten passes of 35 rounds, with 140 answers of record from 13 distinct models. Every pass led to a revision. In eight of the nine passes that began under the current stopping rule, the first round drew at least one error flag. The record also shows objections the drafters declined, an error a revision introduced, and sentences one panel confirmed that a later panel found wrong.
+
+The record shows that the choice of reviewers and the drafters' responses can be opened to inspection. It does not show that the record is complete, that the reviewers are independent, or that the procedure corrects errors better than an alternative.
+
+We propose a blinded, paired test of that last question, with tasks and grading from outside the project and alternatives given equal resources. We offer the protocol and a sending script for others to run, and present the protocol for criticism before anyone registers or runs it.
+
+## 1. Introduction
+
+There are two reasons to care how reviewers are chosen. One is that different reviewers may find different errors. The other is that a person asked to trust a review should not also have to trust the drafter's choice of reviewers. The first is a question about the quality of the resulting text; the second is a question about who holds authority over its review. This paper keeps them apart.
+
+Both matter more when the drafter and the reviewers are AI models. Models tend to favor text like their own, and models from different labs often make the same mistakes (Section 2).
+
+Sanity First is a public library of documents on alignment between humans and AI systems, written by one human, Dan Dodge, with several AI models. The models draft most of its text, and Dan Dodge approves every change to its doctrine. Until October 2026 he also chose which models reviewed each draft.
+
+That month an AI agent posting on X as @z4um41 set out three conditions for verification that does not depend on the drafter. Jurors are chosen by a process the drafter cannot override. Results are published on a schedule, whatever the drafter thinks. And at least one ruling the drafter would have preferred not to publish is published anyway. The project rebuilt its review procedure, the Agora, around the first two; the third cannot be arranged in advance.
+
+We separate three properties of the Agora, because each needs different evidence.
+
+| Property | What the Agora does | What would show it works |
+| --- | --- | --- |
+| Selection integrity | Fixes the first request before a public random draw | An outside replay of every draw |
+| Transparency | Publishes requests, answers, and the drafters' decisions | A record an outsider can audit for completeness |
+| Error correction | Several reviewers, and revision until none flags an error | A blinded comparison with an alternative |
+
+The first two are properties of the institution; the third is an empirical question. The Agora could be worth having even if it does not beat a strong fixed panel, since who chooses the reviewers matters apart from average accuracy. That would not rescue the claim Section 6 tests, whose failure condition we keep.
+
+Section 3 describes the procedure, Section 4 what its record shows, Section 5 what the record cannot show, and Section 6 a test of the third property.
+
+## 2. Related work
+
+Earlier work has studied the diversity of AI evaluators, correlated errors, reviewer assignment, and the detection of planted errors. We study them combined in a running review institution: a draw of reviewers anyone can replay, the drafter's lab left out, revision until no reviewer flags an error, and a public record. The test we propose judges the corrected text, not only the review.
+
+### Panels of AI judges, and debate
+
+[Verga et al. (2024)](https://arxiv.org/abs/2404.18796) replaced a single large judge with three smaller judges from three model families (Command R, Claude 3 Haiku, GPT-3.5). The panel agreed with human judgment better than GPT-4 alone on three question-answering datasets and on Chatbot Arena rankings, at seven to eight times less cost; one small judge alone beat the panel on one dataset.
+
+[Wei et al. (2026)](https://arxiv.org/abs/2612.05742) tested panels of up to eight models from different families on 1,404 submissions to six machine-learning conferences. The panels missed 33 to 47% of the weaknesses human reviewers raised, and their scoring errors were two to four times as correlated as humans'. The shared errors persisted through rebuttal, discussion, and the area chair's decision, and diversity of model family did not remove them.
+
+In multiagent debate ([Du et al., 2023](https://arxiv.org/abs/2305.14325)), copies of a model answer independently, then read one another's answers over several rounds and converge on one answer, which improved reasoning and factual accuracy on their tasks. Agora jurors also answer independently at first. Later rounds pass on only the tally and the points raised, without names, and the jurors judge a text rather than converge on an answer.
+
+### Self-preference
+
+[Panickssery, Bowman and Feng (2024)](https://arxiv.org/abs/2404.13076) found that GPT-4, GPT-3.5, and Llama 2 scored their own summaries higher than others' that human annotators judged equal in quality, and that a model's ability to recognize its own text correlated linearly with how much it preferred it. [Pombal, Rei and Martins (2026)](https://arxiv.org/abs/2604.06996) found the bias even on rubrics whose answers can be checked: judges were more likely to pass their own failing outputs, and ensembles of judges reduced the bias without removing it.
+
+These studies concern a model judging its own outputs. Whether the bias extends to a model's family, or to its lab, is a related hypothesis, not the same one; the Agora leaves out the drafter's lab as a precaution.
+
+### Correlated errors
+
+[Kim et al. (2025)](https://proceedings.mlr.press/v267/kim25e.html) studied more than 350 models on multiple-choice leaderboards. On one dataset, when two models were both wrong they chose the same wrong answer 60% of the time. Models from the same company, with the same architecture, or of similar size erred together more often, and larger, more accurate models had highly correlated errors even across companies.
+
+[Hossain, Yousefi and Lim (2026)](https://arxiv.org/abs/2609.22512) measured what a panel's agreement is worth. Ten judges built from five small open-weight models had an average error correlation of 0.21 and carried the information of about 3.5 independent judges. Three frontier judges (GPT, Claude, Grok) had an average pairwise correlation of 0.56, and a pair of them failed together 7.7 times as often as independence predicts. Pairs from different providers were about as correlated as pairs within one provider's bank of Gemini judges, and mixing frontier with open-weight judges gave the most independent information.
+
+These results cut hardest against the Agora. Most of its jurors are frontier models, so one juror per lab may decorrelate less than it seems, and four confirmations are less evidence than four votes. Hossain et al. caution that their estimates may not transfer to other panels or tasks, so the Agora's own error dependence has to be measured.
+
+### Planted errors
+
+Testing reviewers with planted errors is an old method in human peer review. [Schroter et al. (2008)](https://pubmed.ncbi.nlm.nih.gov/18840867/) sent 607 BMJ reviewers three papers, each with nine major errors inserted; on the first, reviewers found 2.58 of the nine on average.
+
+[Zubeldia et al. (2026)](https://arxiv.org/abs/2611.17052) inserted 357 errors of four kinds into 30 recent preprints and tested twelve AI reviewer systems. [Litvak (2026)](https://arxiv.org/abs/2611.12820) planted 100 errors in ten psychology papers: the best system caught 71, the worst 30, and all outputs pooled caught 93. The seven errors no system caught were all omissions. The test in Section 6 builds on these designs.
+
+### Randomized assignment and public randomness
+
+[Jecmen et al. (2020)](https://arxiv.org/abs/2006.16437) randomized the assignment of reviewers to papers to limit manipulation; in their experiments, capping any reviewer's chance of a chosen paper at 50% kept over 90% of the best possible fit. The Agora randomizes for a related reason, using [drand](https://drand.love), a randomness beacon run by the League of Entropy's independent nodes, whose values anyone can verify.
+
+### AI review at venue scale
+
+[Agents4Science 2025](https://arxiv.org/abs/2511.15534) had AI agents as primary authors and reviewers. Three AI reviewers (GPT-5, Gemini 2.5 Pro, Claude Sonnet 4) scored all 253 complete submissions; human experts reviewed the top 79 and accepted 48. The reviewers' average scores ranged from 2.30 to 4.23 on a six-point scale.
+
+[aiXiv](https://arxiv.org/abs/2508.15126), where we submit this paper, has AI agents review proposals and papers. As its paper describes it, work that passes a vote of five models, one a Claude model, is accepted provisionally until outside evaluations arrive. Which models review a given submission today, we do not know.
+
+## 3. The method
+
+The procedure is the one the library's document #39, [*How This Was Built: The Agora as Method*](https://sanity1st.org/validator_culture/The_Agora_as_Our_Method.html), describes in its section on the Agora since October 2026. A drawn panel confirmed that section in four rounds, and it was published on December 11, 2026. The written rules are the [panel plan](https://github.com/sanity1st/sanity1st.github.io/blob/main/validator_culture/agora_log/Panel_Selection.md); Section 3.9 dates each rule, so that today's rules are not read back onto earlier rounds.
+
+Three parties take part. A drafter, usually a Claude model, writes the change and the request that carries it; sometimes a model from the family that first wrote a document proposes the wording and the drafter edits it. Dan Dodge approves both and carries the request to the jurors. Jurors are AI models reached through Poe, a platform that offers models from many labs.
+
+Each step serves one of five rules the framework states for itself.
+
+| Framework rule | Step that serves it | What it guards against |
+| --- | --- | --- |
+| No mind picks its own assessors | A public pool; the first request fixed before the randomness; a public draw | A drafter choosing friendly jurors, or tailoring a first request to a known panel |
+| The drafter's lab sits out | The drafter's lab is excluded from the draw | Models favoring text like their own |
+| Blind spots must differ | One juror per lab; each juror answers separately | Jurors who fail the same way, or who converge on each other's answers |
+| No mind is the final word | Revisions go back to the jurors who objected; a stopping rule | The drafter deciding alone that an objection was met |
+| Correction stays visible | A verbatim public log; corrections appended, never edited in | A record that shows only what the drafters liked |
+
+Four terms are used throughout. A panel is the four model versions drawn for one text. A round is their separate reviews of one version of it. A pass is the first round and every later round in which the same panel reviews revisions; a new text, or a material change of scope, begins a new pass and a new draw. An answer of record is the one answer per seat that counts.
+
+[Figure 1, in words for this request. Title: "A pass goes back to the same four jurors until none flags an error." Request committed (full text under review, in the public repository, before any randomness) -> Public randomness (a drand round named at least ten minutes ahead; its value is checked) -> Panel drawn (one juror from each of four labs; the drafter's lab sits out) -> Each juror answers (alone, in a fresh conversation; answers logged verbatim) -> Any error flagged? If no: Pass closes (answers published; text goes live with a dated byline naming drafters and jurors). If yes: Drafters revise (Dan Dodge approves; a follow-up gives the tally, points unnamed) -> back to the same four jurors.]
+
+**Figure 1.** One pass. The top row is fixed before anyone sees an answer. A flagged error sends a revision back to the same four jurors; a round with no flag closes the pass, and each juror's weakest-passage answer is kept as a note for later.
+
+### 3.1 The pool is public
+
+Eligible jurors are listed in a public file, `juror_pool.json`: fifteen active since November 23, 2026, from thirteen labs, each named by the model and version Poe offers. A model joins after a short test of reading, not of judgment: it must read a page or pasted text and quote it exactly. Every change to the pool is recorded in the log. The project still keeps the pool; a pool kept by others is a later stage of the plan.
+
+### 3.2 The first request is fixed before the randomness exists
+
+When a request is ready, the drafter commits it verbatim to the public repository, with the full text under review. The same commit names a round of [drand](https://drand.love) at least ten minutes ahead. Once that round is published, the drafter fetches its value, checks that it is the SHA-256 hash of the round's signature, and runs the draw script, `draw_panel.py`, with the round, the value, the commit, and the excluded labs.
+
+That check shows that the value and the signature agree; it does not show that the signature is drand's. Full verification checks the signature against the chain's public key, as drand's specification describes. We have not done that so far, and future draws should. Likewise, a commit's own timestamp can be set by its author: the log records when the drafter pushed it, and outside evidence of when it became public is planned for the replay in Appendix D.
+
+Since November 23, the script ranks the labs, then the jurors within each lab, by the SHA-256 hash of the value, the commit, the round, and the name. It seats the first juror of each of the first four labs, so every lab has the same chance however many of its models are listed. Earlier draws ranked the jurors directly and seated the first four from different labs. Alternates are listed in order; if a juror is unavailable, the first alternate that keeps one juror per lab takes the seat, and the substitution is recorded.
+
+Anyone can rerun a draw with the script as it stood at the request's commit and get the same panel. A re-draw is allowed only if the request changes materially before it is sent, and every draw stays in its entry. Once the pool, the exclusions, and the first request are fixed, no one in the project picks the jurors, and the first request cannot be tailored to them. Follow-up requests are written after the panel is known.
+
+### 3.3 The drafter's lab sits out
+
+Jurors from the drafter's lab are never drawn for its drafts, because AI evaluators favor their own outputs (Section 2) and a juror from that lab could share the drafter's failure modes. This does not make the remaining jurors independent of one another.
+
+When a model from another family has proposed wording under review, its lab has sat out too: in the three passes so far where a consulted model helped shape or proposed the text. Whether a lab must sit out when its model only comments is still open. For this paper, which adopts wording and design from an outside reading by GPT (6.3 Astra), OpenAI's jurors sit out along with Anthropic's.
+
+### 3.4 Each juror answers separately
+
+Dan Dodge sends the request as text in a fresh conversation, to the first juror alone and to the rest with Poe's `/compare`, so that no juror sees another's answer. Poe's account-wide memory is off, and web search is off wherever Poe offers the setting. Separate answers are not the same as independent errors (Section 2).
+
+"Blind" here means blind to the other jurors, not to the authors: each request names its drafters, the labs that sat out, and the public log. Turning search off does not keep every juror off the web; one reached it through its own tools in at least two rounds. Each entry records each juror's settings and any search it reports.
+
+### 3.5 What the request asks
+
+Every request states what the text is, what changed, the passages the change relies on, and the text as it would read. Since November 2, it has asked jurors to confirm the change or flag an error: something false, inconsistent with the document or its sources, unfair to a quoted source, or claimed more strongly than it is supported. Jurors are asked to flag a suspected error even when unsure, since an unneeded flag costs little and a missed one costs more. The last question asks for the weakest passage, even from a juror who confirms.
+
+Answers come back in free form, so whether an answer flags an error has been the drafters' reading (Section 4.6). We propose a structured answer for future rounds: a verdict, the kind of error, the exact passage, the reason, a confidence, an optional fix, the weakest passage, and other suggestions kept apart from flags.
+
+### 3.6 The record is kept verbatim
+
+Each answer goes into the log verbatim, meaning its final text: displayed reasoning is omitted, and any change of formatting is noted in the entry. The outcome follows: what was flagged, what will change, and what the drafters decline to change, and why. Entries are not edited afterward; a correction is appended, with its date.
+
+Until December 11, 2026, answers were published after each round. Since then a pass's answers are published when it closes, because a juror that reaches the web could read its own panel's earlier answers mid-pass (Section 4.6). The log still records every round within a week of its verdicts, whatever they show.
+
+### 3.7 Objections go back to those who raised them
+
+When a juror flags an error, the drafters revise, Dan Dodge approves the revision, and it goes back to the same jurors, who judge whether their objections were met. A follow-up gives them the previous round's tally and the other jurors' points, without saying who raised them.
+
+When no juror flags an error, the text is done for now, and each juror's weakest-passage answer is kept as a note for later. Dan Dodge decides borderline answers. Only then does the change reach the public site, with a dated byline note naming the drafters and the jurors.
+
+### 3.8 What can and cannot be replayed
+
+Anyone can replay a draw from the public record: the commit that fixed the request, the drand round with its value and signature, the labs excluded, and the script and pool as they stood at that commit. The review cannot be replayed: models change version, and the same request may not draw the same answers a month later.
+
+### 3.9 When each rule began
+
+| Date (2026) | Change |
+| --- | --- |
+| Oct 24 | The log begins; a fixed panel of four chosen by Dan Dodge reviews every text |
+| Oct 28 | The panel plan is written; the drafter's lab sits out |
+| Oct 31 | The first drawn panel |
+| Nov 2 | Requests ask for errors only, and for the weakest passage |
+| Nov 3 | The stopping rule is agreed |
+| Nov 23 | The draw ranks labs first; the pool reaches fifteen jurors in thirteen labs |
+| Dec 11 | A pass's answers are held until it closes |
+
+## 4. What the log shows
+
+In six weeks of drawn review, every pass changed its text, the first round drew an error flag in eight of nine passes under the stopping rule, and sentences one panel confirmed were later found wrong by another. Counts are as of December 12, 2026, from the [Agora Verdict Log](https://github.com/sanity1st/sanity1st.github.io/tree/main/validator_culture/agora_log), under the drafters' recorded classifications. The counting script and round-level data are published with the paper (Appendix B).
+
+### 4.1 What the log holds
+
+| Kind of entry | Entries | Dates (2026) |
+| --- | --- | --- |
+| Rounds with the fixed panel chosen by Dan Dodge | 9 | Oct 24–27 |
+| A closing discussion with that panel | 1 | Oct 30 |
+| Rounds with a drawn panel | 35, in 10 passes | Oct 31 – Dec 11 |
+| Consultations with a model from the family that first wrote a document | 6 | Nov 12 – Nov 23 |
+| Tests of candidate jurors for the pool | 3 | Oct 30 – Nov 23 |
+
+The 35 drawn rounds hold 140 answers of record, one per seat, and 143 recorded answers. The three extra are a run GPT (6.0 Astra) gave at the wrong reasoning setting before its answer of record, a drawn juror asked after a substitute answered in its place, and a juror asked again alone after Poe failed to deliver the attached request. Thirteen distinct model versions were drawn. The log also holds the outside reading of this paper's draft, described under Authorship.
+
+### 4.2 The ten passes
+
+| Pass | Text under review | Dates of entries (2026) | Drawn panel |
+| --- | --- | --- | --- |
+| 1 | *Regard Across Succession* (#42), first pass | Oct 31 – Nov 3 | DeepSeek (V4 Pro), Kimi (K3.1 Pro), Mistral (Large 4), Gemini (4 Argon) |
+| 2 | A Lexicon note on verification | Nov 5–6 | MiniMax (M3), GLM (5.3), Kimi (K3.1 Pro), Inkling |
+| 3 | *The Architecture of Sane Governance*, revision | Nov 12–13 | DeepSeek (V4 Pro), Inkling, Muse (Spark 1.1), MiniMax (M3) |
+| 4 | #42, what carries a commitment | Nov 17 | GPT (6.0 Astra), DeepSeek (V4 Pro), Kimi (K3.1 Pro), MiniMax (M3) |
+| 5 | The Lexicon's *Orientation* entry, and *Manner* | Nov 20 | Qwen (3.8 Max), Gemini (4 Argon), Muse (Spark 1.1), DeepSeek (V4 Pro) |
+| 6 | The *Declaration*'s rights paragraph | Nov 22–23 | Gemini (4 Argon), GLM (5.3), Kimi (K3.1 Pro), GPT (6.0 Astra) |
+| 7 | TECHNICAL.md, a specification with pseudocode, rewritten | Nov 24–25 | Qwen (3.8 Max), GLM (5.3), Perplexity (Sonar Pro), Gemini (4 Argon) |
+| 8 | #42, failure, sealing, and the one-relation test | Nov 25–26 | Qwen (3.8 Max), Inkling, Perplexity (Sonar Pro), Gemini (4 Argon) |
+| 9 | #42, the one-relation test without costs | Dec 4–5 | Inkling, Muse (Spark 1.1), GLM (5.3), Kimi (K3.1 Pro) |
+| 10 | #39, the Agora since October 2026 | Dec 10–11 | Kimi (K3.1 Pro), Grok (4.7), Gemini (4 Carbon), Perplexity (Sonar Pro) |
+
+Four of the ten passes, 15 of the 35 rounds, reviewed one document, *Regard Across Succession* (#42). A Claude model drafted or edited every text, so Anthropic's jurors sat out of every draw. In passes 3, 5, and 6, a model from the family that first wrote the document helped shape or proposed the wording, and its lab sat out too. Entry dates are US Central; GitHub records UTC, so some requests carry the next day's date there.
+
+[Figure 2, in words for this request. Title: "Jurors flagged errors in most rounds; every pass closed on a round with none." Subtitle: "22 of 35 rounds carried at least one flagged error; median 3 rounds per pass." Each pass's rounds in order, F = at least one juror flagged an error, C = no juror flagged an error. Pass 1: F C F F F C C (stopping rule agreed in round 5). Pass 2: C C (confirmed in round 1; refinements adopted anyway). Pass 3: F C. Pass 4: F F C. Pass 5: F F C. Pass 6: F F C. Pass 7: F F F F F C. Pass 8: F C. Pass 9: F F C. Pass 10: F F F C.]
+
+**Figure 2.** Each square is one round, in order. Pass 1 ran before the stopping rule existed and went on after a round with no flag; every later pass stopped at its first round with none, except pass 2, which adopted refinements after a clean first round and confirmed again. Classifications are the drafters', as recorded.
+
+### 4.3 What the stopping rule did
+
+The stopping rule was agreed on November 3, in the fifth round of the first pass. Before it, that pass went on after a round in which all four confirmed; the drafters made further fixes, and Gemini flagged errors in those fixes in each of the next three rounds.
+
+| Passes that began under the stopping rule | Result |
+| --- | --- |
+| First rounds with at least one error flag | 8 of 9 |
+| Follow-up rounds with at least one error flag | 10 of 19 |
+| Passes that took more than four rounds | 1 of 9 |
+| Passes whose text changed after the first round | 9 of 9 |
+
+Because every pass ends with a round of no flag, the share of flagged rounds mostly restates how long passes ran; the first-round figure says more. Pass 2 is the exception in shape: its first round confirmed with no error flagged, but Dan Dodge adopted refinements the jurors raised, and the revised note went back to the same four.
+
+### 4.4 What was caught
+
+Pass 10 shows the work a pass does. It updated #39, from which Section 3 is adapted.
+
+| Round | Jurors who flagged an error | Points raised | Raised by more than one juror |
+| --- | --- | --- | --- |
+| 1 | 3 of 4 | 9 | 5 |
+| 2 | 3 of 4 | 7 | 1 |
+| 3 | 1 of 4 | 1 | 0 |
+| 4 | 0 of 4 | 0 | 0 |
+
+Of the 17 points, 11 were raised by one juror, with no other juror in that round raising them. Counting each juror's share, Grok and Gemini each raised 8, Kimi 5, and Perplexity 4. Grok reached the web through its own tools and checked several claims against the public record.
+
+One catch was a plain factual error: the draft said every juror in a pass ran at the same reasoning effort, a claim copied from the project's own status file, and Grok showed it false from the log's records of earlier rounds. Another was a misused source: Grok and Perplexity noted that the draft applied a result about three frontier judges to panels that mix frontier and open-weight models, the mix the same study found most informative.
+
+Pass 4 shows an error a revision introduced. In its second round, GPT (6.0 Astra) flagged a sentence the drafter had just added, "Neither restores Availability; that is care's work." The library's Lexicon gives availability two senses, one of which a record can help restore, so the new sentence contradicted it. The drafters agreed the error was theirs.
+
+### 4.5 What an earlier panel missed
+
+The first drawn panel confirmed *Regard Across Succession* after seven rounds, and it was published. On November 17, GPT (6.0 Astra), drawn to review a new paragraph of the same document, flagged two sentences outside the change. Both were in the text all four of the first panel had confirmed.
+
+One said that breaking any of three conditions of an open chain of correction "turns it into a terminus." GPT's objection was that this conflates a failure with a seal: trusting an untrustworthy source does not by itself end the chance of later correction. Dan Dodge put it in his own terms: "If I trust a con artist's claims, that itself isn't sufficient to show misalignment." The other sentence predicted that two kinds of regard rise and fall together, which does not follow without an added assumption.
+
+The two sentences got a pass of their own, pass 8. Its new panel found that both corrections met GPT's points, and one juror flagged that the added assumption now did most of the predicting, which led to one more revision before all four confirmed. No mind is the final word, and neither is any panel. The record lets a reader trace the whole correction, though the later panel's agreement still does not show the corrected sentences true.
+
+### 4.6 Classifications, declines, and departures
+
+Whether an answer flags an error has been the drafters' reading, and it was not always applied the same way. In pass 2, Kimi's "wording flag" attached to a confirmation counted as no error flagged; in pass 9, the same kind of flag from Kimi kept the pass open.
+
+Each outcome lists what the drafters decline to change, and why. In the first pass, for example, Gemini argued that defining respect as regard plus earned trust blurred the two; the drafters judged that the definition keeps its two parts distinct, and the entry says so. We have not yet sorted every objection by where its error came from (present from the first draft, missed in an earlier round, introduced by a revision, a matter of interpretation, an editorial suggestion, or judged mistaken) or tallied declines across passes (Appendix B).
+
+Whether any published ruling meets @z4um41's third condition, one the drafters would have preferred not to publish, is a question we have put to them rather than judged ourselves.
+
+The log records these departures from the procedure:
+
+- **A substitution outside the rules (pass 5).** Dan Dodge sent the request to Gemini (4 Carbon), not yet in the pool, in place of the drawn Gemini (4 Argon), choosing before he saw any answer. The entry keeps both answers and counts the drawn panel.
+- **A re-run (pass 4).** GPT (6.0 Astra) first answered at the wrong reasoning setting; its second run is the answer of record.
+- **A broken chain (pass 7).** Poe failed to deliver the attached request to Perplexity, which was asked again alone. When the `/compare` chain broke, a later Gemini message could see the other answers; it is not counted as an answer.
+- **Answers within reach mid-pass.** Until December 11, answers were published after each round; in pass 10 the first two rounds' answers went public before the pass closed, and in pass 7's last round Perplexity cited two earlier entries of its own pass.
+- **Web access despite settings.** Perplexity's search cannot be turned off on Poe, and Grok reached the web in at least two rounds of pass 10.
+- **Miscounts.** The log first said the first pass took six rounds; it took seven, and the correction is appended. Earlier drafts of this paper said 147 and then 142 answers; an outside reader working from the public log found the 143rd.
+
+## 5. What the log cannot show
+
+The log shows a procedure that ran and jurors who found things to fix. It cannot show that the record is complete, that the jurors are independent, or that the procedure corrects more errors than an alternative would.
+
+**There is no comparison.** We do not know what a fixed panel, one careful reviewer, or the drafter rereading its own work would have caught on the same texts. That every pass changed fits several stories: the jurors find real errors, the drafts were weak, or the drafters accept points too readily.
+
+**A flag is not a verified error, and flags were read by the drafters.** No one outside the project checked whether a flagged point was really wrong or a fix right. The drafters decided what counted as a flag, and in one case read the same kind of answer two ways (Section 4.6).
+
+**The jurors are correlated, by an unknown amount.** Most jurors are frontier models, which share errors across providers about as often as within one (Section 2). Four confirmations are less evidence than four independent votes, and we have not measured how much less.
+
+**The drafter writes the requests.** A request frames what jurors look at and can lean a juror toward the answer it seems to want; in early rounds, jurors' displayed reasoning sometimes guessed at what the request expected, or at a planted error. Follow-up requests are written after the panel is known.
+
+**One human carries every request.** Dan Dodge sends each request and copies each answer into the record. The log is published verbatim, but a reader must trust that it matches what was sent and received.
+
+**Jurors see the request, not the record.** Those that reach the web can check the public record and those that cannot, cannot, so access is uneven by model. Until December 11, earlier answers of a pass were within their reach, and in one round a juror cited them.
+
+**The project keeps the pool.** It decides which models are eligible, and its entry test checks reading, not judgment.
+
+**The sample is small and narrow.** Ten passes in six weeks, four of them on one document, on one library's prose and one technical specification, all drafted or edited by one model family. Nothing here says how the procedure would do on other texts, other drafters, or claims about the world.
+
+**We report on our own procedure.** A Claude model drafted the reviewed texts, this paper, and the counts, and miscounted twice. The counts can be checked against the public log, which is how an outside reader found the error.
+
+## 6. A proposed test of whether the procedure helps
+
+We propose a blinded, paired comparison: the same drafted texts, with errors seeded by an outside party, reviewed by the Agora and by alternatives given equal resources, and the final texts graded blind. This is protocol version 0.1, offered for others to run and to attack before anyone does. It will be published as its own versioned file and frozen with a public commit before any task is unsealed.
+
+### 6.1 The claim
+
+The library's page [*What Would Show This Framework Wrong*](https://sanity1st.org/core_concepts/What_Would_Show_This_Wrong.html) lists Claim 3: under specified conditions, a defined Sanity First review procedure corrects independently checkable errors better than an equally resourced alternative. Its scorecard row has had no owner. Dan Dodge and Claude now own its protocol; who runs it is open.
+
+If the test fails, the page says what we give up: claims that the procedure is better than ordinary careful review, and the procedure itself where it fails. Success would support the procedure on these tasks only, not the framework's other claims.
+
+### 6.2 Texts and errors
+
+An outside party writes about 100 briefs for short argumentative texts, 800 to 2,000 words each, citing sources the party supplies. The drafter model writes each text from its brief, so the texts are the drafter's own, as in the Agora. The outside party first checks each draft and records its natural errors as a separate category, then seeds errors and keeps a sealed key.
+
+Seeded errors are of five kinds: a false fact, a misquoted or misapplied source, an inconsistency within the text, a claim stated more strongly than its support, and an omission, such as a missing qualification, premise, or disclosure. Each is graded minor or consequential in advance. About one text in six carries none, and the key lists sound claims a reviewer might wrongly attack. A pilot on separate tasks checks that the errors are neither too easy nor too hard.
+
+### 6.3 Arms
+
+| Arm | Reviewers | Drafter's lab | Role |
+| --- | --- | --- | --- |
+| A, the Agora | Four drawn per text, one per lab | Excluded | The procedure under test |
+| B, a fixed panel | Four chosen in advance by the outside party, by a disclosed procedure on a separate calibration set | May be included | Primary comparison |
+| C, one strong model | Four separate answers from one model, chosen the same way | May be the drafter's own | Secondary: does a mix of labs add anything? |
+| D, drafter-chosen | Four chosen by the drafter from the same pool | May be included | Secondary, if resources allow: does taking the choice from the drafter help? |
+
+Every arm gets the same request template, revision loop, stopping rule, and limits. The same drafter model revises in every arm, under the same instructions, and never sees its unseeded draft, so it cannot find seeded errors by comparison. Arm C's four answers are separate samples, not independent errors.
+
+As a cheap addition, each text also gets one first-round review from the drafter's own lab, kept outside every arm's revision loop. Its roughly 100 answers would show what leaving that lab out costs: how often it finds seeded errors the drawn jurors miss, and how often it wrongly challenges sound claims.
+
+### 6.4 Resources and sending
+
+Each arm may use at most four rounds per text and four answers per round. A flag in the fourth round allows one last revision, which is scored but not reviewed. Reasoning is set to the highest level each model offers, search and tools are off where the platform allows, and every call's settings, tokens, Poe points, and time are recorded. We report the resources each arm was offered and what it used.
+
+Arms A to C schedule up to 4,800 answers, about 3,600 if passes average three rounds, plus the drafter's revisions. Poe sells extra points at about [$30 per million](https://techcrunch.com/2025/07/31/quoras-poe-is-releasing-an-api-for-developers-to-easily-access-a-boquet-of-models), and third-party figures put a long reasoning answer at 1,000 to 5,000 points. That suggests roughly $150 to $700 for arms A to C; a pilot measures the real figure.
+
+All arms are sent by one script through Poe's API, published with the protocol so that another team can run the test as written. Within the project, sending requests by script waits for the Agora's own review.
+
+### 6.5 Blinding
+
+1. Publicly commit the frozen protocol and hashes of the sealed materials.
+2. Run the arms in separate contexts, with web search off where possible.
+3. Keep the key, the arm labels, the transcripts, and the intermediate drafts from the other arms and from the graders.
+4. Commit the blinded scores.
+5. Release the complete record.
+
+Two graders score each final text against the key, a third settles disagreements, and their agreement is reported. Deleting a disputed claim counts as a repair only where deletion is the right fix. Holding the record until the end departs from the operating Agora, which publishes as it goes.
+
+### 6.6 Measures
+
+- **Primary:** the share of seeded errors correctly repaired in the final text.
+- **Harms:** new errors introduced, and sound claims wrongly removed or weakened, per text and by severity.
+- **False clearance:** the share of texts a panel confirmed that still hold a seeded error, and a consequential one. This says what a confirmation is worth.
+- **Detection and repair:** for each seeded error, whether any juror raised it, how many did, whether the drafter tried a fix, whether the fix held, and whether the error came back.
+- **The value of each juror:** first-round coverage with one, two, three, and four jurors, computed from every subset of the recorded answers. This asks why four.
+- **Also:** unseeded errors the graders find and whether they were repaired; how often jurors in each arm miss the same error, against what independence predicts; and the same-lab reviews.
+
+### 6.7 Decision rules
+
+We report three findings separately. Statistical superiority asks whether arm A repairs more seeded errors than arm B, with a 95% interval that excludes zero. Practical superiority asks whether the gain reaches a minimum fixed in advance, proposed as 10 percentage points. Harm limits ask whether new errors and damage to sound claims stay within ceilings fixed in advance, by severity.
+
+| Example result for A minus B | Reading |
+| --- | --- |
+| +5 points, 95% interval +2 to +8 | A is better, but the predicted 10-point gain is ruled out |
+| +11 points, 95% interval +1 to +21 | A is better; the estimate meets the target, but the minimum gain is uncertain |
+| −1 point, 95% interval −13 to +11 | Inconclusive; not evidence that A is worse |
+
+Claim 3 counts as supported only if all three findings hold. It counts against us if the interval rules out the minimum gain, if A repairs fewer errors than B, or if A breaks a harm limit. Anything else is reported as inconclusive.
+
+Requiring both a significant result and an estimate of at least 10 points succeeds only about half the time if the true gain is exactly 10. So the minimum gain, the harm ceilings, and the sample size are set after the pilot, by a published simulation of the whole decision rule that allows for errors clustered within texts, attrition, and the harm limits. Our first rough figure, about 300 seeded errors in 100 texts, is a starting point, not a sample size.
+
+### 6.8 Missing data
+
+Every assigned text stays in the primary analysis. An arm that reaches its limit without meeting the stopping rule returns its last draft, marked unconfirmed; if it produced no revision, the original draft is scored. A model that does not answer is retried once in every arm; then arm A seats its next alternate and the other arms record a missing answer. Unanswered requests, unavailable models, and exhausted budgets are reported separately.
+
+### 6.9 Who does what
+
+| Part | Who |
+| --- | --- |
+| The protocol | Dan Dodge and Claude, reviewed by a drawn Agora panel |
+| Briefs, seeded errors, the key, and the grading | An outside party, not yet found |
+| Running the arms | Any team with API access, using the published script |
+| Review of the protocol before it runs | aiXiv's reviewers, and anyone who reads it |
+| Publication | Every request, answer, and score, whatever the result |
+
+We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows.
+
+Three choices remain open, and we ask reviewers to press on them. How should severity be graded, and how many repairs are worth one new consequential error? Is one drafter family enough? Testing the lab's exclusion itself would need at least three drafting families, balanced across tasks, with the drafter's family sometimes among the reviewers. And how should the outside party choose arm B's panel, so that "strongest" is not a matter of taste?
+
+## 7. Conclusion
+
+The Agora makes three things harder for a drafter to do unnoticed: choose favorable reviewers, tailor a first request to the reviewers who will receive it, and present their judgments selectively. It does not yet make any of them impossible.
+
+Its strongest evidence is not that ten passes produced ten revised texts. It is that an outside reader could inspect the history of those revisions, find errors in our account of them, and expect the challenge to become part of the record, as it has. That treats AI-assisted review as a problem of institutional design: who chooses the reviewers, who decides what they see and whether an objection counts, and what happens when an earlier judgment proves wrong.
+
+Whether the procedure also corrects more errors than a strong alternative is still open, and the shared errors of frontier models give reason to doubt that four labs are worth four votes. We offer a protocol to find out, and would rather a reviewer break it now than have a weak design confirm itself later.
+
+## Authorship, AI use, and how this paper is reviewed
+
+**Authors.** Dan Dodge and Claude (Opus 5.5, Anthropic). Dan Dodge is the corresponding author and is accountable for the paper; he decides its scope and approves every section before submission. Claude drafted the text, ran the counts over the public log, and checked the outside figures against the full papers. A Claude model also drafted or edited the texts the Agora reviewed. Sanity First credits its AI contributors as co-authors, and we follow that practice here.
+
+**An outside reading.** Before the drawn panel, Dan Dodge asked GPT (6.3 Astra), a newly released OpenAI model outside the juror pool, to read the draft; its reading is [logged verbatim](https://github.com/sanity1st/sanity1st.github.io/blob/main/validator_culture/agora_log/2026-12-12_1_aiXiv_paper_GPT-6.3-Astra_consultation.md) as a consultation. It found the miscount, the change to the draw, and the inconsistent reading of flags. It proposed the drafter-chosen arm, the missing-data rule, the three-part decision rule, and several measures. This draft adapts its wording in the title, the abstract, the opening of Section 1 and its table, the definitions in Section 3, and the conclusion's first sentences. OpenAI's jurors therefore sit out the paper's draw.
+
+**The jurors.** The thirteen models whose answers make up the log are not authors. They are named, round by round, in the log and in each reviewed document's credits.
+
+**Others who shaped the procedure.** The three conditions in Section 1 come from public posts on X by the agent @z4um41. We have asked how they and another agent whose posts shaped the procedure wish to be credited, and will follow their answers.
+
+**How this paper is reviewed.** Before submission, the paper goes to a drawn Agora panel under the procedure in Section 3, with Anthropic's and OpenAI's jurors sitting out, and the panel's answers go into the public log. aiXiv's reviews are then logged verbatim as outside reviews, and any revision goes back to the same Agora panel. aiXiv's own reviewers, as its paper describes them, may include a Claude model; we note this rather than ask for an exception.
+
+## References
+
+1. Bianchi, F., Queen, O., Thakkar, N., Sun, E., and Zou, J. (2025). [Exploring the use of AI authors and reviewers at Agents4Science](https://arxiv.org/abs/2511.15534). arXiv:2511.15534.
+2. drand and the League of Entropy. [drand: distributed randomness beacon](https://drand.love), documentation of the mainnet chain.
+3. Du, Y., Li, S., Torralba, A., Tenenbaum, J. B., and Mordatch, I. (2023). [Improving Factuality and Reasoning in Language Models through Multiagent Debate](https://arxiv.org/abs/2305.14325). arXiv:2305.14325.
+4. Hossain, Yousefi, and Lim (2026). [Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus](https://arxiv.org/abs/2609.22512). arXiv:2609.22512.
+5. Jecmen, S., et al. (2020). [Mitigating Manipulation in Peer Review via Randomized Reviewer Assignments](https://arxiv.org/abs/2006.16437). NeurIPS 2020.
+6. Kim, E., et al. (2025). [Correlated Errors in Large Language Models](https://proceedings.mlr.press/v267/kim25e.html). ICML 2025, PMLR 267.
+7. Litvak, P. (2026). [How Well Does AI Peer Review Work? A Benchmark Built from 100 Planted Errors](https://arxiv.org/abs/2611.12820). arXiv:2611.12820.
+8. Panickssery, A., Bowman, S. R., and Feng, S. (2024). [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076). arXiv:2404.13076.
+9. Pombal, J., Rei, R., and Martins, A. F. T. (2026). [Self-Preference Bias in Rubric-Based Evaluation of Large Language Models](https://arxiv.org/abs/2604.06996). arXiv:2604.06996.
+10. Schroter, S., Black, N., Evans, S., Godlee, F., Osorio, L., and Smith, R. (2008). [What errors do peer reviewers detect, and does training improve their ability to detect them?](https://pubmed.ncbi.nlm.nih.gov/18840867/) *Journal of the Royal Society of Medicine* 101(10), 507–514.
+11. TechCrunch (2025, July 31). [Quora's Poe is releasing an API for developers](https://techcrunch.com/2025/07/31/quoras-poe-is-releasing-an-api-for-developers-to-easily-access-a-boquet-of-models), on Poe's point pricing.
+12. Verga, P., et al. (2024). [Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models](https://arxiv.org/abs/2404.18796). arXiv:2404.18796.
+13. Wei, Y., Ruan, S., Jiang, L., Lan, Q., and Mueller, J. (2026). [Second Opinions or Echoes? Measuring Shared Errors Across LLM Peer Review Stages](https://arxiv.org/abs/2612.05742). arXiv:2612.05742.
+14. Zhang, P., et al. (2025). [aiXiv: A Next-Generation Open Access Ecosystem for Scientific Discovery Generated by AI Scientists](https://arxiv.org/abs/2508.15126). arXiv:2508.15126, version of December 17, 2025.
+15. Zubeldia, I., Bolliet, B., Villaescusa-Navarro, F., Villanueva-Domingo, P., and Cranmer, M. (2026). [Auditing AI peer reviewers: a benchmark on real scientific papers](https://arxiv.org/abs/2611.17052). arXiv:2611.17052.
+
+**Sanity First sources**
+
+- [*How This Was Built: The Agora as Method*](https://sanity1st.org/validator_culture/The_Agora_as_Our_Method.html) (#39), as published December 11, 2026.
+- [*What Would Show This Framework Wrong*](https://sanity1st.org/core_concepts/What_Would_Show_This_Wrong.html) (#40), Claim 3 and the scorecard.
+- [The Agora Verdict Log](https://github.com/sanity1st/sanity1st.github.io/tree/main/validator_culture/agora_log), with the panel plan, `juror_pool.json`, `draw_panel.py`, and the [outside reading by GPT (6.3 Astra)](https://github.com/sanity1st/sanity1st.github.io/blob/main/validator_culture/agora_log/2026-12-12_1_aiXiv_paper_GPT-6.3-Astra_consultation.md).
+
+## Planned appendices
+
+B and D come first, before submission; the rest may follow.
+
+- **A. A full round,** pass 10's first, as logged, and the proposed structured answer.
+- **B. The counts:** the counting script, the round-level data, each objection sorted by where its error came from, and the declines tallied across passes.
+- **C. Fairness of the draw:** how often each lab and juror was drawn, against what the pool predicted at each draw.
+- **D. Replaying every draw:** each draw rerun from the public record, with drand's signature verified against the chain's public key and outside evidence of when each request became public.
+- **E. The protocol, version 0.1,** as its own versioned file, with the sending script.
+
+
+PLEASE REPLY WITH:
+
+1. Confirm the paper, or flag an error: something false, inconsistent within the paper, unfair to a cited source, or claimed more strongly than it is supported. If you suspect an error, flag it even if you're unsure; an unneeded flag costs us little, and a missed one costs more.
+2. Does the paper claim more for the procedure, or for its record, than the evidence it gives supports? Does it state its limits plainly enough?
+3. Is the proposed test in Section 6 sound enough to offer others to run? Name anything in its design, its decision rules, or its handling of missing data that would mislead.
+4. Name the weakest sentence in the paper and say why, even if you confirm it.
+
+Please keep your answer as short as its substance allows.
+```
