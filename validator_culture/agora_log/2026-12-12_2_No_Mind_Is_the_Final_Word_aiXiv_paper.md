@@ -498,3 +498,142 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 12, with the request pasted as text, to DeepSeek first and the others with `/compare`. Web search was off for every juror whose settings offer it, and "Open links in app" stayed off; Perplexity's settings do not offer search off. Poe attached the abstract pages of the cited papers to the request for every juror (see Deviations). Displayed reasoning is omitted. Gemini's headings are set one level down, and its rendered math is kept as copied, repetitions included. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+I judged the paper as written, using only the text and the source pages included in this request; I did not open the live URLs or the GitHub log.
+
+**1. Confirm, with two flags (one low-confidence).**
+
+Confirmed overall — I re-derived the main counts independently and they reconcile: 35 rounds = 140 answers of record + 3 extras = 143; pass 1's round pattern (F C F F F C C) matches "Gemini flagged errors in each of the next three rounds"; the 15 rounds on #42 (7+3+2+3) and "10 of 19" flagged follow-up rounds both check out against Figure 2.
+
+Flags:
+
+* **Abstract overstates verifiability.** "The first request is committed to a public repository before a named round of a public randomness beacon" is stated as accomplished fact. Section 3.2 concedes a commit's timestamp "can be set by its author," that full drand signature verification "we have not done that so far," and (Appendix D) that outside evidence of when the request became public is *planned*. The commitment is made; the *proof that it predates the randomness* is not yet. This is "claimed more strongly than supported" and should read as intent, not fact, in the abstract.  
+* **Low-confidence, checkable:** In 4.4, per-juror shares sum to 25 (8+8+5+4) against 17 points, 6 shared. This reconciles only if 2 of the 6 shared points were raised by 3 jurors; the paper doesn't say that. Probably fine, but the counting appendix should close it.
+
+**2. Limits.** The paper is unusually candid: Section 5 is a model of listing what the log cannot show (flags ≠ verified errors, correlated jurors, drafter-written requests, single human carrier, small narrow sample, self-reported counts). The one tension is framing, not substance: Section 4 leads with "every pass changed its text" and the 8-of-9 first-round flag figure as headline results, which Section 5 correctly says fit several stories. No material overclaim beyond the abstract point above.
+
+**3. Section 6.** Sound enough to offer, with two fixes before anyone runs it:
+
+* **Missing-data asymmetry (6.8).** Arm A seats the next alternate when a juror doesn't answer; arms B/C/D record a missing answer. Over many texts A always fields four reviewers while B can effectively shrink to three. This biases coverage toward A. Either pre-select alternates for B/C/D by the same disclosed procedure, or have A also record a missing answer.  
+* **Blinding vs. web access (6.5 step 2 vs. 4.6).** The protocol says "web search off where possible," but the paper's own log shows Perplexity's search cannot be disabled on Poe and Grok reached the web in at least two rounds. A run where some models can see public materials and others cannot contaminates the blind arms and the same-lab review. The protocol needs an explicit rule (exclude web-capable models, or record and model exposure).  
+* Minor: the 10-point minimum and severity/repair weighting are deferred to the pilot. Acceptable given the freeze-before-unseal commitment, but the simulation and thresholds must be published before unsealing, and reviewers should insist on it.
+
+**4. Weakest sentence.** Section 4's opener: "In six weeks of drawn review, every pass changed its text, the first round drew an error flag in eight of nine passes under the stopping rule, and sentences one panel confirmed were later found wrong by another." It is the paper's most confident-sounding evidentiary sentence and leans on "every pass changed its text" and flag tallies as though they demonstrate the procedure works — precisely the misreading Section 5 spends a full section preventing ("A flag is not a verified error... the drafters accept points too readily"). The rest of the paper earns the reader's trust by resisting this move; this sentence quietly makes it.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**Outside sources consulted:** I ran no web searches or external queries. However, the execution environment automatically prepended the arXiv/PMLR abstract landing pages for nine of the paper's cited references (`2305.14325`, `2404.13076`, `2404.18796`, `kim25e`, `2604.06996`, `2609.22512`, `2611.12820`, `2611.17052`, and `2612.05742`), which I checked against Section 2 and the References.
+
+---
+
+#### **1. Verdict: Flag errors**
+
+I flag four issues—two internal inconsistencies, one claim stated more strongly than the procedure currently supports, and one overgeneralization of cited work:
+
+1. **Contradiction in the falsification rule (Section 6.7).** The example table classifies `−1 point, 95% interval −13 to +11` as *"Inconclusive; not evidence that A is worse."* Immediately below, the text states: *"It counts against us if the interval rules out the minimum gain, **if A repairs fewer errors than B**, or if A breaks a harm limit. Anything else is reported as inconclusive."* Read literally (point estimate <0< 0<0), `−1 point` counts against Claim 3 rather than being inconclusive. Read as requiring a 95% confidence interval entirely below zero, the text omits that qualifier—and the clause is logically redundant whenever the minimum gain is positive, because any interval entirely below 000 already rules out +10+10+10. Section 6.7 also leaves unspecified whether *"breaks a harm limit"* applies to the point estimate or a confidence bound.  
+2. **Overstated selection guarantee (Section 3.2, and Section 1's table, vs. Section 7).** Section 3.2 states without qualification: *"Once the pool, the exclusions, and the first request are fixed, no one in the project picks the jurors, and the first request cannot be tailored to them."* As the preceding paragraph in Section 3.2 notes, git commit timestamps are author-set, outside proof of pre-beacon publication is not yet in place, and drand signatures have not been checked against the chain's public key. Without verified pre-beacon publication, a drafter who waits for the drand round could in principle grind `GIT_COMMITTER_DATE` values locally (changing the commit SHA fed into `draw_panel.py`) or abandon an unpushed commit before pushing. Section 7 states the current guarantee accurately (*"makes three things harder for a drafter to do unnoticed... It does not yet make any of them impossible"*); Section 3.2 and Section 1's table (*"Fixes the first request before a public random draw"*) should be qualified to match.  
+3. **Overgeneralization of cross-provider error correlation (Section 5 vs. Section 2).** Section 5 states: *"Most jurors are frontier models, which share errors across providers about as often as within one (Section 2)."* Section 2 reports something narrower: in Hossain et al. (2026), pairs across three frontier judges (GPT, Claude, Grok) were about as correlated as pairs within *one provider's bank of Gemini judges*, accompanied by the authors' warning that their estimates may not transfer across panels or tasks—while Kim et al. (2025), also cited in Section 2, found that models from the same company erred together *more* often. Section 5 turns a single benchmark comparison into a general rule.  
+4. **Conflict in publication timing for multi-week or stalled passes (Section 3.6).** Section 3.6 states both *"Since then a pass's answers are published when it closes"* and *"The log still records every round within a week of its verdicts, whatever they show."* If a pass remains open for more than a week—or stalls indefinitely after an unfavorable first round—both rules cannot hold at once unless open rounds are published at the seven-day mark or passes are required to close within a week. Clarifying this also matters for @z4um41's scheduled-publication condition in Section 1.
+
+*(Minor bibliographic note, separate from flags: Reference 4 omits authors' first initials—`Hossain, E., Yousefi, N., and Lim, S.-N.`—unlike the other entries in References.)*
+
+---
+
+#### **2. Proportionality of claims and plainness of limits**
+
+Aside from the two local overstatements flagged above (Sections 3.2 and 3.6), the paper does **not** claim more for the procedure or its record than its evidence supports. Separating institutional properties from accuracy in Section 1, foregrounding correlated-error findings that undercut the four-lab design in Section 2, logging procedural departures and prior miscounts in Section 4.6, and listing nine concrete limitations in Section 5 set a high standard of candor.
+
+One limit could be stated more plainly: **what "confirmation" means given drafter discretion inside a pass.** Because jurors since November 2 are instructed to flag only *errors* (falsehoods, inconsistencies, unfairness to sources, or overclaiming), a drafter can decline conceptual or structural objections (as in Pass 1) or narrow an overclaimed sentence rather than fix an omission, and compliant jurors in the next round should confirm. Section 5 notes that flags are read by the drafters, but stating explicitly that confirmation means *absence of detected errors under a narrow rubric—not endorsement of completeness, framing, or quality*—would prevent readers from overreading closed passes (especially given Litvak's 2026 finding, cited in Section 2, that omissions are where AI reviewers fail completely).
+
+---
+
+#### **3. Soundness of the proposed test in Section 6**
+
+Section 6 is a strong v0.1 *for public critique*, which is how the paper offers it, but it is **not yet sound enough to freeze and run as written**. Beyond the decision-rule contradiction flagged in Question 1, six features could mislead:
+
+1. **Asymmetric missing-data handling favors Arm A (Section 6.8).** Retrying once and then letting *only* Arm A seat an alternate while Arms B, C, and D record a missing answer breaks equal resourcing. A transient Poe endpoint outage or model deprecation leaves Arm A with four working reviews while docking reviews from Arms B and D—or wiping out all four calls in single-model Arm C, leaving the unrevised seeded draft at 0% repair. Arms B and D need pre-committed ranked alternates from the same calibration set, and transient API failures need symmetric backoff across arms.  
+2. **Mismatch between shared initial drafts, Arm B's calibration, and the +10-point hurdle (Sections 6.2, 6.3, 6.7).** Because every arm receives the *same* initial draft, a strategic drafter cannot tailor the draft to Arm B's known panel—designing out a primary failure mode that random assignment is meant to prevent. Meanwhile, Arm A draws randomly from a pool vetted only for *reading and quoting* (Section 3.1), whereas Arm B picks the strongest four reviewers on a calibration set from the task distribution. Requiring random draws from an uncalibrated pool to beat a calibrated top-four panel by ≥10ge 10≥10 percentage points on identical non-adversarial drafts stacks the test against Claim 3 on average reviewer skill without testing resistance to panel-gaming.  
+3. **Asymmetric web-search leakage (Sections 4.6, 6.2, 6.5).** Section 6.5 turns search off *"where possible,"* yet Section 4.6 notes that Perplexity's search cannot be turned off on Poe and Grok reached the web via its own tools. If seeded *"false facts"* or supplied sources can be checked online, whichever arm draws or selects search-enabled endpoints gets external verification rather than testing panel structure. Facts and sources must either be non-web-verifiable or search-enabled endpoints must be excluded/matched.  
+4. **Automated revision removes the human editor present in the operating Agora (Sections 3.7, 6.3–6.5).** Section 6.5 notes that holding publication until the end departs from the live Agora, but omits a larger operational departure: in the live Agora, Dan Dodge screens flags, declines unpersuasive objections, and approves every edit. An unmoderated LLM drafter revising automatically via script may over-accommodate false flags—inflating *"sound claims wrongly removed or weakened"*—and requires a strict rule for malformed or borderline structured verdicts (such as Kimi's *"wording flag"*).  
+5. **Externally spliced errors distort the self-preference and same-lab test (Sections 6.2, 6.3).** When an outside party injects errors into a completed draft, those errors neither come from the drafter's blind spots nor necessarily match the drafter's stylistic distribution. A same-lab reviewer may catch out-of-distribution splices *more* easily than genuine same-lab errors. The 100-review same-lab check (and same-lab seats in B/C/D) should evaluate *natural* drafter errors recorded before seeding separately from externally injected errors.  
+6. **Decision-rule power, call-vs.-cost parity, and post-treatment conditioning (Sections 6.4, 6.6, 6.7).**  
+   * Requiring point estimate Δ^≥10hat{Delta} ge 10Δ^≥10 alongside a 95% CI excluding zero allows a noisy estimate like +11+11+11 (95% CI [+1,+21][+1, +21][+1,+21]) to count Claim 3 as *"supported"* even though the data are compatible with a +1+1+1-point gain, while capping power at ~50% when the true gain is 101010 regardless of sample size. Testing the lower confidence bound against a smaller non-inferiority or minimum-meaningful margin (e.g., >0> 0>0 or >δmin⁡> delta_{min}>δmin​) is cleaner.  
+   * Equal call/round caps are not equal resources if Arm B or C calls 5,000-point frontier reasoning models four times per round while Arm A draws cheaper models; cost per repaired error should be co-reported or budgets matched.  
+   * *"False clearance"* (the share of *confirmed* texts still holding a seeded error) conditions on a post-treatment variable: an arm that rarely confirms can look safer while leaving more errors unrepaired. Report unhealed seeded errors across *all assigned error-seeded texts* alongside false clearance among confirmed texts (and keep the ~1/6 clean texts separate so they do not dilute the denominator).
+
+---
+
+#### **4. Weakest sentence**
+
+> *"Once the pool, the exclusions, and the first request are fixed, no one in the project picks the jurors, and the first request cannot be tailored to them."* (Section 3.2)
+
+Selection integrity is the paper's central institutional claim, and the word *"fixed"* here quietly assumes verified pre-beacon public commitment—the exact link in the verification chain that the previous paragraph admits has not yet been audited (author-set git timestamps and unverified drand public-key signatures). Until pre-beacon push timestamps and beacon signatures are externally verified, the Conclusion's formulation (*"makes three things harder for a drafter to do unnoticed... It does not yet make any of them impossible"*) is true, and this sentence is not.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **Flag: the paper overstates the draw’s auditability in a few places.** Section 3.2 says anyone can rerun a draw and get the same panel, but Appendix D says outside evidence of when the request became public and verification of drand’s signature have not yet been done. Until those checks are completed, the public record does not independently establish that the request was fixed before the randomness was knowable. The paper does disclose this limitation, but should qualify the replay claim wherever it appears.
+
+2. **Mostly, the paper keeps its claims and limits appropriately separate.** It says the log demonstrates a procedure ran, not that it improved accuracy, and clearly names important limits. One sentence reaches further than the evidence: “That treats AI-assisted review as a problem of institutional design” presents the paper’s framing as a demonstrated result. The paper offers an institutional-design perspective; it does not establish that this is the best or sufficient way to understand the problem.
+
+3. **Section 6 is a useful proposal, but not yet precise enough to run without risking misleading conclusions.** “Equally resourced” needs a clearer operational definition: equal numbers of answers and rounds do not necessarily mean equal cost, time, or model effort, particularly across different models. Specify what is being equalized and how departures will be handled. Also clarify the primary outcome’s unit and analysis—how repairs are aggregated across errors and texts, and how the paired comparison and interval account for both clustering within texts and multiple seeded errors in a text. The decision rule should explicitly distinguish the estimate meeting the 10-point target from evidence that the true gain is at least 10 points; the examples show those are different claims. The missing-data rules are a good start, but arm A’s alternate substitution versus other arms’ missing answers could make the arms differ in exposure to reviewer nonresponse; report that asymmetry and define how it enters the comparison.
+
+4. **Weakest sentence:** “Its strongest evidence is not that ten passes produced ten revised texts. It is that an outside reader could inspect the history of those revisions, find errors in our account of them, and expect the challenge to become part of the record, as it has.” The example supports the narrower claim that an outside reader found and reported a miscount. It does not show that the public record is complete or that future challenges will be included; the paper itself acknowledges that completeness remains unverified.
+
+I used only the paper and the source excerpts supplied in the request.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**What I consulted:** only the abstracts of the cited papers supplied with this request; nothing else. Against them, the Section 2 summaries check out wherever the abstracts speak (Kim's 60%, Wei's 33–47% and 2.4–3.0, Litvak's 71/30/93 and the seven omissions, Zubeldia's 357/30/12, Pombal's and Panickssery's findings, Du's setup, Hossain's 0.21 and 3.5). Full-text details I could not verify (Verga's dataset list and judge names, Hossain's 0.56 and 7.7×, Schroter's 2.58, Jecmen's percentages, the Agents4Science and aiXiv figures, Poe pricing) show no contradiction in what I can see. The paper's internal counts are consistent everywhere I checked — 35 rounds, 22 flagged, 8/9 and 10/19, the 17 points and 11 single-juror points, 13 models, 140/143 — with one exception below.
+
+**1. Confirmed, with two flags.**
+
+**Flag 1 — pass 1's seventh round does not fit the stopping rule as stated.** Figure 2 shows pass 1 as F C F F F C C with the rule agreed in round 5, and Section 3.7 says a round with no flags closes a pass. Round 6 was clean, so the pass should have closed there; round 7 is unexplained. Pass 2's continuation past a clean round is explained (refinements adopted); pass 1's is not. The caption "Pass 1 ran before the stopping rule existed" also conflicts with the rule being agreed two rounds before the pass ended, and Section 4.3's "Before it, that pass went on after a round in which all four confirmed" covers only round 2. Your own six-to-seven correction sharpens this: the recovered seventh round sits exactly where the rule should have stopped the pass. Either the rule took effect later than round 5, round 7 needs the explanation pass 2 gets, or the figure is wrong.
+
+**Flag 2 — Section 6.7's rule contradicts its own example.** "It counts against us if… A repairs fewer errors than B," read as a point estimate, is contradicted by the example row "−1 point, 95% interval −13 to +11 | Inconclusive." The example shows the intent is interval-based; the sentence should say "if the interval shows A repairs fewer." In a decision rule to be frozen by public commit, that ambiguity must go.
+
+Minor: Section 3.1 says every juror joins "after a short test of reading," but the log holds three candidate-test entries for a fifteen-member pool; if the first members were seated some other way, a clause would settle it.
+
+**2. No material overclaim.** The abstract's "does not show" sentence and Section 5's nine limits draw the boundary plainly. Two leanings: (a) the conclusion sentence named in Q4; (b) the abstract's headline facts — every pass revised, eight of nine first rounds flagged — appear without the caveat that flags are the drafters' unverified reading and that jurors are told to flag when unsure. That caveat lives in 4.6 and 5; a clause in the abstract would close the gap.
+
+**3. Sound enough to offer as v0.1 — yes; sound enough to run unfixed — no.** The skeleton is right (sealed key, committed hashes, blinded graders, intention-to-treat missing-data rule, publish-either-way, power deferred to a published simulation, and the drafter's-lab side reviews are a cheap good measure). Four things could mislead:
+
+* The Flag 2 ambiguity, and a related gap: a significant +5 (CI +2 to +8) "counts against" because the interval rules out 10 points, though Claim 3's quoted words ("better than an equally resourced alternative") are met. If the minimum gain is part of the claim's specified conditions, say so in the claim's row, or a modest true win will be recorded as failing a claim it met.  
+* Arm A as tested is an automated variant: the operating Agora has Dan Dodge reading borderline flags and approving revisions; the test has the drafter model revising in every arm. And it is unstated whether the test uses the structured answer format — flag classification is the procedure's documented weak point (4.6), and the stopping rule hangs on it. State both, and say a result applies to the automated procedure.  
+* Deletion-as-repair: under a no-flag stopping rule, the cheap revision is to delete the flagged claim. The "deletion is the right fix" clause helps, but arms may differ in deletion-proneness and an overclaim removed may often grade as repaired. Report per-arm deletion and shortening rates.  
+* Arm B "may be included" (the drafter's lab) under a selection procedure not yet specified; if B includes that lab, A-minus-B bundles the draw with the exclusion and a win says nothing about which mattered. "Equally resourced" is matched in answers and rounds, not cost — name the resource the claim is equal in. And the design rests on an outside party "not yet found"; the protocol should state that party's independence criteria.
+
+**4. Weakest sentence:** "Its strongest evidence is not that ten passes produced ten revised texts. It is that an outside reader could inspect the history of those revisions, find errors in our account of them, and expect the challenge to become part of the record, as it has." The reader was commissioned by the drafters and its wording was adopted into this paper; one invited check shows the log is verifiable, not that independent, uninvited challenge is welcomed and recorded — that has not yet happened. Reworded to claim verifiability (the public log let an outside reader find the 143rd answer), it loses nothing and keeps its footing.
+
+## Outcome
+
+- **Not yet confirmed.** All four jurors flagged at least one error, so the paper goes back to the same four after revision.
+- **Flags, with the drafters' responses, for Dan Dodge to approve:**
+  - **The draw's integrity stated as proven (DeepSeek, Gemini, Perplexity).** The abstract, Section 1's table, and Section 3.2 say the first request is fixed before the randomness and cannot be tailored, and that anyone can rerun a draw, while Section 3.2 itself says the push time and drand's signature are not yet verified from outside. Gemini adds that a drafter could in principle grind commit timestamps, or drop an unpushed commit, before the round. The drafters agree: those sentences will say what is committed and what is not yet independently verified.
+  - **Section 6.7's rule contradicts its example (Gemini, GLM).** Read as a point estimate, "if A repairs fewer errors than B" makes the example of −1 point (interval −13 to +11) count against the claim, not as inconclusive. The drafters agree: the rule will be stated by the interval.
+  - **Pass 1's seventh round (GLM).** The stopping rule was met in round 6, the paper does not say why a seventh followed, and Figure 2's caption says the pass ran before the rule existed. Checked against the log: after round 6, the drafters corrected two sentences named in weakest-passage answers, and the house rule sent them back for confirmation, as in pass 2. The paper will say so, and the caption will be corrected.
+  - **Section 5 generalizes one study (Gemini).** "Frontier models, which share errors across providers about as often as within one" turns one comparison by Hossain et al. into a rule, while Kim et al. found that models from one company erred together more. The drafters agree and will narrow it.
+  - **Publication timing (Gemini).** "A pass's answers are published when it closes" and "the log still records every round within a week of its verdicts" cannot both hold for a pass that runs longer than a week. Which rule yields is for Dan Dodge to decide.
+  - **Pass 10's counts (DeepSeek, as low confidence).** Shares of 8, 8, 5, and 4 sum to 25 against 17 points, 6 of them shared, which reconciles only if two shared points were raised by three jurors. Checked: two were, the drand step and the independence wording. The paper will say so.
+- **Other points the drafters will take:** the abstract's headline facts get the caveat that flags are the drafters' unverified reading (GLM; DeepSeek on the opening sentence of Section 4); a confirmation is defined as no error found under a narrow standard, not an endorsement of completeness (Gemini); "That treats AI-assisted review as a problem of institutional design" becomes the paper's approach, not a result (Perplexity); the conclusion's "strongest evidence" sentence is narrowed to what one invited reader showed (Perplexity, GLM); Section 3.1 says the four fixed-panel models joined the pool without the reading test (GLM; checked: Grok, GPT 6.0 Astra, Gemini 4 Argon, and Claude Fable 5.1); Hossain et al.'s first initials are added (Gemini; checked).
+- **Section 6, for protocol version 0.2:** arm A seats alternates while the other arms record gaps (DeepSeek, Gemini, Perplexity); web access differs by model (DeepSeek, Gemini); "equal resources" needs a named resource, with cost per repaired error reported (Gemini, Perplexity, GLM); a significant gain below the minimum, and the decision rule's power (Gemini, Perplexity, GLM); the test is of an automated variant, without Dan Dodge's reading of flags, and should say whether it uses a structured answer (Gemini, GLM); seeded and natural errors kept apart in the same-lab measure (Gemini); unrepaired errors across all seeded texts reported beside false clearance (Gemini); deletion and shortening rates by arm (GLM); arm B's lab and the outside party's independence specified (GLM); the primary outcome's unit and analysis (Perplexity); thresholds and the simulation published before anything is unsealed (DeepSeek); and that identical drafts test accuracy, not resistance to a drafter gaming a known panel (Gemini).
+- **Weakest sentences:** Section 4's opening sentence (DeepSeek); "Once the pool, the exclusions, and the first request are fixed, no one in the project picks the jurors, and the first request cannot be tailored to them" (Gemini); the conclusion's "Its strongest evidence ..." (Perplexity, GLM).
+- **Deviations:** Poe attached the arXiv and PMLR abstract pages of the papers cited in the request for every juror, though "Open links in app" was off; all four say they used them, and none reports a search of its own. Perplexity's search cannot be turned off.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
