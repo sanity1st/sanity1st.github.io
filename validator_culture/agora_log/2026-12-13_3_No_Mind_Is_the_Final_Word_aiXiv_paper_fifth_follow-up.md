@@ -694,7 +694,7 @@ I found no other error. All nineteen changes are in the text as Part 1 describes
 - **Noted without change:** "comparing arms tests how reviewers are chosen" holds only with the drafter's lab left out (DeepSeek): the same sentence says no arm includes it; Section 4.1's sentence of counts (DeepSeek, as its weakest sentence): it gives the counts the abstract and Section 4 rely on; arms A and B as whole procedures, and equal calls as unequal cost (Perplexity): Sections 6.1, 6.3, and 6.4 say so; a fetch found after the run (GLM): it would be reported, as the log reports its departures; the deletion measure and arm labels (GLM): "where the measure allows" concedes it.
 - **Weakest sentences:** Section 4.1's sentence of counts (DeepSeek); Section 6.5's sentence on declined seeded errors (Gemini); the conclusion's sentence on what the guard rests on (Perplexity); Section 6.3's sentence on separating labs from models (GLM). All but the first are revised.
 - **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; GLM says it used them to recheck Section 2.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 13, and it goes back to the same four in a [sixth follow-up](./2026-12-13_4_No_Mind_Is_the_Final_Word_aiXiv_paper_sixth_follow-up.md).
 
 ---
 
