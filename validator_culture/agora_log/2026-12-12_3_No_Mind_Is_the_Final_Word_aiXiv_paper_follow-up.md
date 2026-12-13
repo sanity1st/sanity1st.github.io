@@ -756,7 +756,7 @@ The round's fixes are real — false clearance now sits beside the unrepaired sh
 - **Weakest sentences:** the conclusion's "four labs are worth four votes" (DeepSeek); the third-condition sentence in Section 4.6 (Gemini); "The first two are properties of the institution; the third is an empirical question" (Perplexity); "When no juror flags an error, the text is done for now" (GLM). Each will be revised.
 - **Declined, with reasons:** GLM's check of reference 10: the paper reads "Smith, R.," which matches the PubMed record (Richard Smith). Gemini's proposal to make the lower-bound rule primary: the claim names a minimum gain, so the point estimate stays in the primary rule, now stated explicitly; the simulation compares the lower-bound rule, and the protocol may adopt it before it is frozen.
 - **Deviations:** as in the first round, Poe attached the abstract pages of the papers the request links to. Three jurors said they could not tell which first-round points were theirs.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 12, and it goes back to the same four in a [second follow-up](./2026-12-12_4_No_Mind_Is_the_Final_Word_aiXiv_paper_second_follow-up.md).
 
 ---
 
