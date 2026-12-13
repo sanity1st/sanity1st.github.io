@@ -557,3 +557,149 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 13, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. As before, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Gemini's headings are set down to fit this entry. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+1. **Confirm the revision, or flag an error.**
+
+I flag one error in the changes.
+
+**Item 8, Section 6.3, Arms.** The change to the same-lab review now reads: "As a cheap addition, each text also gets one first-round review from a model of the drafter's own lab other than the drafter itself, kept outside every arm's revision loop."
+
+The paper's own Section 2 cites Panickssery et al. (2024) and Pombal et al. (2026) for the finding that an LLM evaluator prefers its *own* outputs. Both studies measure a model judging its own outputs, not its lab's. The paper says so: "Whether the bias reaches a model's family, or its lab, is less tested; the Agora leaves out the drafter's lab as a precaution." Yet the same-lab review is now described as measuring "what leaving that lab out costs," and the exclusion itself is never tested—the draft says "Testing the lab's exclusion itself would need at least three drafting families" (Section 6.9). A single review from one other model of the drafter's lab tells us almost nothing about self-preference within a lab, which the paper itself notes is "less tested." The sentence that follows, "Its roughly 100 answers would show what leaving that lab out costs," overstates what a sample of one other model from one lab can show. Either the same-lab review should be described more modestly, or the claim should match the evidence.
+
+2. **Was each point met?**
+
+Yes, every point in Part 1 is met, including the declined or noted ones.
+
+* Item 15 (Figure 1's caption exception): the point was noted without further change, and the caption's exception remains reasonably stated.  
+* Item 16 (arm C partly compares four labs with one lab): the paper's answer is that this is the question arm C asks, and changing the framing would change the question.  
+* Item 17 (arm C's adjusted comparison uses a smaller, selected set of texts): reporting both comparisons addresses this adequately.  
+3. **Does Section 6 still hold anything misleading?**
+
+Three things.
+
+* **The same-lab review,** as flagged above. Its framing as measuring "what leaving that lab out costs" is stronger than the evidence it can produce.  
+* **Section 6.3, Arms, on arm D** still says "if resources allow," but the sending script, the power calculation, and the stated resource estimates ($150–700 total) do not reflect whether arm D fits within them. If arm D is aspirational, that should be stated plainly.  
+* **The sample-size simulation (Section 6.7).** The rule "Requiring both a significant result and an estimate of at least 10 points succeeds only about half the time if the true gain is exactly 10" is correct in isolation, but the paper does not commit to publishing the simulation's parameters and code *before* the pilot rather than before unsealing. If the simulation is tunable after seeing the pilot, the thresholds can be set to favor the claim. That should be closed.  
+4. **Weakest sentence.**
+
+"They are named, round by round, in the log and in each reviewed document's credits."
+
+This sentence, in the Authorship section, is strictly true—jurors are named in the log entries and in each document's byline note. But it buries the detail that the log does not attach juror names to individual answers within a round; follow-ups state the tally and the points without attribution. A reader scanning this sentence might assume the log makes it easy to see which juror said what, when the design deliberately withholds that. The sentence is not false, but it is the weakest in the paper because its plain meaning overpromises what a quick reader would find.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+*Outside material used:* I checked Section 2 against the nine abstract pages Poe attached to this request (Du et al., 2023; Panickssery et al., 2024; Verga et al., 2024; Kim et al., 2025; Pombal et al., 2026; Hossain et al., 2026; Litvak, 2026; Zubeldia et al., 2026; Wei et al., 2026) and used nothing else outside the request.
+
+#### **1. Verdict: Flag an error**
+
+I flag three internal inconsistencies (plus one overstatement noted under Part 1, item 16):
+
+1. **Section 6 opening (Change 5) contradicts the status line (Change 1) and Changes 6–13.** Section 6 now calls protocol version 0.2 *"revised through the paper's first two rounds of review,"* while the status line says the paper was revised after *"three rounds of a drawn Agora panel"* and Changes 6–13 make eight revisions to Section 6 from that third round. It should say *"first three rounds"* (or *"three rounds"*).  
+2. **Section 6.5 (Blinding) contradicts itself on the key, and Section 6.6 does not match Change 6.** Step 3 of Section 6.5 says *"Keep **the key**, the arm labels, the transcripts, and the intermediate drafts from the other arms and **from the graders**"* before *"4. Commit the blinded scores,"* directly contradicting *"Two graders score each final text **against the key**."* Relatedly, Change 6 adds in Section 6.2 that pre-recorded *"Natural errors are scored as a secondary measure (Section 6.6),"* but Section 6.6 still says *"unseeded errors the graders find and whether they were repaired."* Graders kept from the initial draft cannot "find" a *repaired* natural error in a final text except against the pre-seeding list in the key (whereas unseeded errors newly appearing in the final text are Harms); and Section 6.6's *Detection and repair* and *Deletion* measures require transcripts and drafts, so Section 6.5 should separate final-text grading (graders get the key, not labels, transcripts, or earlier drafts) from transcript/process scoring.  
+3. **Section 3.2 (Change 3) and Planned Appendix D (Change 14) disagree on what Appendix D covers.** Section 3.2 describes *"Outside evidence that each request was pushed before its round"* as *"planned for Appendix D"* and contrasts what it cannot rule out (*"that needs an outside record of every push, not only of the commits that remain"*), implying Appendix D will not include that full push record—whereas Appendix D promises *"including an outside record of every push, so that a request pushed and then abandoned would show."*
+
+#### **2. Were the points in Part 1 met?**
+
+* **Met:** 1, 2, 4, 7, 8, 10, 12, 14, 15, 17.  
+* **Not met or incomplete:**  
+  * **5:** Outdated immediately by Round 3's edits to Section 6 (flagged above).  
+  * **3:** The causal distinction is right, but Section 3.2 was not coordinated with Change 14's addition to Appendix D (flagged above).  
+  * **6:** Added in Section 6.2, but Section 6.6 was not updated to score natural errors from the pre-seeding key rather than as *"unseeded errors the graders find"* (flagged above).  
+  * **9:** Unclear how single-seat replacement interacts with Arm C's four-seat switch rule (see Question 3).  
+  * **11:** Makes Claim 3 comparative as intended, though paragraph 3 of Section 6.7 still calls the margins *"harm ceilings"* (and see Question 3).  
+  * **13:** Leaves a loop edge case if exhausted alternates leave fewer than three seats (see Question 3).  
+  * **16 (declined):** Keeping Arm C's design is fine, but the table's description of its role (*"does a mix of labs add anything?"*) still claims more separation than Arm C delivers. Comparing four models from four labs (Arm A or B) with four samples of one model (Arm C) confounds *lab* diversity with *model* diversity; stating the question as *"does a four-lab panel beat four samples of one model?"* matches what Arm C actually tests.
+
+#### **3. Anything left in Section 6 (version 0.2) that could mislead?**
+
+Beyond the blinding/grading contradiction in 6.5, the natural-error wording in 6.6, and Arm C's label in 6.3:
+
+* **Shared high harm under comparative margins (Section 6.7).** Because Change 11 tests harm limits only on `A minus B`, Claim 3 could count as *"supported"* even if automated revision without human review causes *both* A and B to delete many sound claims or introduce many new errors at similar rates. Reporting each arm's absolute harm rates discloses this, so either add an absolute sanity ceiling or note explicitly that Claim 3 tests relative performance even if both automated loops cause high absolute harm.  
+* **Fewer than three seats left with no flags (Section 6.8).** *"A round counts as clean only if at least three seats answered."* If an alternate list runs out so fewer than three seats answer, and neither flags an error, the round is not clean yet gives the drafter nothing to revise; the pass should stop immediately as unconfirmed rather than spending remaining rounds resending unchanged text to the same underfilled panel.  
+* **Web-fetch replacement in Arm C (Sections 6.4 and 6.8).** Section 6.4 replaces a fetching answer with *"the seat's next alternate,"* while Section 6.8 says Arm C's alternate is *"a second model, which then takes all four seats for the rest of that text's pass."* Specify whether a single fetch in Arm C replaces all four seats from that round onward or creates a mixed round (three answers from the primary model, one from the alternate).
+
+#### **4. Weakest sentence in the paper as revised**
+
+From Section 4.6:
+
+> *"Whether any published ruling meets @z4um41's third condition is not ours to judge, since only the drafters know what they would have preferred not to publish."*
+
+The authors ("ours") *are* the drafters. Saying it is not the drafters' to judge *because only the drafters know* gets the logic backward, and immediately undercuts the next sentence (*"We have asked @z4um41 whether the record shows such a ruling"*), since if private preference were required, @z4um41 could not know it either. The real point is that drafters cannot credibly self-certify reluctance, so only an outsider judging visible cost in the record can call it.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **Flag an error.** Section 2 gives specific numerical results for Hossain et al.—0.56 correlation for three frontier judges and joint failure 7.7 times the independence prediction—that aren’t supported by the paper description provided here. It reports an average pairwise error correlation of 0.21 for ten judges and says dependence was stronger among the frontier judges, but gives neither of those figures. The comparison to “one provider’s bank of Gemini judges” is also not in the supplied description. The other changes generally make the claims more precise.
+
+2. **Part 1:** Points 2–14 appear met: the stated revisions address the reasons given. Point 1 records the additional round. Point 15 is **not fully met**: the caption supplies the exception, but the figure still says “If no: Pass closes” without showing that a later change reopens review. Points 16 and 17 are acknowledged rather than eliminated; their limitations remain, but the paper describes arm C as secondary and says it reports the selected texts and results with and without them.
+
+3. **Section 6:** One remaining design limitation is that the harm margins, sample size, and decision thresholds are to be set after the pilot. The protocol says they will be published before unsealing, which helps, but the pilot and threshold-setting process could still influence the choices; specify who sets them and how the pilot is kept independent of those choices. Also, the rule that a platform failure pauses the run does not say how to distinguish a platform failure from a seat-level nonresponse. These gaps could affect implementation, though the text does not conceal that this is a proposal.
+
+4. **Weakest sentence:** “Three frontier judges (GPT, Claude, Grok) had an average pairwise correlation of 0.56, and a pair of them failed together 7.7 times as often as independence predicts.” It is the most precisely quantified claim in the paper, but those numbers are not supported by the cited paper description provided here.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Confirm or flag**
+
+I flag one error and note two smaller ones; with the first fixed, I confirm.
+
+**Flag — Section 6, opening paragraph:** "revised through the paper's first two rounds of review." The status line now records three rounds, and this round's changes 6–13 revise the protocol in Section 6 (natural-error scoring, the same-lab reviewer, fetch replacement, the unconfirmed-share measure, comparative harm limits, arm C takeover, the quorum rule). The sentence reproduces, one round later, exactly the undercount the point was raised about. "First three rounds," or simply "through the paper's review," fixes it; keeping the number 0.2 is fine, since nothing has yet been published as a file.
+
+**Minor:** the abstract calls the drafters' reading of the answers something "which no one outside has checked," but the Authorship section records the invited reading as having "found … the inconsistent reading of flags" — an outside check of part of that reading, which found it wanting. "Systematically checked," or scoping the clause to the counts, would be exact.
+
+**Minor:** in the rewritten 6.3 sentence, "the Agora's draw is screened only for reading" describes the operating pool (3.1), not the test pool arm A draws from, which 6.4 also screens for web access. See question 4.
+
+Everything else in the changes holds. Change 3's logic is sound: cherry-picking by holding a request back requires seeing a round's value before pushing, so a push-before-round check catches it; the residual attack — pushed in time, then abandoned or erased — is correctly identified, and correctly said to need every-push records. The internal counts cohere (140 = 35 × 4; Figure 2 sums to 35 rounds, 22 flagged; 8 of 9 first rounds; thirteen distinct drawn models, once pass 10's Gemini 4 Carbon is counted). I did not check counts against the log, as asked. I used only this request, including the source pages attached behind Section 2's links: the summaries match those pages wherever the abstracts speak, and I found nothing unfair to a source; figures resting on the full papers (Verga's judge names, Hossain's 0.56 and 7.7×, Panickssery's GPT-3.5, Kim's "similar size") I could not see, and nothing visible contradicts them.
+
+**2. Were the points met?**
+
+Items 1–4 and 6–14: met. Item 5: met in letter only — the flag above. Item 8's second half meets the point's core (the drafter itself is excluded), though which same-lab model, chosen how, remains open; noted under question 3.
+
+The declines: item 15 is defensible — the caption carries the exception, the figure the usual path. Item 16 is defensible — the labs-vs-models confound is arm C's stated question, and C is marked secondary with its answers called separate samples; if resources ever allow, four models from one lab would separate a lab mix from a model mix, which the current C cannot, and might merit a line in the open questions. Item 17 is sound — reporting the affected texts and running arm C's comparison with and without them is the right disclosure.
+
+**3. Section 6**
+
+One thing could mislead. In 6.5, step 3 keeps "the key … from the graders," yet the next sentence has the graders "score each final text against the key." As written this is self-contradictory; presumably the key is withheld only until the arms are complete, with arm labels, transcripts, and intermediate drafts still hidden — one clause would say so. A team running the protocol cold cannot otherwise tell what the graders may see, or what "blinded" means.
+
+Two small gaps, not misleading but worth a line: the same-lab reviewer's identity, selection, and web-probing are unspecified (a web-reaching same-lab model would confound the exclusion-cost measure against the web-free arms); and whether a platform-paused round counts against an arm's four-round limit is unstated.
+
+Otherwise the round's fixes hold: comparative harm limits match Claim 3's comparative form, with each arm's own rates beside them; the unconfirmed-share measure closes the silent-credit gap; the quorum rule and takeover clarification close the rest; and 6.7's three example rows follow from the stated rule.
+
+**4. Weakest sentence**
+
+"And arm B's panel, chosen from the same pool, is calibrated on similar tasks, while the Agora's draw is screened only for reading, so a difference between A and B may reflect that screening as well as the way of choosing."
+
+Both arms draw on one pool, so the reading screen is common to A and B and cannot by itself explain a difference; the operative confound is B's calibration-based selection, and "that screening" points at the wrong thing. The substance — a real confound, disclosed — is right, which is what makes it worth rewriting: "…so a difference between A and B may reflect B's calibration-based selection as well as the way of choosing."
+
+## Outcome
+
+- **Not yet confirmed.** All four flagged at least one error; GLM confirms once its one flag is fixed.
+- **Flags, with the drafters' responses, for Dan Dodge to approve:**
+  - **Section 6 again undercounts its rounds (Gemini, GLM).** "Revised through the paper's first two rounds" is stale after the third round's changes. Agreed; it will say "revised through the paper's review," which no later round can make stale.
+  - **Section 6.5 keeps the key from the graders who score against it (Gemini, GLM).** Agreed; the key is kept from every arm, and the graders get the key but not the arm labels, transcripts, or earlier drafts. Measures that need transcripts are scored apart, after the blinded scores are committed. Section 6.6 will say natural errors are scored against the list made before seeding (Gemini).
+  - **Section 3.2 and Appendix D disagree (Gemini).** Section 3.2 implies Appendix D will not hold a record of every push; Appendix D says it will. Agreed; Section 3.2 will say Appendix D plans both.
+  - **The same-lab review is said to "show what leaving that lab out costs" (DeepSeek).** One review from one model of one lab cannot show that. Agreed; it will be called a first look, and the reviewer will be named as the lab's model in the test's pool, chosen and probed before the test (GLM).
+  - **Hossain et al.'s 0.56 and 7.7 times are not in the attached abstract (Perplexity).** Checked against the full paper again: both are in its Table 7, measured on RewardBench, and the 7.7 is the rate at which a pair fails together relative to independence. Kept; the paper will name the table and the benchmark.
+- **Other points the drafters will take:** the abstract's "which no one outside has checked" becomes "systematically checked," since the outside reading found the inconsistent reading of flags (GLM); Section 6.3's comparison of arms A and B names arm B's calibration-based choice as the confound, since both draw on one pool (GLM, as its weakest sentence); the third-condition sentence in Section 4.6 is rewritten, since its logic ran backward (Gemini, as its weakest sentence); the Authorship section says the log names each juror with its answer while follow-ups leave names out (DeepSeek's weakest sentence misread the log, but the wording can be exact).
+- **Section 6, for protocol version 0.2:** arm C's role reworded as whether a four-lab panel beats four samples of one model (Gemini); "harm ceilings" in Section 6.7 becomes "harm margins" (Gemini); Claim 3 stated as relative, with absolute harm rates reported beside it (Gemini); a pass with fewer than three seats able to answer stops, marked unconfirmed (Gemini); in arm C, any replacement, a fetch included, moves all four seats to the second model (Gemini); a platform failure defined as every model failing at once, and a paused round not counted against the four (Perplexity, GLM); the minimum gain and harm margins fixed before the pilot, changed only by a published amendment with its reason (DeepSeek, Perplexity); and arm D's cost stated (DeepSeek).
+- **Figure 1 (Perplexity; GLM in the third round):** declined last round; now changed, since two jurors raised it. The closing box reads "unless the text changes."
+- **Weakest sentences:** the Authorship section's "They are named, round by round, in the log and in each reviewed document's credits" (DeepSeek); the third-condition sentence (Gemini); the Hossain sentence (Perplexity); the arm A and B sentence in Section 6.3 (GLM). All are revised.
+- **Deviations:** as before, Poe attached the abstract pages of the papers the request links to.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
