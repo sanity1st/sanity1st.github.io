@@ -713,7 +713,7 @@ The decision rules no longer mislead: thresholds proposed before the pilot and f
 - **Noted without change:** the status line's count of rounds goes stale with each round (GLM): it is a dated status line, updated at each revision and when the pass closes; Section 6.7 could make plainer that an undecided harm limit leaves Claim 3 unsupported (DeepSeek): the rule says so; arm C is called "one strong model" though a pass may use two (DeepSeek): such texts are reported and arm C's comparison is also run without them; an A–B difference cannot isolate random assignment from selection by skill, and equal resources are not equal cost (Perplexity): Sections 6.3 and 6.4 say both.
 - **Weakest sentences:** Section 4.6's sentence on sorting objections (DeepSeek); Section 6.3's comparison of arms A and B (Gemini); the conclusion's first sentence (Perplexity); the same-lab sentence in Section 6.3 (GLM). All are revised.
 - **Deviations:** as before, Poe attached the abstract pages of the papers the request links to.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 13, and it goes back to the same four in a [fifth follow-up](./2026-12-13_3_No_Mind_Is_the_Final_Word_aiXiv_paper_fifth_follow-up.md).
 
 ---
 
