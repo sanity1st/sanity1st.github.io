@@ -698,7 +698,7 @@ Both arms draw on one pool, so the reading screen is common to A and B and canno
 - **Figure 1 (Perplexity; GLM in the third round):** declined last round; now changed, since two jurors raised it. The closing box reads "unless the text changes."
 - **Weakest sentences:** the Authorship section's "They are named, round by round, in the log and in each reviewed document's credits" (DeepSeek); the third-condition sentence (Gemini); the Hossain sentence (Perplexity); the arm A and B sentence in Section 6.3 (GLM). All are revised.
 - **Deviations:** as before, Poe attached the abstract pages of the papers the request links to.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 13, and it goes back to the same four in a [fourth follow-up](./2026-12-13_2_No_Mind_Is_the_Final_Word_aiXiv_paper_fourth_follow-up.md).
 
 ---
 
