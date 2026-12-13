@@ -601,3 +601,152 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. As before, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Gemini's headings are set down to fit this entry. Perplexity's answers are numbered 4 to 7 because the numbering of the document Dan Dodge pasted into ran on; they answer questions 1 to 4. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Confirm or flag an error**
+
+I confirm the revision. I do not flag any error.
+
+**2. Was each point in Part 1 met?**
+
+Yes. All 26 points (24 accepted, 2 declined) are met.
+
+On the two declined points: #25 correctly notes that "Smith, R." matches the PubMed record for Richard Smith. #26 is addressed transparently—the drafters note the simulation compares the lower-bound rule, and the protocol may adopt it before freezing. Declining it while keeping it visible is consistent with the Agora's design.
+
+**3. Does Section 6, protocol version 0.2, still hold anything misleading?**
+
+Two concerns, neither requiring a flag at this stage but worth raising:
+
+* **Arm C (one strong model) gives four answers from one model, labeled "separate samples, not independent errors."** That is correct, but the contrast with Arm A is then partly "four labs" versus "one lab" rather than "four models" versus "one model." The protocol could note that Arm C's four answers from one model likely overstate that model's error independence compared to how a single-reviewer alternative would work in practice.  
+* **The decision rule requires both a 95% interval excluding zero and an estimate ≥10 points.** As the drafters note, this has ~50% power when the true gain is exactly 10. Whether that is too conservative depends on the harm limits and sample size, which the simulation will address, so I do not flag it now.
+
+**4. Weakest sentence**
+
+From Section 6.2: *"The outside party first checks each draft and records its natural errors as a separate category, then seeds errors and keeps a sealed key."*
+
+It says natural errors are recorded but does not say what happens to them in scoring. Are they repaired by the arms? Are they graded alongside seeded errors? A reader may expect an answer. The sentence sits in Section 6.2's opening but the concept does not reappear in the measures or decision rules.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+*Sources used: only this request and the nine arXiv/PMLR abstract pages Poe attached to it; no web search or external tools were used.*
+
+#### **1. Verdict: Flag an error**
+
+I flag two errors introduced or left behind by this revision, and one likely dating omission:
+
+1. **Section 3.2 (Item 6) — False logic on unpushed commits and internal contradiction.**  
+    Section 3.2 now states:
+
+    *"Until that evidence exists, a drafter could in principle try commit times until a draw suited it, or drop a commit it never pushed; outside evidence of when each request was pushed, planned for Appendix D, would rule out the first. A commit never pushed leaves nothing to replay, so the second cannot be ruled out from the record."*
+
+    Once outside evidence proves that every published request's commit was pushed *before* its named drand round, dropping an **unpushed** commit cannot be used to shop for a favorable draw: before the drand round, the randomness does not exist yet (so dropping an unpushed commit is blind to the panel); after the drand round, pushing a previously unpushed commit whose draw suited the drafter would record a push time *after* the round, failing the timing check. Outside push-time verification therefore rules out wait-to-push / drop-if-bad on unpushed commits too. What push timestamps of *surviving* commits alone cannot rule out is dropping a commit that **was** pushed before the round (e.g., via force-pushing, deleting a branch, or abandoning a pushed request after seeing its draw), unless the outside log captures all push events to the repository rather than only surviving commits. As written, the new sentence also contradicts the immediately preceding sentence (*"If the request was public before the round... then no one in the project picks the jurors"*) and Section 1's table (*"What would show it works: An outside replay of every draw, with the request's timing verified"*).
+
+2. **Section 6, opening paragraph — Outdated revision and version statement.**  
+    Section 6 still says: *"This is protocol version 0.2, revised after the first round of the paper's review..."* The status line now records two rounds (Item 1), and Items 13–22 materially changed the protocol after the second round (redefining the test's pool, Arm B, Arm C's alternates, Arm D's selection rule, flag declines, and the harm-limit decision rules). Section 6 should state that the protocol was revised through two rounds—and if version `0.2` already named the pre–Round 2 protocol, bump to `0.3` in Section 6 and Planned Appendix E.
+
+3. **Section 3.7 and Section 3.9 (Item 8) — Undated rule change.**  
+    Section 3 states that *"Section 3.9 dates each rule, so that today's rules are not read back onto earlier rounds."* Section 3.7 now says in the present tense that a follow-up gives jurors *"every point raised, without saying who raised it, with any the drafters declined and why,"* while Item 8 notes that previously *"declined points were not listed."* Unless passes 1–10 consistently included declined points and reasons in follow-up requests sent to jurors (and only this paper's earlier round omitted them), Section 3.9 should date when that requirement began.
+
+---
+
+#### **2. Were the points in Part 1 met?**
+
+* **Items 1–5, 7, 9–23:** Met.  
+* **Item 6:** **Not met.** In trying to distinguish unpushed commits from backdated commits, the revision misstated what pre-round push verification rules out and introduced a contradiction with Section 1 and the preceding sentence of Section 3.2 (see Flag 1).  
+* **Item 8:** **Partially met.** It fixes the follow-up rule going forward and explains fresh-context review, but leaves the rule undated in Section 3.9 (see Flag 3).  
+* **Item 24:** **Partially met.** Appendix E now matches Section 6 (`version 0.2`), but Section 6 still describes `0.2` as *"revised after the first round"* despite ten second-round protocol changes (see Flag 2).  
+* **Item 25 (declined):** **Met.** Keeping *"Smith, R."* (Richard Smith) matches the 2008 *JRSM* / PubMed record.  
+* **Item 26 (declined):** **Met.** Making the point-estimate rule explicit, aligning the `+11 [+1, +21]` row in Section 6.7, noting the ~50% power at a true gain of 10, and comparing the lower-bound rule in the pre-unsealing simulation addresses the concern transparently without changing Claim 3 mid-review.
+
+---
+
+#### **3. Remaining issues in Section 6 (protocol version 0.2) that could mislead**
+
+1. **Absolute rather than paired harm limits (Section 6.7).**  
+    Repairs are evaluated paired across arms (`A minus B`), but harm limits test only Arm A's *absolute* per-text rate against pre-set ceilings (*"or if A breaks a harm limit"*). That can mislead in either direction:
+
+   * If the absolute ceiling is generous, A can pass while still introducing substantially *more* new consequential errors or damaged sound claims than B, offsetting most or all of a +10-point gain in seeded repairs.  
+   * If the main-study briefs induce more revision harms than the pilot, A can fail an absolute ceiling even while causing *fewer* harms than B.  
+      Evaluating paired excess harm (`A minus B`) alongside any absolute ceiling aligns the harm check with a comparative claim.  
+2. **Empty seats, platform outages, and vacuous confirmation (Section 6.8).**  
+    All arms run through one gateway (Poe's API), retry once with a fixed wait, and step through alternates until a list runs out, after which *"the seat stays empty."* A brief Poe outage longer than one retry wait can exhaust an arm's alternates on a text—especially in Arm C, which specifies only *"a second model"* (depth 1) rather than a deeper ranked fallback list like Arms A, B, and D. Because a round with *no flag* closes a pass, empty seats make confirmation mechanically easier, and four empty seats would vacuously "confirm" an unrevised draft, distorting both primary repair rates and false-clearance rates. Rounds need a quorum (and platform-wide API failures should pause the script rather than burn alternates).
+
+3. **Mid-pass replacement in Arm C (Section 6.8).**  
+    If one of Arm C's four calls fails on retry in Round 2 or 3, having a second model *"take all four seats for that text"* does not state whether that text restarts from Round 1 with the second model (exceeding the four-round call budget) or switches models mid-pass (mixing two models across rounds on that text).
+
+4. **Scoring unreviewed post-Round-4 revisions (Sections 6.4, 6.6, 6.8).**  
+    Keeping unconfirmed texts in the primary intent-to-treat analysis is right to preserve pairing, but scoring an *unreviewed* post-Round-4 revision credits repairs from drafts the operating Agora forbids publishing (*"no change reaches the library unconfirmed"*). Reporting the unconfirmed-text rate per arm beside the primary repair outcome (not only inside false clearance, whose denominator is *confirmed* texts) prevents an arm that seldom converges from getting silent credit for unpublishable drafts.
+
+---
+
+#### **4. Weakest sentence in the revised paper**
+
+In Section 6.3, end of the second paragraph:
+
+> *"And arm B's panel is calibrated on similar tasks while the Agora's pool is screened only for reading, so comparing A with B tests these procedures with these pools, not the way of choosing alone."*
+
+Twelve lines above, the revised table puts Arm A and Arm B on **the same candidate pool** (*"the test's pool"*), so *"with these pools"* now misdescribes what differs. Both arms start from one pool; Arm B filters it by task calibration while Arm A draws uniformly across labs screened only for reading. That states—without resolving—that a win for B cannot separate fixed-panel assignment from basic competence screening.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+4. **I confirm the revision, with one remaining qualification.** The changes generally resolve the stated concerns, and the declines are explained. But Part 1, item 6 says outside evidence of push times “would rule out” trying commit times until a favorable draw. It would make public attempts visible, but does not by itself rule out choosing among multiple publicly pushed commits or draws unless the protocol also specifies how abandoned attempts are handled. The paper acknowledges that an unpublished commit cannot be replayed, but should avoid claiming timing evidence alone rules out selection among attempts.
+
+5. **The points were met**, including the two declined, with that qualification about item 6:
+
+   1. **Items 1–24:** The listed revisions and additions address the points raised. The one-week publication cap’s possible mid-pass exposure is now disclosed; the protocol also clarifies its pools, arms, decision rules, and missing-data handling.  
+   2. **Item 25:** The authors kept “Smith, R.” and explain that it matches the PubMed record.  
+   3. **Item 26:** The estimate remains the primary practical-superiority rule; the paper says the lower-bound alternative will be simulated before the protocol is frozen.  
+6. **Section 6 is clearer, but one design limit deserves emphasis:** arm C’s backup model takes all four seats for affected texts, so that comparison is no longer a pure single-model arm. The paper now says so and proposes reporting those texts and rerunning the comparison without them; that is transparent, though the adjusted comparison has a smaller, selected set of texts. The decision rules and exhausted-list procedure are otherwise explicit enough not to mislead.
+
+7. **Weakest sentence:** “The first two are properties the institution is built to have, which outside checks have yet to confirm; the third is an empirical question.” The qualification helps, but “the first two” compresses two distinct claims—selection integrity and transparency—whose evidence and limits differ. The table just above it explains that distinction more precisely.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Verdict: confirmed, with two small flags.** I used nothing outside this request, treating the attached page contents as part of it; I reached no web. Figures drawn from full papers (Hossain's 0.56 and 7.7×; Verga's model names; Schroter's author record) I cannot verify here, but nothing in the attached abstracts contradicts them, and item 4 now matches Pombal's abstract exactly (definition includes family; measured result is own outputs).
+
+* **Flag, minor — Section 6's opening sentence is stale.** "This is protocol version 0.2, revised after the first round of the paper's review" — but the protocol as now printed also carries the second round's revisions (items 13–22). Either bump the version (Appendix E becomes 0.3) or say "revised after the paper's first two rounds." As written, the provenance sentence no longer matches what 0.2 contains — the same class of staleness as the "version 0.1" slip this pass exists to catch.  
+* **Flag, smaller — Figure 1's schematic** still reads "If no: Pass closes" without the caption's "unless the drafters then change the text." The caption governs, so this is cosmetic, but the figure could match it.
+
+Internal checks that could have failed didn't: Figure 2's rounds sum to 35, with 22 flagged and a median of 3; the 8-of-9 first-round figure matches the abstract; pass 10's shares (11 + 4×2 + 2×3 = 25 = 8+8+5+4); arm budgets (3×100×4×4 = 4,800); the decision-rule table against the stated rules (+5/+2/+8 counts against; +11/+1/+21 supports if harms hold; −1/−13/+11 inconclusive — all consistent).
+
+**2. Every point in Part 1 was met**, all 24, verified against the text as it now reads. On the declines: **25** — accept; checking the initial against the PubMed record is the right evidence, and nothing I have contradicts "Smith, R." **26** — accept as coherent: the claim names a minimum estimated gain, item 18 now states that explicitly, and the simulation compares the lower-bound rule before anything is frozen. One caveat worth recording: the estimate-based rule keeps the asymmetry the point worried about — a noisy high estimate can support while a noisy low one is usually merely inconclusive — but that is now disclosed, simulated, and revisable pre-freeze, which is the right handling.
+
+**3. Section 6 holds two residual gaps, neither fatal:**
+
+* "Any fetch found during the run is reported, by arm" — but the protocol never says what *follows* a found fetch (answer excluded? alternate substituted? kept in the primary analysis?). "No juror may reach the web" is a stated condition of the arms' comparability; reporting without a stated consequence leaves the primary comparison open to contamination a reader can see but the analysis won't handle. One sentence fixes it.  
+* The same-lab review doesn't say which model from the drafter's lab gives it — the drafter's own version or another. It matters: a same-version reviewer's self-preference (Section 2) would depress its flags and bias the "cost of exclusion" estimate downward.
+
+The decision rules and missing-data rules are now internally consistent, and arm C's substitution no longer mixes its single-model contrast.
+
+**4. Weakest sentence (Section 6.3):** "The same drafter model revises in every arm, under the same instructions, and never sees its unseeded draft, so it cannot find seeded errors by comparison." Withholding the clean copy prevents explicit diffing, but the drafter *wrote* the clean draft, and the paper's own citations (Panickssery et al.) show models recognize their own text — so the channel is narrowed, not closed, and "so it cannot" claims more than the design delivers. It barely affects the comparison, since the same drafter serves every arm and any residual channel is shared; but the sentence overstates a safeguard. "So it has no clean copy to compare against" would be exact.
+
+## Outcome
+
+- **Not yet confirmed.** Gemini flagged three errors and GLM two small ones. DeepSeek confirmed with no flag, and Perplexity confirmed with one qualification, which Gemini's first flag also covers.
+- **Flags, with the drafters' responses, for Dan Dodge to approve:**
+  - **What push-time evidence rules out (Gemini; Perplexity's qualification).** Section 3.2 said outside evidence of push times could not rule out dropping a commit never pushed. Gemini shows it can: a request that suits its draw must still have been pushed before its round, and a later push would show. What such evidence cannot rule out is a request pushed in time and then abandoned or erased once its draw was seen, which needs an outside record of every push. GLM, in its reasoning, read the earlier sentence as sound; Gemini's account is the right one. The drafters agree and will rewrite the sentence, and Appendix D will name the record of every push.
+  - **Section 6 says protocol version 0.2 was "revised after the first round" (Gemini, GLM).** It now carries the second round's changes too. Agreed; it will say the paper's first two rounds. The version stays 0.2, since no version has yet been published as a file.
+  - **The new follow-up rule is undated (Gemini).** Section 3.9 dates each rule, but not the rule that follow-ups list every point raised, declined ones included, which began with the second follow-up on this paper on December 12. Agreed; Section 3.9 will date it.
+  - **Figure 1 still reads "If no: Pass closes" (GLM, as cosmetic).** Declined: the caption states the exception, and the figure shows the usual path.
+- **Section 6, for protocol version 0.2:** harm limits judged on arm A's excess over arm B, with each arm's own rates reported (Gemini); a round counts as clean only if at least three seats answered, and a platform-wide failure pauses the run rather than using up alternates (Gemini); arm C's second model takes the rest of that text's pass (Gemini); each arm's share of unconfirmed texts reported beside the primary outcome (Gemini); an answer with a fetch found is replaced by the seat's next alternate (GLM); the same-lab reviews come from a model of the drafter's lab other than the drafter (GLM); and natural errors are a secondary measure, outside the primary outcome (DeepSeek). The drafters will take these.
+- **Weakest sentences:** "The outside party first checks each draft and records its natural errors as a separate category, then seeds errors and keeps a sealed key" (DeepSeek); "comparing A with B tests these procedures with these pools," now that both arms draw on one pool (Gemini); "The first two are properties the institution is built to have, which outside checks have yet to confirm; the third is an empirical question" (Perplexity); "never sees its unseeded draft, so it cannot find seeded errors by comparison" (GLM). Each will be revised.
+- **Noted without change:** DeepSeek's point that arm C partly compares four labs with one, which is the question arm C asks; Perplexity's point that arm C's adjusted comparison uses a smaller, selected set of texts, which the paper reports.
+- **Deviations:** as before, Poe attached the abstract pages of the papers the request links to.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
