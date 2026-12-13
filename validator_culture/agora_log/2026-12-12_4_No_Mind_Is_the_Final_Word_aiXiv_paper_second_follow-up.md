@@ -745,7 +745,7 @@ The decision rules and missing-data rules are now internally consistent, and arm
 - **Weakest sentences:** "The outside party first checks each draft and records its natural errors as a separate category, then seeds errors and keeps a sealed key" (DeepSeek); "comparing A with B tests these procedures with these pools," now that both arms draw on one pool (Gemini); "The first two are properties the institution is built to have, which outside checks have yet to confirm; the third is an empirical question" (Perplexity); "never sees its unseeded draft, so it cannot find seeded errors by comparison" (GLM). Each will be revised.
 - **Noted without change:** DeepSeek's point that arm C partly compares four labs with one, which is the question arm C asks; Perplexity's point that arm C's adjusted comparison uses a smaller, selected set of texts, which the paper reports.
 - **Deviations:** as before, Poe attached the abstract pages of the papers the request links to.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 13, and it goes back to the same four in a [third follow-up](./2026-12-13_1_No_Mind_Is_the_Final_Word_aiXiv_paper_third_follow-up.md).
 
 ---
 
