@@ -585,3 +585,117 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge on December 13, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. As before, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+I'll examine the paper systematically against the points raised in Part 1.
+
+**1. Does the revision contain errors?**
+
+I flag one concern. In Section 5, the paper says "the log first said the first pass took six rounds; it took seven, and the correction is appended." But Section 4.2's table and Figure 2 show pass 1 with seven squares total, and Section 4.3 describes it as taking seven rounds. This is internally consistent, so not an error. Let me check more carefully.
+
+Looking at the relationship between item 22 and item 15: arm C is described in Section 6.3 as "one strong model" with "four separate answers from one model," but Section 6.8 now says that after a replacement "the second model takes all four seats for the rest of that text's pass." The arm is still called "one strong model" in 6.3, yet after a replacement it uses two models across a text's pass. The paper addresses this: "such texts are reported, and arm C's comparison is also run without them" (6.3, kept from before, and 6.8). And item 15 ensures no round mixes the two. But the label "one strong model" in 6.3's table remains technically misleading for texts where a replacement occurred. The paper's reporting handles it, but a reader skimming the table might not notice. This is marginal—the text is explicit about the handling—so I flag it as a minor inconsistency rather than an error that needs fixing.
+
+I find no false claim, no contradiction with cited sources, and no overclaimed statement in the changes or what they now connect to.
+
+**2. Were the points from Part 1 met?**
+
+All 23 points are met:
+
+* Items 1-19 (changes made) are correctly reflected in the revised text, with the stated reasons matching what appears.  
+* Item 20 (status line count goes stale): the reason given for keeping it is sound—it's a dated line updated at each revision, not a claim that requires updating. Met.  
+* Item 21 (undecided harm limit leaves Claim 3 unsupported): the rule already states this explicitly. The paper doesn't need to repeat it. Met.  
+* Item 22 (arm C called "one strong model" though replacement uses two): addressed by reporting and the rule that no round mixes them. Met, though I noted the marginal label concern above.  
+* Item 23 (A-B difference cannot isolate random from skill; equal resources means equal calls not equal cost): both are stated in 6.3 and 6.4. Met.
+
+**3. Does Section 6 hold anything misleading?**
+
+Two small points, neither a design flaw:
+
+First, as noted above, the table in 6.3 labels arm C "one strong model" when replacements mean some texts use two. The text handles this, but a table-only reader might be misled. Suggest changing the label to "one strong model (or its alternate)" or adding a footnote.
+
+Second, Section 6.3 says "No arm includes the drafter's lab, so that comparing arms tests how reviewers are chosen." This remains slightly imprecise: the arms test how reviewers are chosen *given that the drafter's lab is excluded*, not the exclusion itself. But item 4's revision to "give a first look at the exclusion itself" for the same-lab reviews improves the sentence that follows, and the limitation is acknowledged.
+
+I find no misleading element in the decision rules or missing-data handling. The rules are explicit about what each combination of findings means, and Section 6.8 now clearly handles arm C replacements without mixing models.
+
+**4. Weakest sentence**
+
+From Section 4.1: "The 35 drawn rounds hold 140 answers of record, one per seat, and 143 recorded answers."
+
+This is factually correct but does the least work in the paper. It's a transitional housekeeping sentence that the reader doesn't need; the sentence that follows it ("The three extra are…") does the explaining. Removing this sentence and folding its numbers into the next would strengthen the paragraph. But this is stylistic; I confirm the paper as written.
+
+---
+
+**Summary:** I confirm the revision with one marginal flag (arm C's table label) and find all Part 1 points met. Section 6's design is sound. The weakest sentence is the housekeeping count in 4.1.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Confirm.**
+
+No factual error, internal contradiction, unfairness to a cited source, or unsupported claim remains in the changes or the surrounding text. *(Nothing outside this request and the link pages attached to it was used.)*
+
+**2. Were the points in Part 1 met?**
+
+Yes—all nineteen revisions (items 1–19) and all four points noted without change (items 20–23) meet the objections raised. On item 10, adding a secondary analysis protects the primary outcome while addressing the concern about a flawed key, though the specific exclusion rule it adds can mislead if read uncritically (see items 3 and 4 below).
+
+**3. Anything in Section 6 (protocol v0.2) that could still mislead?**
+
+One point in **Section 6.5**: reporting a secondary slice that drops every seeded error "that the drafter, in any arm, declined to fix" conditions data exclusion on post-assignment behavior. Whenever the key is *right*—for example, on an overclaim or omission—and one arm's panel convinces the drafter to repair it while another arm's panel phrases the flag weakly and the drafter declines, dropping that item removes a genuine difference between arms and conflates drafter resistance with key error (while leaving in any flawed key item that no reviewer flagged). If the protocol wants a check on the key, having the blinded graders or outside party verify disputed key items against the sources before unblinding arm labels would avoid conditioning on outcomes. Because this is reported only alongside the intact primary analysis, it does not invalidate the design as written.
+
+**4. Weakest sentence in the revised paper**
+
+> *"Since the key could itself be wrong, results are also reported without any seeded error that the drafter, in any arm, declined to fix."* (Section 6.5)
+
+As noted above, treating any drafter decline across three or four arms as grounds to drop a seeded error conflates a mistaken key with a stubborn drafter and selectively discards real errors where review panels differed in how persuasively they stated an objection.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **I would not confirm without qualification.** I found one overstatement in the conclusion: “Its guard against the first two rests on request timing” treats timely commitment as sufficient to guard both against favorable reviewer selection and tailoring. Timing bears on whether the request could be tailored to the draw; reviewer selection also depends on the draw’s randomness and its verification. Section 3.2 says the drand signature has not yet been verified, so the conclusion should name that limitation too. I also noticed the title-page date is December 12 while the status says the draft was revised December 13; clarify whether the title-page date is the original date or update it.
+
+2. **The Part 1 points appear met**, including those noted without change, with one qualification: the status line’s round count can go stale, as noted, though it is presented as a dated, updateable status line. The conclusion revision is directionally responsive, but its account of what the safeguards depend on remains incomplete, as above.
+
+3. **Section 6 still has a potentially misleading comparison.** Arm A versus B does not isolate random assignment from skill-based selection: B is selected using calibration, while A is drawn without regard to skill. The paper discloses this, so the result should be described as a comparison of those combined procedures, not as evidence about random assignment alone. The unequal-cost issue is also disclosed by reporting costs separately; equal calls and rounds do not mean equal monetary resources.
+
+4. **Weakest sentence:** “Its guard against the first two rests on request timing that no outside evidence yet confirms (Section 3.2).” It implies that timing is the sole outstanding basis for those safeguards, when the draw’s randomness and signature verification are also material to reviewer selection.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Outside material used:** only the abstract pages of the cited papers supplied earlier in this conversation, to re-check Section 2. Its summaries match where the abstracts speak (Hossain's 0.21 and 3.5 independent judges; Wei's 33–47% and two-to-four-fold correlation; Kim's 60%; Litvak's 71/30/93 and seven uncaught errors, all omissions; Zubeldia's 357 errors in 30 preprints and twelve systems; Verga's "over seven times" cost; Pombal's ensembles mitigating without eliminating). Figures drawn from full papers (Hossain's Table 7, Verga's model names and per-dataset results, Schroter, Jecmen, Agents4Science, aiXiv) I could not recheck here.
+
+**1. Flag — one small inconsistency, in Section 6.8's platform-failure rule (Part 1, item 16).** The rule now defines a platform failure as "models of several labs fail at once, which the script checks before replacing a model." Arm C's own traffic can never satisfy that definition: every call in its rounds goes to one model of one lab. The protocol does not say the arms run interleaved, so if a real outage arrives while arm C alone has calls in flight, the script sees one lab failing, classifies it as model failure, and does exactly what the rule exists to prevent: it replaces, the round is voided, the second model fails too, arm C's single alternate is exhausted, and the pass stops unconfirmed — while the same outage under arms A, B, or D would pause the run. The change rightly stopped arm C's model failures from posing as platform failures, but it left arm C without the pause rule's protection, an asymmetry that could distort the secondary comparison. The fix is a clause: say the script treats simultaneous failures across all arms in flight as the trigger (with the arms interleaved), or that it probes a model of another lab before classifying a failure in arm C. While there, "several labs" needs a number the script can implement.
+
+I found no other error. All nineteen changes are in the text as Part 1 describes; the decision-rule rewrite is now internally consistent (a +7-point gain with interval +2 to +12 falls to "inconclusive," matching the rule; the stray "So" is gone); and the revised conclusion claims no more than Section 3.2 supports.
+
+**2. Every point in Part 1 was met.** I verified each of the nineteen changes verbatim against Part 2. The four kept points hold for the reasons given: the status line is a dated snapshot that its own history shows being updated (20); the rule text does carry both statements item 21 asks about (21); the safeguards item 22 cites are in Section 6.8, and item 15 closes the mixing gap (22); both statements item 23 names are in Sections 6.3 and 6.4 (23). One wording note on item 13: the added sentence hard-codes "at least 10 points" and "exactly 10," though the minimum is only *proposed* as 10 and is fixed by the outside party — "the minimum" would keep the frozen protocol from going stale.
+
+**3. Section 6.** The flag above is the one thing I would call misleading as written: a pause rule that cannot fire for one arm. Otherwise the decision rules now agree with their example table (the +5 [+2,+8] row is the falls-short case) and disclose the test's real limitation — near even odds if the true gain equals the minimum — rather than hiding it. Two small residual gaps, neither misleading as stated: a fetch discovered after the run has no handling (Section 6.4 covers only fetches "found during the run"), and the deletion measure cannot in fact be arm-blind, which "where the measure allows" concedes rather than conceals.
+
+**4. Weakest sentence.** "Separating a mix of labs from a mix of models would need four models from one lab, which we leave to a team with more resources." The confound it names is real — arm A varies labs and models together, arm C holds both fixed, so only a panel of four models from a single lab could pull the two apart — but the sentence makes the reader reconstruct all that: "a mix of labs" and "a mix of models" are effects being separated, not things, and "which" attaches to no stated object. One more sentence, saying what the missing comparison is, would carry the point to the readers it is written for.
+
+## Outcome
+
+- **Not yet confirmed.** Gemini confirmed; DeepSeek confirmed, with what it called a marginal flag on arm C's label in the table of arms, which it said needs no fix; Perplexity and GLM flagged.
+- **Flags, with the drafters' responses, for Dan Dodge to approve:**
+  - **The conclusion's guard rests on more than request timing (Perplexity).** The sentence named timing as the only open basis, but Section 3.2 also says drand's signature has not yet been checked against the chain's public key. Agreed; the conclusion will name both. Perplexity also asked whether the date under the title is the draft's first date; the status line will say "working draft of December 12, revised December 13."
+  - **Section 6.8's platform-failure rule cannot fire for arm C (GLM).** Arm C's calls all go to one lab, so "models of several labs" failing could not be seen from them; the fifth round's change fixed one misfire and opened another. Agreed; before replacing a model, the script will send a short test request to a model of another lab and treat a second failure as the platform's, in every arm alike.
+- **Other points the drafters will take:** a blind recheck by the third grader of each seeded error a drafter declined, in place of dropping every such error (Gemini, as its weakest sentence); "the minimum" in place of a hard-coded 10 in Section 6.7 (GLM); Section 6.3's sentence on arm C rewritten to say what would be separated (GLM, as its weakest sentence); and arm C's label in the table made "one strong model (or its alternate)" (DeepSeek, raised again after being noted without change).
+- **Noted without change:** "comparing arms tests how reviewers are chosen" holds only with the drafter's lab left out (DeepSeek): the same sentence says no arm includes it; Section 4.1's sentence of counts (DeepSeek, as its weakest sentence): it gives the counts the abstract and Section 4 rely on; arms A and B as whole procedures, and equal calls as unequal cost (Perplexity): Sections 6.1, 6.3, and 6.4 say so; a fetch found after the run (GLM): it would be reported, as the log reports its departures; the deletion measure and arm labels (GLM): "where the measure allows" concedes it.
+- **Weakest sentences:** Section 4.1's sentence of counts (DeepSeek); Section 6.5's sentence on declined seeded errors (Gemini); the conclusion's sentence on what the guard rests on (Perplexity); Section 6.3's sentence on separating labs from models (GLM). All but the first are revised.
+- **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; GLM says it used them to recheck Section 2.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
