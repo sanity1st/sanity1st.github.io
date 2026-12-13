@@ -96,6 +96,7 @@ Until October 31, 2026, the panel was chosen by Dan Dodge, as noted above. [*How
 | 2026-12-12 | [The aiXiv paper on the Agora: an outside reading by GPT (6.3 Astra)](./2026-12-12_1_aiXiv_paper_GPT-6.3-Astra_consultation.md) | Not a round: a newly released OpenAI model, outside the pool, reads the paper's draft at Dan Dodge's request |
 | 2026-12-12 | [*No Mind Is the Final Word*: the aiXiv paper on the Agora](./2026-12-12_2_No_Mind_Is_the_Final_Word_aiXiv_paper.md) | A paper on the Agora's procedure and public record, with a proposed test of #40's Claim 3, before its submission to aiXiv; Anthropic and OpenAI sit out the draw; panel drawn: DeepSeek, Gemini (4 Carbon), Perplexity, GLM |
 | 2026-12-12 | [*No Mind Is the Final Word*: the aiXiv paper, follow-up](./2026-12-12_3_No_Mind_Is_the_Final_Word_aiXiv_paper_follow-up.md) | The paper revised after the first round, including protocol version 0.2 of the proposed test; back to the same four jurors |
+| 2026-12-12 | [*No Mind Is the Final Word*: the aiXiv paper, second follow-up](./2026-12-12_4_No_Mind_Is_the_Final_Word_aiXiv_paper_second_follow-up.md) | The paper revised after the second round; every point raised listed, declines included; back to the same four jurors |
 
 ---
 
