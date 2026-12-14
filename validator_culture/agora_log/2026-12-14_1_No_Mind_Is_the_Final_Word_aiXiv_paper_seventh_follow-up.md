@@ -523,3 +523,105 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. As before, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+1. **Flag an error.** Section 6.2 says “About one text in six carries none” (no seeded errors). This is claimed without any stated basis for why one-in-six is the right proportion, and the decision-rule simulation (Section 6.7) mentions a first rough figure of ~300 seeded errors in ~100 texts—an average of three per text. A one-in-six clean rate is not derived from that figure, nor from any pilot. The paper should either drop the ratio (leaving the number of clean texts to the outside party) or justify it.
+
+2. **Each point met?** Yes, including those noted without change. The reasons given for #7–#10 are consistent with the paper’s framing and stated limits. One small note on #1: the status line now says “revised December 14 after … seven rounds”; the seventh round is the one this answer completes, so the line assumes a revision *will* happen—but that is how every prior round’s status line was written, so it is consistent with the paper’s own practice.
+
+3. **Section 6 still misleading?** One thing: the protocol says arm C’s four answers are “separate samples, not independent errors,” which is accurate, but then the measures (Section 6.6) include computing “how often jurors in each arm miss the same error, against what independence predicts.” For arm C, that comparison will show strong dependence, but the text does not caution readers that the arm-C figure is not an “independence failure” in the same sense as arms A and B—it is a within-model correlation, which is a different thing. That could mislead a reader who compares the three arms on that measure without noting the distinction.
+
+4. **Weakest sentence:**
+
+    “Arm C is compared with arm A, as every arm is, and with arm B, whose panel is chosen the same way, so that B and C differ in two ways at once, a mix of labs and a mix of models; telling those apart would need a panel of four models from one lab, a comparison we leave to a team with more resources.”
+
+    This sentence now correctly identifies *which* arms differ in those two ways (B and C), but it still does not explain *what* the comparison of A and C isolates, or why comparing A and C matters for the overall design. A reader who skips straight to the table may infer that A-vs-C tests panel diversity, when in fact A differs from C in *both* the use of multiple labs *and* the use of separate models per seat. The sentence gestures at the confound but does not state what (if anything) can be learned from A–C alone.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict**
+
+**Confirm.** The revisions introduce nothing false, internally inconsistent, unfair to a cited source, or claimed beyond its support. No material outside this request was used.
+
+**2. Were the points in Part 1 met?**
+
+**Yes, all ten were met.**
+
+* **Items 1–6 (revised):** Each change resolves the point raised—updating the status line (1); comparing arm C with both A and B and locating the two-way contrast (mix of labs and mix of models) in B vs. C rather than A vs. C (2); stating explicitly that equal resources excludes monetary cost (3); specifying that fetches discovered after the run are reported rather than replaced (4); having the third grader recheck every seeded error before seeing any final text and reclassifying removal or weakening of a wrongly keyed passage as damage to a sound claim rather than a repair (5); and voiding and restarting any round interrupted by a pause so no arm receives extra review rounds (6).  
+* **Items 7–10 (kept without change):** Each reason holds. Blinding step 3 specifies what is kept from whom regardless of which team runs the arms (7); *"There is no comparison"* follows the parallel bold-lead structure of all nine limits in Section 5 and is immediately explained (8); a coincidental failure of the cross-lab test probe errs safely toward pausing and restarting the voided round without spending alternates or rounds (9); and if arm C's primary model fails, replacement is triggered even if the pass later stops short, so those texts are both reported and excluded in C's no-replacement sensitivity analysis (10).
+
+**3. Could anything remaining in Section 6 (version 0.2) mislead?**
+
+No error stands, but three narrow ambiguities in the protocol would be worth tightening when version 0.2 is frozen as a standalone file:
+
+* **Priority between the raw key and the pre-grading recheck (Sections 6.5 and 6.7).** Because the third grader now rechecks every seeded error *before* seeing any final text, verification of the key happens cleanly ahead of outcome grading. Saying results are *"also reported"* without mistaken key items leaves the unamended key governing Claim 3's decision rule if the two analyses diverge, so a key item verified in advance to be no error could still decide the primary claim. In addition, a revision that flips a wrongly keyed sound claim into a false statement to satisfy a mistaken flag introduces a *new error* (and needs blinded two-grader scoring and a severity grade for the harm limits), rather than only removing or weakening a passage.  
+* **Arm D's comparison (Section 6.3).** Just as Section 6.3 notes that A vs. B mixes random per-text assignment with uncalibrated vs. skill-selected panels, comparing D (*"does taking the choice from the drafter help?"*) only against A mixes *who chooses* with skill selection vs. uncalibrated random drawing. If D beats A, readers could attribute the gain to drafter insight when any skill-selected fixed panel beats an uncalibrated draw; comparing D with B alongside A separates drafter choice from selection for skill.  
+* **Cross-lab requirement for arm C's alternate (Section 6.8).** Unless arm C's second model is required to come from a different lab than its primary model, a single-lab outage can knock out both of C's models and end C's pass unconfirmed, whereas arms A, B, and D draw alternates across labs.
+
+**4. Weakest sentence**
+
+Section 6.3, final sentence:
+
+> *"It reports natural errors, recorded before seeding, apart from seeded ones, since seeded errors are not the drafter's own blind spots."*
+
+No singular noun in the preceding sentences refers to the scoring or analysis—the available antecedents are *"addition"*, *"review"*, *"model"*, and *"first look"*—so *"It reports"* reads at first glance as though the blinded same-lab reviewer itself separates natural from seeded errors, rather than that the analysis reports its catches on the two categories separately.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **I would not confirm without qualification.** I see two remaining concerns:
+
+   * **Section 6.8:** “if that fails too, the failure is the platform’s” is too definite. The test request to a model from another lab can fail for reasons specific to that model or its connection; two failures do not establish a platform outage. Pausing is a conservative response, but the cause should be recorded as undetermined unless independently diagnosed.  
+   * **Section 6.5:** The blinding plan says the arm labels are kept from the graders but still does not say who holds them or how access is controlled. That leaves an operational gap in the blinding procedure.  
+2. **Part 1 points:** 1–6 appear met: the status is updated; the B–C comparison is clarified; “equal resources” is qualified; post-run fetches are addressed; the recheck covers every seeded error and counts damage to sound claims; and paused rounds are voided and rerun. Points 7–10 remain only partly resolved: point 7’s label-custody gap persists; point 8’s wording remains potentially quotable out of context, though its surrounding explanation helps; point 9’s conservative pause avoids spending an alternate or round, but does not establish that a failed test request identifies a platform failure; and point 10 is reported and sensitivity-tested, but an outage of one lab can still leave arms with different available reviewers.
+
+3. **Section 6:** Beyond the attribution issue in 6.8, the unequal-cost clarification is useful, but equal calls, rounds, and settings are not equal resources in a broader sense. Reporting costs helps readers interpret the comparison; it does not make the arms equally resourced in cost. The protocol should keep that limitation prominent when interpreting results. The fixed panel’s calibration-based selection also means an A–B difference cannot isolate random assignment from reviewer selection for skill, as the paper itself acknowledges.
+
+4. **Weakest sentence:** “If that fails too, the failure is the platform’s.” It assigns a cause that the stated check cannot establish.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Confirm.**
+
+All six changes appear in Part 2 verbatim as described, and each does what its reason claims. On the two flagged errors: 6.3 now correctly makes B, not A, the arm that differs from C in lab mix and model mix alone — C's model and B's panel are both chosen by the same disclosed calibration, while A is also drawn at random per text — and a one-lab, four-model panel is indeed the missing cell that would separate the two differences; the sentence also answers which arm C is compared with. In 6.5, rechecking every seeded error before any final text is seen removes the old dependence on arm behavior, and counting removal of a wrongly keyed passage as harm rather than repair closes the miscounting the old recheck left. I checked the changes against the rest of Section 6 and Sections 1–5 and found no new contradictions; the internal arithmetic I could check holds (4,800/3,600/1,600 answers; the 6.7 example readings; Figure 2's 22 of 35; 4.3's 10 of 19; 4.4's 25 mentions). I also checked Section 2's summaries against the attached pages; nothing is unfair where they speak. I used nothing outside this request.
+
+**2. All points met.**
+
+Items 1–6: in the text as claimed, each consistent with what the paper already did (item 3's wording now matches 6.4's cost reporting; item 6 now parallels the arm C voiding rule). Items 7–10, kept: the keeps hold. (7) Step 3 keeps arm labels from the graders whoever holds them, and step 1 commits the protocol before anything runs. (8) The nine limits do open uniformly, each followed by its specific statement. (9) A wrong platform call errs toward pausing; the pause uses no alternate and, with item 6, no round; and since the check runs "before replacing a model," it is in effect repeated on resume — licensed by the wording, though not stated in so many words. (10) The protocol does what the keep says: such texts and unavailable models are reported by arm, and arm C's comparison is rerun without replaced texts.
+
+**3. One small residual.**
+
+The recheck now covers every seeded error, but no other part of the key. If the outside party wrongly lists an unsound claim as sound, an arm whose drafter rightly removes it is charged a harm — the mirror of the round-7 problem at lower stakes, feeding the same harm limits; severity gradings are likewise unrechecked. The same one-line fix extends: the third grader rechecks the sound-claims list too, before grading. Lesser: arm C's second model has no stated lab, so a lab-wide outage ends an arm C pass where naming a different-lab alternate would not — worth one word when the protocol is frozen. I found nothing else in the decision rules or missing-data handling that would mislead; 6.7 states its own conservative bias, and the void, replacement, and pause rules are now consistent across 6.4 and 6.8.
+
+**4. Weakest sentence.**
+
+"Arm C is compared with arm A, as every arm is, and with arm B…". The aside "as every arm is" asserts a comparison structure the protocol never defines: the decision rules cover only A against B, arm D's reference arm is nowhere stated, and no secondary comparison has a stated rule or estimand, so a reader could take the secondary arms to carry the primary's machinery. The clause also does no needed work — "Arm C is compared with arm A, and with arm B…" answers the round-7 point by itself.
+
+## Outcome
+
+- **Not yet confirmed.** Gemini and GLM confirmed; DeepSeek flagged an error, and Perplexity would not confirm without qualification, which is read as a flag, as in the sixth round.
+- **Flags, with the drafters' responses, for Dan Dodge to approve:**
+  - **Section 6.8 says a second failed request means "the failure is the platform's" (Perplexity).** The test request can fail for reasons of its own, so two failures do not show a platform outage. Agreed; the rule will say that the script treats the failure as the platform's and pauses, which states what the script does rather than what caused the failure.
+  - **Section 6.2's "about one text in six carries none" has no stated basis (DeepSeek).** Declined, with this reason for the same four jurors: it is a setting of a protocol offered for criticism before it is frozen, not a claim, and it is consistent with the rough figure of about 300 seeded errors in 100 texts, about 3.6 in each text that carries any.
+- **Other points the drafters will take:** "as every arm is" dropped from Section 6.3, since the protocol defines no comparison for arm D (GLM, as its weakest sentence); and "It reports natural errors" made "Its catches of natural errors … are reported," so the reviewing model is not read as sorting its own catches (Gemini, as its weakest sentence).
+- **Kept for the protocol's own file, which is frozen before any task is unsealed:** which arms arm D is compared with (Gemini, GLM); what comparing arm A with arm C alone isolates (DeepSeek); extending the recheck to the key's list of sound claims and its severity gradings (GLM); naming the lab of arm C's alternate (Gemini, GLM, with Perplexity on outages of one lab); and who holds the arm labels (Perplexity, as GLM raised in the seventh round). These would improve the protocol but correct no error in the paper.
+- **Noted without change:** the shared-miss measure for arm C (DeepSeek): Section 6.3 says arm C's answers are separate samples, not independent errors; the sealed key governing Claim 3 (Gemini): its hash is committed before the run so that what counts cannot change after results are seen, and the recheck's version is reported beside it; "There is no comparison" (Perplexity): kept as in the seventh round; equal calls and unequal cost (Perplexity): Sections 6.3 and 6.4 say so.
+- **Weakest sentences:** Section 6.3's sentence comparing arm C with arms A and B (DeepSeek); Section 6.3's sentence on the same-lab review's natural errors (Gemini); Section 6.8's sentence on platform failure (Perplexity); the aside "as every arm is" in Section 6.3 (GLM). The last three are revised.
+- **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; Gemini and GLM say they checked Section 2 against them.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
