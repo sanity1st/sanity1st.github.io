@@ -620,7 +620,7 @@ The recheck now covers every seeded error, but no other part of the key. If the 
 - **Noted without change:** the shared-miss measure for arm C (DeepSeek): Section 6.3 says arm C's answers are separate samples, not independent errors; the sealed key governing Claim 3 (Gemini): its hash is committed before the run so that what counts cannot change after results are seen, and the recheck's version is reported beside it; "There is no comparison" (Perplexity): kept as in the seventh round; equal calls and unequal cost (Perplexity): Sections 6.3 and 6.4 say so.
 - **Weakest sentences:** Section 6.3's sentence comparing arm C with arms A and B (DeepSeek); Section 6.3's sentence on the same-lab review's natural errors (Gemini); Section 6.8's sentence on platform failure (Perplexity); the aside "as every arm is" in Section 6.3 (GLM). The last three are revised.
 - **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; Gemini and GLM say they checked Section 2 against them.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision and the declined flag on December 14, and it goes back to the same four in an [eighth follow-up](./2026-12-14_2_No_Mind_Is_the_Final_Word_aiXiv_paper_eighth_follow-up.md).
 
 ---
 
