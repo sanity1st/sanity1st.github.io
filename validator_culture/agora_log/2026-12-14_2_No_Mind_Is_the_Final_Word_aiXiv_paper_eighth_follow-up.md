@@ -539,3 +539,114 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. As before, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+1. **Confirm, with flags (2)**
+
+I flag two errors in the revised paper:
+
+* **Section 6.8, model replacement in arm C.** The text now reads: "In arm C, a round in which any answer is replaced is voided and answered again by the second model, so no round mixes two models, and a voided round does not count against the arm's four." This describes the replacement when an answer is lost, but it does not cover what happens to a round *after* the switch. If the second model takes all four seats "for the rest of that text's pass," later rounds are not voided—they are simply answered by the second model. The clause "a voided round does not count against the arm's four" is true only of the round that triggered the switch, not later ones. The text does not say this, and a reader could misapply the rule to every round after the switch.
+
+* **Section 6.5, recheck and the key's other contents.** The eighth round noted that the recheck covers seeded errors but not the key's list of sound claims or its severity gradings (point 10, kept for the protocol file). I understand the drafters' answer—the recheck covers the items the primary outcome counts—but the primary outcome is the share of seeded errors correctly repaired. A recheck that does not also verify the list of sound claims, before the graders use it, leaves open that a grader deducts for damaging a claim the recheck would have struck. If sound claims are not rechecked, the harm counts rest on a part of the key the recheck never touched. That gap is still in the protocol.
+
+2. **Points met**
+
+All 14 points are met, including those noted without change. The changes at items 2, 3, and 4 address the concerns raised; the kept points are kept for the protocol's own file, as the paper says, and the drafters' reasons are stated.
+
+3. **Section 6 design**
+
+Beyond the two flags above, one thing could mislead:
+
+* **The one-lab panel comparison is deferred, not absent.** Section 6.3 says telling apart a mix of labs from a mix of models "would need a panel of four models from one lab, a comparison we leave to a team with more resources." This is honest, but the design as written cannot separate the two, and a reader who skims the arms' descriptions could miss that B and C differ in both ways. The text now says so clearly enough, but the protocol itself (Appendix E) should restate it.
+
+The decision rules and missing-data handling are otherwise sound at the protocol level. The simulation of the decision rule with clustered errors and the harm limits is a good feature, and the planned pilot should catch anything that breaks in practice.
+
+4. **Weakest sentence**
+
+> "Its catches of natural errors, recorded before seeding, are reported apart from seeded ones, since seeded errors are not the drafter's own blind spots."
+
+The revision at item 3 fixed the unclear antecedent, but the sentence now expects the reader to know that natural errors are caught by the same-lab reviewer, not by the drawn panel, and that "reported apart" refers to the reporting in Section 6.6, not to the reviewer's own sorting. A reader new to the design could still misread which reviewer it refers to and where the reporting happens.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+*Note on outside material: Poe attached the arXiv/PMLR abstract pages for nine cited papers (Du et al., 2023; Panickssery et al., 2024; Verga et al., 2024; Kim et al., 2025; Pombal et al., 2026; Hossain et al., 2026; Litvak, 2026; Zubeldia et al., 2026; Wei et al., 2026). I checked Section 2 against them and used nothing else outside this request.*
+
+**1. Verdict: Confirm.**  
+ None of the four changes introduces a false statement, an internal inconsistency, an unfair reading of a cited source, or an overclaim, and nothing in the rest of the paper contradicts them.
+
+**2. Were the points in Part 1 met?**  
+ Yes, all fourteen were met:
+
+* **Items 1–4** cleanly resolve the ambiguities and the overstatement from Round 8.  
+* **Item 5** was reasonably declined: setting roughly one text in six as clean is a protocol parameter, not an empirical claim, and fits ~300 errors across the remaining ~83 texts.  
+* **Items 6–14** identify no factual error or contradiction in the paper as framed. Because Section 6 presents protocol v0.2 explicitly as an open draft prior to freezing, deferring operational completions (Arm D's comparators, what A vs. C isolates, extended key rechecks, Arm C's backup lab, and who holds the blinding key) to the frozen protocol file is consistent with the text, while the remaining points are already bounded by caveats in Sections 5 and 6.
+
+**3. Could anything in Section 6 (protocol v0.2) still mislead?**  
+ Nothing misleads about what the paper currently claims, though two points should be tightened in the protocol file before it is frozen so the eventual results are not misread:
+
+* **Asymmetric attrition in Arm C (Section 6.8).** Because every assigned text stays in the primary intention-to-treat analysis, a failure of both Arm C's primary model and its single backup drops Arm C from four seats to zero and halts the pass early, whereas Arms A, B, and D have multi-lab alternate lists and can finish a clean round with three seats. Especially if Arm C's backup model comes from the same lab, a single lab outage could depress Arm C's primary score for availability rather than review quality (making the secondary run without replaced texts essential to highlight alongside it).  
+* **Unspecified rules for secondary comparisons (Sections 6.3 and 6.7).** Section 6.7 specifies equivalence/harm margins and superiority thresholds only for Arm A against Arm B. Freezing corresponding analysis rules for Arms C and D—and stating whether Claim 3's primary test uses the original key or the recheck-cleaned key when they diverge (Section 6.5)—will prevent selective reading of secondary outcomes.
+
+**4. Weakest sentence**  
+ Section 6.3: *"Arm C is compared with arm A and with arm B, whose panel is chosen the same way, so that B and C differ in two ways at once, a mix of labs and a mix of models; telling those apart would need a panel of four models from one lab, a comparison we leave to a team with more resources."*
+
+**Why:** After removing the aside in Change 2, the sentence introduces the comparison between Arm C and Arm A only to drop it immediately and explain B against C, while *"whose panel is chosen the same way"* has to reach back to the table to equate B's four-model panel selection with C's single-model selection. Splitting the comparisons from the confound in B vs. C would read much more cleanly.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **I confirm the revision.** I find no clear error in the changes or in the paper as revised. One design limitation remains important: the protocol does not specify a comparison for arm D, so its result would not by itself separate the effect of drafter choice from reviewer skill.
+
+2. **Part 1 points:** Points 1–4 are met by the stated edits. Point 5 is reasonably declined: “About one text in six carries none” is a protocol setting, and the stated rough count is consistent with it. Points 6–14 are not all implemented in the paper; they are acknowledged and kept for the protocol file or future work. In particular, arm D’s comparator (6), what A-versus-C alone isolates (7), broader rechecking of the key (10), naming the alternate’s lab (11), and naming who holds arm labels (12) remain open. The paper does address the other concerns by clarifying arm C’s separate samples, explaining the sealed key and recheck, reporting unavailable models and replacement sensitivity, and keeping the “no comparison” statement in context.
+
+3. **Section 6:** I do not see a clear design or decision-rule error that would mislead, but the result will apply only to the specified variant and comparisons. A-versus-B can reflect both the fresh draw and B’s selection for skill; the paper says so. Arm D’s missing comparator limits what that secondary arm can establish. The protocol also transparently acknowledges unequal costs despite equal calls and rounds.
+
+4. **Weakest sentence:** “The record shows that the choice of reviewers and the drafters’ responses can be opened to inspection.” It risks implying the record is complete or independently verified, although the paper later says neither has been established.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Verdict: I confirm the revision.** No error in the four changes, the declined flag, or anything they now contradict. I checked each change against its surroundings; verified every keep's cross-references in the text (6.3's "separate samples, not independent errors"; 6.4's equal-calls-not-equal-cost sentence and cost reporting; 6.5 step 3's bar on giving graders labels; 6.8's reporting of replaced texts, unavailable models by arm, and the rerun without them; Section 5's nine bold leads with the first followed by its specifying sentence; 6.6's harms covering both damage and new errors); and re-checked the paper's internal arithmetic — 35 rounds in 10 passes, 22 flagged rounds, 8-of-9 first rounds and 10-of-19 follow-ups under the stopping rule, 140 answers of record, 13 drawn models, 15 rounds on #42, the 25-point juror sum in 4.4 (11 + 4×2 + 2×3 = 8+8+5+4), the 4,800/3,600/1,600 call counts, and the roughly 150–700 range. All consistent. The Section 2 summaries read fair against the attached pages of the cited sources. I used only this request and those attached pages; I did not check the paper's counts against the public log, as instructed.
+
+**2. Part 1, point by point.**
+
+* **1–4: met.** On 3, the flagged pronoun ambiguity is gone; a lesser modifier ambiguity survives in the same clause (see 4).  
+* **5 (declined): the decline is sound.** It is a protocol setting offered before freezing, stated as *consistent* with 300 errors over the ~83 texts that carry any (≈3.6 each), not derived from it; nothing in the paper claims a basis.  
+* **6–14: met as keeps**, each reason accurate against the text. Three deserve a caveat about their weight rather than their truth: 8 rests on a single verbatim sentence in 6.3 — present, but thin; 12's reason holds only while the runner is open, so the point must in fact land in the frozen file or step 3 is unenforceable; 6 and 7 are fair keeps on the same condition — the protocol file has to state arm D's comparator and what A-against-C adds before the freeze, since the paper itself stays silent.
+
+**3. Section 6.** Nothing misleads as written — the decision rules' examples match the rules, and the ~50% power at exactly the minimum gain is disclosed rather than hidden. Three residuals:
+
+* **New:** nothing says what makes arm C's "four separate answers from one model" distinct samples — no sampling setting is specified. At the highest reasoning setting a model may answer near-deterministically, in which case arm C's four seats are four copies of one review, and its coverage-from-subsets and shared-miss numbers would mislead unless read against the recorded settings. One clause in the frozen file (require a sampling setting, or report whether the four answers differed) closes it.  
+* The **arm-label holder** (point 12, kept twice): if unnamed at the freeze, blinding has no enforcement. Worth priority in the file.  
+* The **recheck's scope** (point 10, kept): the recheck covers seeded errors, but the harm findings that gate Claim 3 rest equally on the key's sound-claims list and severity gradings, which nothing rechecks. "Since the key could itself be wrong" protects the primary and false-clearance measures, not the harm limits. Extending the recheck, or one sentence acknowledging the exposure, belongs in the file.
+
+**4. Weakest sentence** — the one just revised: *"Its catches of natural errors, recorded before seeding, are reported apart from seeded ones, since seeded errors are not the drafter's own blind spots."* Two faults: "recorded before seeding" can attach to "catches," under which the sentence is false — the catches happen during the run, and it is the natural errors that 6.2 records before seeding — so the fix that removed one ambiguity left another in the same clause; and the "since" clause gives only the contrastive half of the reason, leaving the reader to supply why that warrants separate reporting. A small repair: "Its catches of the natural errors recorded before seeding are reported apart from its catches of seeded ones."
+
+## Outcome
+
+- **Not yet confirmed.** Gemini, Perplexity, and GLM confirmed. DeepSeek's answer opens "Confirm, with flags (2)" and then flags two errors. Dan Dodge, who decides borderline answers, read it as two flags, since the answer says it flags errors and the drafters cannot close a pass while a flag stands; the paper reports that a similar answer was read both ways before (Section 4.6), and this reading keeps the stricter one.
+- **DeepSeek did not raise again the flag declined in the eighth round.**
+- **Flags, with the drafters' responses, for Dan Dodge to approve:**
+  - **Section 6.8's exemption for a voided round could be applied to every round after arm C's switch (DeepSeek).** The text already limits it to the voided round, but the sentence will add "though the second model's later rounds do," so the misreading cannot arise.
+  - **Section 6.5's recheck leaves the key's list of sound claims and its severity gradings unchecked, though the harm counts rest partly on them (DeepSeek; GLM made the same point without flagging it).** The paper will say so in a sentence after the recheck; extending the recheck is kept for the protocol's own file.
+- **Other points the drafters will take:** GLM's repair of Section 6.3's sentence on the same-lab review, since "recorded before seeding" could attach to "catches" and make the sentence false; DeepSeek also named this sentence as its weakest.
+- **Kept for the protocol's own file, which is frozen before any task is unsealed:** arm D's comparison and rules for the secondary comparisons (Gemini, Perplexity); naming the lab of arm C's alternate (Gemini); restating that the design cannot separate a mix of labs from a mix of models (DeepSeek); a sampling setting for arm C's four answers, or a report of whether they differed (GLM); and who holds the arm labels (GLM, as in the seventh and eighth rounds).
+- **Noted without change:** splitting Section 6.3's sentence on arm C (Gemini, as its weakest sentence): accurate as written, a point of style; which key governs Claim 3 (Gemini): the sealed key, whose hash is committed before the run, with the recheck's version reported beside it; the abstract's sentence on what the record shows (Perplexity, as its weakest sentence): the next sentence says the record does not show that it is complete.
+- **Weakest sentences:** Section 6.3's sentence on the same-lab review (DeepSeek, GLM); Section 6.3's sentence comparing arm C with arms A and B (Gemini); the abstract's sentence on what the record shows (Perplexity). The first is revised.
+- **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; Gemini and GLM say they checked Section 2 against them.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
