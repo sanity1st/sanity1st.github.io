@@ -641,7 +641,7 @@ The flag is on **change 4**. The recheck cures the repair side of a wrong key bu
 - **Noted without change:** who holds the arm labels between running the arms and committing the scores (GLM): step 3 keeps them from the graders whoever holds them, and who runs the arms is still open; "There is no comparison" as too quotable (DeepSeek, as its weakest sentence): it is the bold lead of the first of Section 5's limits, and the next sentence says what is not known; the test request to another lab's model failing for its own reasons (Perplexity): a wrong call errs toward pausing, which uses up nothing; an outage of one lab ending an arm C pass (GLM): such texts are reported, and arm C's comparison is also run without them.
 - **Weakest sentences:** Section 5's "There is no comparison" (DeepSeek); Section 6.8's sentence on paused rounds (Gemini); Section 6.4's definition of equal resources (Perplexity); Section 6.5's sentence on the recheck (GLM). All but the first are revised.
 - **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; Gemini and GLM say they checked Section 2 against them.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 14, and it goes back to the same four in a [seventh follow-up](./2026-12-14_1_No_Mind_Is_the_Final_Word_aiXiv_paper_seventh_follow-up.md).
 
 ---
 
