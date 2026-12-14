@@ -645,7 +645,7 @@ The revision at item 3 fixed the unclear antecedent, but the sentence now expect
 - **Noted without change:** splitting Section 6.3's sentence on arm C (Gemini, as its weakest sentence): accurate as written, a point of style; which key governs Claim 3 (Gemini): the sealed key, whose hash is committed before the run, with the recheck's version reported beside it; the abstract's sentence on what the record shows (Perplexity, as its weakest sentence): the next sentence says the record does not show that it is complete.
 - **Weakest sentences:** Section 6.3's sentence on the same-lab review (DeepSeek, GLM); Section 6.3's sentence comparing arm C with arms A and B (Gemini); the abstract's sentence on what the record shows (Perplexity). The first is revised.
 - **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; Gemini and GLM say they checked Section 2 against them.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 14, and it goes back to the same four in a [ninth follow-up](./2026-12-14_3_No_Mind_Is_the_Final_Word_aiXiv_paper_ninth_follow-up.md).
 
 ---
 
