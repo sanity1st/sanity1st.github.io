@@ -524,3 +524,100 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. As before, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted, and the jurors' own third-level headings are set one level lower. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+I confirm the revision.
+
+#### **1. Confirm or flag an error**
+
+I confirm the revision and flag no errors. The changes in Part 1 are accurate, consistent with the paper's claims, and fairly presented. The paper's own caveats about correlated errors, incomplete evidence, and the limitations of the log are stated plainly and not overstated.
+
+#### **2. Were the points in Part 1 met?**
+
+Yes. Each change was made as described. The points noted without change (5–11) are handled appropriately: most are deferred to the protocol's own file as previously agreed, and the reasons given for keeping the text as written are sound. Point 8 is correctly acknowledged in the paper; point 10 awaits the protocol file's freezing, as planned.
+
+#### **3. Does Section 6 hold anything that would mislead?**
+
+No, but one choice carries risk worth noting.
+
+The three-part decision rule requires both a statistically significant gain and an estimate that reaches a minimum practical gain. A true gain that is real but smaller than the minimum will be reported as falling short of the claim, which is what the design intends. The simulation that sets the sample size must assume a true gain larger than the minimum, and if that assumption is wrong the test may be underpowered. The paper states both points openly (Section 6.7), so the design does not mislead, but the assumption behind the sample size cannot be verified in advance.
+
+#### **4. Weakest sentence**
+
+> "Whether the procedure also corrects more errors than a strong alternative is still open, and because frontier models share errors, four jurors from four labs count for less than four independent votes."
+
+The second clause, as written, could be read as summarizing a settled finding of the literature rather than a caution drawn from studies that may not transfer to the Agora's tasks. Hossain et al. explicitly caution that their estimates may not transfer; the paper says so in Section 2 but the echo is lost here. I would add "the evidence so far suggests that" before "four jurors from four labs count for less," but the sentence is not false as it stands.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Confirm.**
+
+None of the four revisions—or the text they touch—introduces anything false, internally inconsistent, unfair to a cited source, or claimed more strongly than supported. *(Disclosure: I checked citations against the nine arXiv/PMLR abstract pages Poe attached to this prompt and used nothing else outside the request.)*
+
+**2. Whether each point in Part 1 was met**
+
+Yes, all eleven points were met:
+
+* **Points 1–4 (changes made):** Change 1 updates the round count accurately; Change 2 resolves the squinting modifier around "recorded before seeding" so Section 6.3 matches Sections 6.2 and 6.6; Change 3 bounds the scope of the third grader's pre-run recheck so a reader does not assume sound-claim lists or severity labels are verified; and Change 4 prevents reading the voided-round exemption as covering every subsequent round after arm C switches models.
+* **Points 5–11 (noted without change):** Point 5 is purely stylistic and Point 11 is immediately qualified by the next sentence of the abstract. Points 6–10 are reasonable deferrals to the frozen protocol file (Appendix E), since the paper already states the underlying design limits in the text and commits to reporting the sensitivity analyses alongside the primary results.
+
+**3. Whether Section 6 (protocol v0.2) still holds anything that would mislead**
+
+No. Section 6 openly states its structural limits—including that it tests an automated, link-free variant of the Agora, that arm B selects for calibrated skill while arm A draws without regard to skill, that comparing arms B and C confounds model diversity with lab diversity, that harm limits are relative (with absolute harm rates reported beside them), and what the pre-run recheck leaves unchecked. Two small clarifications belong in the frozen protocol file so implementers cannot misread them, though neither misleads in the paper: stating explicitly in the decision rules that the committed sealed key governs Claim 3 when it diverges from the rechecked key (Point 6), and tightening the arm C replacement-round count rule noted below.
+
+**4. Weakest sentence in the paper as revised**
+
+> *"In arm C, a round in which any answer is replaced is voided and answered again by the second model, so no round mixes two models, and a voided round does not count against the arm's four, though the second model's later rounds do."* (Section 6.8)
+
+Because the first half of the sentence already introduces a round answered by the second model (*"answered again by the second model"*), referring at the end to *"the second model's later rounds"* can be read as meaning rounds *after* that re-answered round—leaving slight doubt over whether the re-answered round itself counts toward arm C's four-round cap. Five sentences later, the platform-pause rule expresses the exact same accounting cleanly (*"and only the round answered again counts against an arm's four"*).
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **Flag an error.** Section 2 says Kim et al. found that models “of similar size” erred together more often. The supplied abstract supports shared errors associated with common architectures and providers, and says larger, more accurate models have highly correlated errors—even across distinct architectures and providers—but does not support the similar-size claim. Remove or substantiate that phrase. The other revisions do not introduce an error I can identify.
+
+2. **Part 1:** Points 1–4 are met by the stated edits. Points 5, 8, and 11 are adequately addressed or explained: the style point is not an error, the lab/model limitation is stated, and the abstract immediately says the record’s completeness is not established. Point 3 clearly limits what the recheck covers. Point 6’s stated choice—that the sealed key governs and the recheck is reported alongside it—is not made explicit in the paper’s decision rules; the paper should say how the primary result is determined if they diverge. Points 7, 9, and 10 are acknowledged as protocol-file matters, but remain unresolved in the paper: arm C’s alternate, what counts as a distinct sample, and who holds the arm labels are not specified there. The paper does disclose the underlying attrition risk and does not claim that these details are settled.
+
+3. **Section 6:** The unresolved primary-key rule in point 6 could make the result ambiguous. Also, arm D is described as a secondary comparison, but its comparison and decision rules are not fixed; the paper correctly says these are deferred, so it should not be mistaken for a fully specified test of arm D. Arm C’s sampling procedure is likewise not operationally specified. The main A-versus-B decision rule is comparatively clear, including the treatment of inconclusive results and harm limits. The missing-data revisions clarify the replacement-round accounting.
+
+4. **Weakest sentence:** “A confirmation means that no juror found an error under that standard; it does not endorse the text's completeness, framing, or quality, and omissions are where AI reviewers do worst (Section 2).” The caveat about confirmation is sound, but “omissions are where AI reviewers do worst” generalizes beyond the evidence cited: the cited planted-error study reports that the seven errors missed by all systems were omissions, not that omissions are universally the hardest error type.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**What I used.** Only this request, including the attached pages, which are abstract pages. Where the paper cites figures beyond them (Hossain's RewardBench correlations and Table 7, Verga's model names and per-dataset results, Schroter, Jecmen, Agents4Science, aiXiv's five-model vote, Poe pricing), I could not recheck here; they rest on earlier rounds' checks against full papers, and nothing in the attached abstracts contradicts them. I did not check counts against the log; the internal checks below are against the paper itself.
+
+**1. Verdict: confirm, no flag.** All four changes appear as described, and none creates a contradiction. The 6.3 rewording matches 6.2's order of events (natural errors are recorded before seeding). The added 6.5 sentence is accurate and complete: the recheck covers seeded errors only, and the key's remaining parts are exactly the sound-claims list and the severity gradings, so the enumeration leaves nothing out; the harm counts do partly rest on the list (6.6). The 6.8 clause is consistent with 6.4's round limit as expressly excepted, and with the pause rule's own counting ("only the round answered again counts"); the exemption now clearly covers the voided round alone. The paper's internal arithmetic still holds: Figure 2's per-pass listing sums to 35 rounds and 22 flagged; the 4.3 table's 8 of 9, 10 of 19, and 1 of 9 all follow from it for the nine passes under the rule; and pass 10's counts (17 points; 11 single-juror; 6 shared, two of them three-juror) sum to the per-juror totals 8+8+5+4. Where the attached abstracts speak, the paper's summaries match them.
+
+**2. Points met.** Yes, all eleven. The four changes are made as stated. Of the kept points: (5) the sentence is accurate, and the split is style; (6) the answer — the sealed key governs, its hash committed before the run, the recheck's version reported beside it — follows from 6.5 step 1 and the words "also reported," though the paper leaves it implicit (see 3); (7) reporting such texts and rerunning arm C's comparison without them is in 6.8 and answers the availability worry; (8) the paper already says B and C differ "in two ways at once"; (9) and (10) are kept for the frozen protocol file, as in rounds 7–8 — deferral is legitimate since the file is frozen before unsealing, but 9 leaves a residue (see 3); (11) the next sentence, plus "which no one outside has systematically checked," carries the caveat.
+
+**3. Section 6.** Nothing misleads as written; two things could mislead in the run if the protocol file does not settle them. First, arm C: Section 6 sets reasoning to the highest level and requires no sampling setting, so nothing yet makes the four answers distinct. If they nearly coincide, the B-versus-C comparison measures four models against almost one answer while reading as a test of diversity; the paper's caveat covers independence, not coincidence. Of the protocol file's two options, "require a sampling setting" should be the one taken — reporting after the fact that the four answers differed would not repair the comparison. Second, 6.7's decision rules are written against "seeded errors" without saying whether recheck-rejected errors count in the measure that decides Claim 3. Part 1's answer settles it, and 6.5 implies it, but the frozen protocol should say it in so many words.
+
+**4. Weakest sentence.** "Arm C's four answers are separate samples, not independent errors." The caveat addresses correlation, but the first clause is not yet secured by anything in Section 6: at the highest reasoning setting, with no sampling setting specified, four runs of one model may return near-identical answers — separate runs, but not usefully separate samples — and the secondary comparison would then show less than it appears to about what a panel adds over one model. The protocol file can make the sentence true; that is why I confirm rather than flag.
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek, Gemini, and GLM confirmed. Perplexity flagged one error.
+- **Flag, with the drafters' response, approved by Dan Dodge:**
+  - **Section 2 says Kim et al. found that models "of similar size" erred together more often, which the abstract does not support (Perplexity).** Declined: the abstract leaves size out, but the full paper says it. Its introduction lists similar size beside the same provider and the same base architecture as explaining correlated errors, Section 3.2 says the same, and in Appendix C the regression on the HuggingFace leaderboard has a negative, significant coefficient on the difference in parameter count. The reason goes back to the same four with the full text linked.
+- **Other point the drafters will take:** Perplexity's weakest sentence, Section 3.7's "omissions are where AI reviewers do worst," claims more than its source supports: in the study Section 2 cites, the seven errors no system caught were all omissions, but it gives no catch rates by kind of error. The sentence will say only that.
+- **Kept for the protocol's own file, which is frozen before any task is unsealed:** the count of arm C's replacement rounds in Section 6.8 (Gemini, who puts it there); saying in the decision rules that the sealed key governs Claim 3 (Gemini, Perplexity, GLM); requiring a sampling setting for arm C's four answers, the option GLM argues for, rather than reporting afterward whether they differed (GLM; Perplexity also notes that arm C's sampling is not specified); and, as in earlier rounds, arm D's comparison and rules, arm C's alternate, and who holds the arm labels (Perplexity).
+- **Noted without change:** adding "the evidence so far suggests that" to the conclusion's sentence on shared errors (DeepSeek, as its weakest sentence): Section 2 gives that caution with its sources, the conclusion summarizes it, and DeepSeek finds the sentence not false; the assumed gain behind the sample size (DeepSeek): Section 6.7 states the assumption openly, as DeepSeek notes.
+- **Weakest sentences:** the conclusion's sentence on shared errors (DeepSeek); Section 6.8's sentence on arm C's voided rounds (Gemini); Section 3.7's sentence on what a confirmation means (Perplexity); Section 6.3's "Arm C's four answers are separate samples, not independent errors" (GLM). The third is revised.
+- **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; Gemini, Perplexity, and GLM say they worked from them.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
