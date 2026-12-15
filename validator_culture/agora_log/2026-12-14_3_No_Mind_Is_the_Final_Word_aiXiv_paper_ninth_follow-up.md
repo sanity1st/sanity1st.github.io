@@ -616,7 +616,7 @@ Because the first half of the sentence already introduces a round answered by th
 - **Noted without change:** adding "the evidence so far suggests that" to the conclusion's sentence on shared errors (DeepSeek, as its weakest sentence): Section 2 gives that caution with its sources, the conclusion summarizes it, and DeepSeek finds the sentence not false; the assumed gain behind the sample size (DeepSeek): Section 6.7 states the assumption openly, as DeepSeek notes.
 - **Weakest sentences:** the conclusion's sentence on shared errors (DeepSeek); Section 6.8's sentence on arm C's voided rounds (Gemini); Section 3.7's sentence on what a confirmation means (Perplexity); Section 6.3's "Arm C's four answers are separate samples, not independent errors" (GLM). The third is revised.
 - **Deviations:** as before, Poe attached the abstract pages of the papers the request links to; Gemini, Perplexity, and GLM say they worked from them.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 14, and it goes back to the same four in a [tenth follow-up](./2026-12-14_4_No_Mind_Is_the_Final_Word_aiXiv_paper_tenth_follow-up.md).
 
 ---
 
