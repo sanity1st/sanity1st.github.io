@@ -517,3 +517,127 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the pages behind the request's links, this time including the full text of Kim et al., which the request linked; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Confirm or flag an error**
+
+I confirm the revisions. The change to Section 3.7 correctly narrows the claim to what the cited source (Litvak, 2026) actually reports. The declined flag on the Kim et al. summary is properly declined: the full paper states that models "with similar sizes" have more correlated errors, and Table 2 in Appendix C shows a negative, significant coefficient on parameter count difference. The phrase is supported.
+
+**2. Were the points in Part 1 met?**
+
+Yes. The one change made (3.7) fixes the overclaim. The declined flag (Point 3) is correctly declined with supporting evidence. Points 4–9 are adequately addressed as kept for the protocol file, with reasons given; none identify an error left standing in the paper.
+
+**3. Section 6, protocol version 0.2: misleading elements**
+
+Three concerns:
+
+* **Arm C's four answers are called "separate samples" but the protocol acknowledges they are not independent errors.** The comparison with Arm A risks readers misinterpreting any Arm C superiority as evidence against diversity, when it may only reflect that one strong model's repeated samples beat a diverse panel that shares errors. The protocol already notes this confound but could be clearer that Arm C does not isolate the value of diversity.
+
+* **The decision rules require a minimum gain of 10 percentage points but the simulation that sets the sample size must assume a larger true gain.** The protocol states this openly, but the combination—requiring both significance and a minimum estimate—makes the test harder to pass than it may appear. This is disclosed, not misleading, but the practical chance of a conclusive result under realistic assumptions should be stated.
+
+* **No human reviews flags or approves revisions in the test, unlike the operating Agora.** The protocol calls this a "variant" but the difference is material: the operating Agora has a human gate. The test measures a different procedure than the one the paper describes.
+
+**4. Weakest sentence**
+
+From Section 2, Correlated errors:
+
+> "Models from the same company, with the same architecture, or of similar size erred together more often."
+
+The phrase "of similar size" is supported for HuggingFace only; the Helm and Resume datasets lacked consistent parameter counts. The paper's own Appendix C notes this limitation, but the sentence in Section 2 does not. Acknowledging that the finding is from one dataset would better match the evidence.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+*Note on sources used: Beyond the text of this request, I checked the Poe-attached full text of Kim et al. (`https://arxiv.org/html/2506.07962v1`) and its PMLR abstract page (`https://proceedings.mlr.press/v267/kim25e.html`). Nothing else outside this request was used.*
+
+**1. Verdict: Confirm.**
+ Neither of the two revisions introduces an error or contradiction, and the declined flag on Kim et al. (2025) is substantiated by that paper's full text.
+
+**2. Whether each point in Part 1 was met:**
+ Yes, all nine points were met:
+
+* **1 (Status line):** Accurately updated to ten rounds.
+* **2 (Section 3.7):** Now states only what Section 2's summary of Litvak (2026) supports ("in one test the errors no AI reviewer caught were all omissions").
+* **3 (Declined flag on Kim et al., 2025):** Properly declined. While the ICML/PMLR abstract omits model size, the full paper (`https://arxiv.org/html/2506.07962v1`) states in Section 1 and Section 3.2 that models "with similar sizes" / "having similar sizes" have more correlated errors, backed by the significant negative coefficient on `param_diff` (-0.0215, *p* < 0.001) in Appendix C.1, Table 2.
+* **4–7 (Protocol specifications in Sections 6.3, 6.5, 6.7, and 6.8):** Properly deferred to the frozen protocol file; none makes the paper's v0.2 summary false or inconsistent.
+* **8–9 (Sections 7 and 6.7):** Properly kept; Section 7 summarizes a caution already qualified in Section 2, and Section 6.7 states the simulation's assumed-gain requirement openly.
+
+**3. Whether Section 6 still holds anything that would mislead:**
+ No. Section 6 states its approximations, uncalibrated comparisons, and unchecked key elements openly. Two points deferred to the frozen protocol file are worth highlighting so that the test's execution does not mislead later:
+
+* **Primary key vs. pre-scoring recheck (Sections 6.5 and 6.7):** If the original sealed key governs Claim 3 even when the third grader—before seeing any final text—shows that a seeded "error" was actually true to the sources, an arm that rightly declines to falsify a sound claim is penalized in the primary outcome. Because the recheck occurs blind to all outputs, the protocol authors may want to weigh whether the pre-scoring rechecked key should govern if the two diverge, or else require a low cap on defective key items from the pilot.
+* **Distinctness of Arm C's calls (Sections 6.3 and 6.4):** If a reasoning endpoint defaults to greedy or near-zero-temperature decoding, four calls in Arm C could collapse to nearly one repeated output unless sampling parameters are fixed in the protocol file.
+
+**4. Weakest sentence in the paper as revised:**
+
+> "Arm C's four answers are separate samples, not independent errors." (Section 6.3)
+
+"Separate samples" implies stochastic draws from a model's output distribution, whereas Section 6.4 specifies only highest reasoning effort and leaves sampling settings to the future protocol file; if an API's reasoning mode runs deterministically or near-deterministically by default, four separate calls are closer to four copies of one answer than four samples.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **Flag: Section 6.5 gives incompatible instructions about the key.** Step 3 says to keep the key from the graders, but the next paragraph says graders score final texts against it. The protocol needs to specify how graders can use the key while remaining blind to the arms and other information. I would not confirm until that is clarified.
+
+2. **Part 1 points:**
+
+   * **1–2: Met.** The status records ten rounds, and the revised sentence limits its claim to what the cited study reports.
+   * **3: The flag was reasonably declined.** The full Kim et al. paper supports the similar-size claim, even though its abstract omits it.
+   * **4: Acceptable without change.** A round answered again after a voided round is among the second model’s later rounds.
+   * **5: Not fully met in the paper.** Section 6.5 suggests the sealed key governs, but the decision rules still do not say what to do if it conflicts with the recheck. That is a reasonable item to leave for the protocol file, but it remains implicit here.
+   * **6: Not fully met.** “Four separate answers” does not ensure four distinct samples in the sense needed for the comparison; the text acknowledges they need not have independent errors, but does not specify a sampling setting that ensures meaningful separation.
+   * **7–9: Not incorporated, by design.** The paper leaves those protocol details open, labels arm D conditional on resources, and states the larger-than-minimum gain assumption. They remain matters for the protocol file or future work, rather than corrections to the paper’s account.
+3. **Section 6 still has design issues worth making explicit.** The key-access contradiction is the clearest potential to mislead. Also, the paper acknowledges that arm B’s calibration-based panel may be selected for skill while arm A is freshly drawn, so an A–B difference would not isolate reviewer assignment alone. The arm C comparison is likewise limited: four answers from one model need not be distinct, and B versus C differs in more than model-family diversity.
+
+4. **Weakest sentence:** “These results cut hardest against the Agora.” It overstates what the cited studies establish about this particular procedure: Section 5 itself says the Agora’s error dependence has not been measured and may not transfer from those studies.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Confirm.** Both items check out.
+
+* *The declined flag was rightly declined.* Kim et al.'s full text states the size finding in so many words: the introduction ("models with the same provider (company), with the same base architecture, or with similar sizes have more correlated errors") and Section 3.2 ("same developer... same base architecture, and having similar sizes are all associated with higher agreement rates"). Appendix C's Table 2 supports it where parameter counts existed (param_diff = −0.0215, p < 0.001, on HuggingFace; the other datasets' regressions omit it, as the decline says). The paper cites the full text, so the sentence is a fair summary; the abstract's silence doesn't make the phrase unsupported.
+* *The Section 3.7 revision is accurate to Section 2.* Litvak as reported there: 100 planted, 93 caught pooled, and "the seven errors no system caught were all omissions" — with no catch rates by kind, which is exactly what the new sentence claims and no more. "In one test" scopes it correctly; Zubeldia's four error kinds are not reported that way. I verified this against Section 2 as written (internal consistency), since Litvak's full text is not before me.
+
+**2. Each point:**
+
+1. Met, with a bookkeeping note: "ten rounds" was true when revised, but after this round the log will show eleven, and the status line (and "Next it goes back to that panel") will need one final update before submission even if this round confirms cleanly — otherwise the paper undercounts its own review against its own log. Not an error now.
+2. Met.
+3. Met — the decline is correct and now substantiated in the record.
+4. Met. The pause rule's "only the round answered again counts" makes the intent plain nearby, and the drafters' reading is coherent; the explicit count goes to the frozen protocol file.
+5. Met in substance. "Also reported" in 6.5 does imply the sealed key governs the primary analysis, with recheck-excluded results beside it. Since three jurors read it as implicit, the protocol file's decision rules should say so outright — the drafters have committed to that, and the file freezes before unsealing, so it cannot be settled after seeing data.
+6. Met in substance, though the sentence stays loose until the file requires a sampling setting (see 4 below).
+7. Met. The paper claims none of this settled; arm C's alternate is partly specified (6.8: a second model taking all four seats), with its selection left to the file.
+8. Met. Not false; Section 2 carries the caution ("may not transfer... has to be measured") and Section 5 the unmeasured magnitude, and the conclusion compresses both. The hedged phrasing would still read better.
+9. Met. 6.7 states the assumed true gain openly.
+
+**3. Section 6.** Nothing misleading as revised. What keeps the deferred points (sealed-key governance, arm C's sampling, arm D's decision rules, custody of arm labels) from becoming loopholes is the commitment to publish and freeze the versioned protocol file before any task is unsealed; that commitment is now load-bearing and should stay visibly in the paper. One residual reading risk worth naming: the three-part decision rule governs A vs B only. The paper labels C and D secondary and claims no decision rule for them, and as written it doesn't invite extending Claim 3's machinery to them — but the protocol file should say so explicitly.
+
+**4. Weakest sentence:** "Arm C's four answers are separate samples, not independent errors" (6.3). It is the one assertion in the paper that Part 1 itself concedes is "not yet secured": nothing in the design yet makes the four answers distinct, so the sentence holds only if the protocol file's promised sampling requirement materializes. Four calls are four samples in the trivial sense, so it is not false — but it carries a whole comparison (C against B) on a property the paper does not establish, and it is the only sentence whose support is a promise about a file not yet published. Substituting "answers" for "samples" would secure it now and leave the sampling requirement where it belongs, in the frozen file.
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek, Gemini, and GLM confirmed. Perplexity flagged one error.
+- **All four found the flag on Kim et al. rightly declined, and the narrowed sentence on omissions accurate.**
+- **Flag, with the drafters' response, approved by Dan Dodge:**
+  - **Section 6.5's step 3 can be read as keeping the key from the graders, who score final texts against it (Perplexity).** Fixed: the step is split into two sentences, so that the key is kept from every arm, and the arm labels, transcripts, and intermediate drafts from the other arms and from the graders. The step had read the same way in every version since at least the fourth follow-up.
+- **Other point the drafters will take:** Section 6.3's "Arm C's four answers are separate samples, not independent errors," named weakest by Gemini and GLM: "samples" suggests distinct draws, which nothing in the paper yet secures. It will read "Arm C's four answers are separate, but their errors are not independent."
+- **Kept for the protocol's own file, which is frozen before any task is unsealed:** which key governs Claim 3 (Gemini, Perplexity, GLM), together with Gemini's case that the recheck, done before any final text is seen, could govern instead, or that the pilot could cap defective key items; the eleventh round's request said the sealed key governs, and the file will weigh Gemini's case before it is frozen. Also a sampling setting for arm C (Gemini, Perplexity); saying that Claim 3's decision rule does not extend to arms C and D (GLM); and the chance of a conclusive result, which the simulation that sets the sample size will report (DeepSeek).
+- **Noted without change:** that arm C does not isolate the value of diversity (DeepSeek, Perplexity): Section 6.3 says B and C differ in two ways at once. That the test has no human gate (DeepSeek): Section 6.3 says the test is of a variant and a result applies to that variant. That a difference between A and B may reflect B's selection for skill (Perplexity): Section 6.3 says so. That the status line will need a final update when the pass closes (GLM): at close it gives way to the dated byline Figure 1 describes. That Kim et al.'s size finding rests on one dataset (DeepSeek, as its weakest sentence): the sentence follows the source's own introduction, and the eleventh round's reason named the dataset. "These results cut hardest against the Agora" (Perplexity, as its weakest sentence): it says which related results bear hardest on the Agora and claims nothing measured about it, and the sentences after it carry the hedge.
+- **Weakest sentences:** Section 2's summary of Kim et al. (DeepSeek); Section 6.3's sentence on arm C's samples (Gemini, GLM); Section 2's "These results cut hardest against the Agora" (Perplexity). The second is revised.
+- **Deviations:** Poe attached the pages behind the request's links, this time including the full text of Kim et al., which the request linked; Gemini and GLM say they used it.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
