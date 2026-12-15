@@ -636,7 +636,7 @@ The phrase "of similar size" is supported for HuggingFace only; the Helm and Res
 - **Noted without change:** that arm C does not isolate the value of diversity (DeepSeek, Perplexity): Section 6.3 says B and C differ in two ways at once. That the test has no human gate (DeepSeek): Section 6.3 says the test is of a variant and a result applies to that variant. That a difference between A and B may reflect B's selection for skill (Perplexity): Section 6.3 says so. That the status line will need a final update when the pass closes (GLM): at close it gives way to the dated byline Figure 1 describes. That Kim et al.'s size finding rests on one dataset (DeepSeek, as its weakest sentence): the sentence follows the source's own introduction, and the eleventh round's reason named the dataset. "These results cut hardest against the Agora" (Perplexity, as its weakest sentence): it says which related results bear hardest on the Agora and claims nothing measured about it, and the sentences after it carry the hedge.
 - **Weakest sentences:** Section 2's summary of Kim et al. (DeepSeek); Section 6.3's sentence on arm C's samples (Gemini, GLM); Section 2's "These results cut hardest against the Agora" (Perplexity). The second is revised.
 - **Deviations:** Poe attached the pages behind the request's links, this time including the full text of Kim et al., which the request linked; Gemini and GLM say they used it.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 15, and it goes back to the same four in an [eleventh follow-up](./2026-12-15_1_No_Mind_Is_the_Final_Word_aiXiv_paper_eleventh_follow-up.md).
 
 ---
 
