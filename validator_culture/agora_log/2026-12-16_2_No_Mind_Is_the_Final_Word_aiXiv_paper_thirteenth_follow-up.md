@@ -522,3 +522,125 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. As before, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own, and GLM says it also drew on its memory of one paper. DeepSeek showed no reasoning. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+1. **Confirm the revision**, with one flag.
+
+**Flag (Section 6.5, the recheck):** The abstract says "the key's severity gradings are not rechecked." This is stated plainly in 6.5 and the protocol notes it. No contradiction and no false claim. I do not flag this.
+
+**Flag (Section 6.3, arm C):** The new sentence reads: "Arm C's model and its alternate qualify only if four calls to each with the same pilot request return four different answers; identical answers in the test count as given, and how often they occur is reported." This is a clear operational rule. No error.
+
+I find no error in the changes or in what they now contradict. **I confirm.**
+
+2. **Were the points met?** Yes. Each change addresses its point directly:
+
+   * **1 (status line):** Updated.
+   * **2 (arm C's qualification):** The new rule settles the issue.
+   * **3 (graders check for new errors):** Added.
+   * **4 (recheck of sound claims):** Added.
+   * **5 ("bear hardest on"):** Adopted.
+   * **6–10 (noted without change):** The reasons given for keeping them in the protocol's file are reasonable. None are errors in the paper.
+3. **Does Section 6 still hold anything misleading?** One concern, not an error: the recheck now covers seeded errors and listed sound claims, but the key's severity gradings are explicitly not rechecked. A misgraded seeded error that survives the recheck (because it is genuinely an error, just graded minor when it is consequential) would understate harms. The protocol acknowledges this by reporting results under the key as sealed and the key as rechecked, so the limitation is visible. No deception.
+
+4. **Weakest sentence:** "We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows." It is a promise, not a claim, and its weakness is that it depends entirely on future action the paper cannot demonstrate. It risks sounding like a closing flourish rather than a substantive commitment, though the rest of the paper backs it with enough detail that I do not flag it as an error.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+*Outside material:* None beyond this request and the eight paper abstracts Poe attached to it (used only to cross-check Section 2).
+
+**1. Flag an error (in Change 3, Section 6.5)**
+
+In Section 6.5, Change 3 adds:
+
+> *"The graders also check each final text against its sources for new errors: errors neither seeded nor among the natural errors recorded before seeding."*
+
+This introduces an inconsistency with Sections 6.2, 6.6, and 6.8, and narrows the error types checked:
+
+1. **Unrecorded pre-existing errors are scored as newly introduced harms.** Four sentences later, Section 6.5 rightly assumes the outside party's pre-scoring work is fallible (*"Since the key could itself be wrong..."*). If the outside party misses a natural error already present in an initial draft when recording natural errors before seeding, that error is *"neither seeded nor among the natural errors recorded before seeding."* Under Change 3's definition:
+   * An untouched pre-existing error is counted as a *"new error"*, contradicting Section 6.6's definition of harms as *"new errors introduced"*—even when an arm made no revision at all and *"the original draft is scored"* (Section 6.8), or on an unrevised clean text.
+   * If one arm happens to repair that unrecorded natural error while another leaves the original passage untouched, the second arm is charged with a *"new error"* relative to the first. That pulls natural-error repair into Claim 3's primary decision rule via the harm limits (Section 6.7), contradicting Section 6.2 (*"Natural errors are scored as a secondary measure (Section 6.6), outside the primary outcome"*).
+   * Checking candidate new errors against the initial draft preserves arm blinding completely, because every arm starts from the exact same initial draft: an error already present in the initial draft was not introduced in revision.
+2. **Checking only *"against its sources"* omits internal inconsistencies.** Section 6.2's error kinds include *"an inconsistency within the text"*. A revision can introduce a self-contradiction within the text without misstating a cited source (and the same *"against its sources"* phrasing in Change 4's recheck of seeded errors reads slightly narrowly for seeded internal inconsistencies unless understood to include the text itself).
+
+**2. Were the points in Part 1 met?**
+
+* **Items 1, 2, 4, and 5:** Met (subject only to the minor phrasing note above that rechecking seeded errors in Item 4 covers internal consistency within the text as well as its sources).
+* **Item 3:** Partly met. It provides a path to score non-key errors without transcripts or intermediate drafts, but its definition of *"new errors"* misclassifies unrecorded pre-existing errors as introduced harms and restricts the check to *"against its sources"*.
+* **Items 6–10 (noted without change):** Met. Items 8–10 are already explicitly accounted for in Section 6.3, and Items 6–7 are operational and scoring details that can be fixed in the frozen protocol file without contradicting the paper.
+
+**3. Does Section 6 (protocol version 0.2) still hold anything that would mislead?**
+
+Aside from Change 3's definition of *"new errors"* flagged in Question 1, nothing in Section 6's design, decision rules, or handling of missing data misleads as written. Two operational points are worth locking down in the protocol's own file before unsealing:
+
+* As noted in Item 7, specifying that the third grader who rechecks the key is independent of the key's author, and how the two graders record verdicts for both the rechecked key and the sealed-key report.
+* Specifying when a failed repair that alters a seeded error at the same passage counts solely as an unrepaired seeded error versus also counting as a new error introduced, so harms and non-repairs are not unintentionally double-counted.
+
+**4. Weakest sentence in the paper as revised**
+
+As revised, the weakest sentence is the new Change 3 sentence in Section 6.5 (*"The graders also check each final text against its sources for new errors: errors neither seeded nor among the natural errors recorded before seeding"*), for the reasons in Question 1.
+
+Outside that sentence, the weakest is the sentence opening that paragraph in Section 6.5: *"Two graders score each final text against the key, a third settles disagreements, and their agreement is reported."* Because the third grader's pre-scoring recheck of the key is not introduced until four sentences later, this sentence reads at first pass as if the two primary graders score only against the un-rechecked key.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+**1. Revision:** I would flag one unresolved ambiguity in Section 6.5. It says graders score against the key, then says the third grader rechecks the key and changes how some items are treated. It does not plainly say that the graders’ scoring uses that rechecked key. That matters if the recheck changes whether an item is an error or a sound claim. The text should specify which key governs the primary scores and harm counts, and how the sealed-key results are calculated.
+
+**2. Part 1 points:** Points 1–5 are met. Points 6, 8, 9, and 10 remain unchanged, with the stated reasons; I agree they are either operational details or already disclosed elsewhere. Point 7 is not fully resolved: the paper still does not explicitly say that the two graders score against the rechecked key. The new wording about reclassified items suggests that some recheck findings affect scoring, but does not settle the point above.
+
+**3. Section 6:** The unresolved key-scoring ambiguity could affect the reported outcomes. Also, because severity gradings are not rechecked, errors or sound claims assigned the wrong severity could affect the severity-based harm limits; the paper should make clear that this limitation carries through to those results. Otherwise, the comparison’s key limitations—including arm B’s skill-based selection and arm C’s dependence—are disclosed.
+
+**4. Weakest sentence:** “The key’s severity gradings are not rechecked.” It leaves severity-dependent harm limits resting on an unchecked part of the key, so those limits may not measure the harms by the severity the test intends.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Sources used.** This request only: the revised paper, and the abstract pages provided for Verga, Du, Wei, Litvak, Hossain, Pombal, Panickssery, Zubeldia, and Kim. One point below also relies on my knowledge of the full Verga et al. paper beyond its abstract; I say so there. I did not consult the log or the library's site.
+
+**1. Verdict: confirm, with one suspected error flagged — outside the changes.**
+
+All five changes appear verbatim as described and fit the paper without new contradictions. Checked specifically: the arm C qualification does not collide with 6.8 (identical answers are not "replaced"); the graders' new-error check needs only final text plus sources, so it stays inside the blinded scoring; the recheck's exclusion of unsupported listed claims is arm-blind and runs before any final text, so no drafter can exploit it, and the sealed-key report still shows what the original key would have said.
+
+The suspected error is in Section 2, pre-existing: "three smaller judges from three model families (Command R, Claude 3 Haiku, GPT-3.5)." The attached abstract does not list the panel, so I cannot check it from this request; but from the full paper, as I recall it, the PoLL judges were Gemini-1.0-Pro, GPT-3.5-Turbo, and Command-R — Gemini, not Claude 3 Haiku. If that is right, the parenthetical is false (the substance — three families of smaller judges beating a single GPT-4 judge at roughly 7–8× less cost — is unaffected), and it would also touch the Authorship claim that outside figures were checked against the full papers. Please verify against the paper's judge table; if I am misremembering, disregard.
+
+**2. Points met.**
+
+* **1–5:** all made verbatim, each doing what its "why" claims. On 2: settling the determinism worry without depending on a platform sampling setting is right, and reporting in-test duplication is the honest complement. On 4: the minimal fair fix, with the sealed-key parallel report bounding its effect. On 5: "bear hardest on" now claims relevance, not a verdict, and the paragraph hedges transfer; I accept it.
+* **6:** reasonably kept. The severity question touches reported numbers, but it is scoring detail.
+* **7:** reasonably kept; the residual ambiguity is small, since "before seeing any final text" plus the scoring consequences make plain that grading runs on the rechecked key. The third grader's independence from the key's author is an arrangement the frozen protocol must state; the paper can only require it.
+* **8–10:** reasonably kept. The paper names B's selection for skill (6.3, final paragraph), names the B–C differences, claims decision rules only for A–B, and the arms table itself discloses B's and C's selection. A reader can combine.
+
+**3. Section 6.** Nothing that would mislead remains, in my judgment. Three residual under-specifications, all protocol-file material rather than errors: (a) "four different answers" is undefined — different verbatim or substantively, and under which settings (the web probes get "settings as used"; this sentence does not say) — and a one-request pilot screen can pass a model that is near-deterministic on the test's requests; reporting covers exact repeats only, though the paper already concedes arm C's errors are not independent, so nothing misleads. (b) Who grades the severity of new errors, and of reclassified items (point 6), is unstated. (c) "Chosen the same way" for arm C now carries the extra diversity qualification stated in the adjacent sentence — accurate read together, slightly inexact alone.
+
+**4. Weakest sentence.**
+
+If the Verga parenthetical is wrong, it is the weakest sentence in the paper: a small, plainly checkable factual claim about a source, in the one section whose figures the Authorship note says were checked against full papers — and the paper's case is precisely that checkable details are what make a record trustworthy. If it verifies as written, the weakest is the new arm C sentence ("Arm C's model and its alternate qualify only if four calls to each with the same pilot request return four different answers"): the round-13 fix rests on an undefined word and a single-request screen, so a model that varies little can qualify and arm C quietly becomes one reviewer. Honest — duplication is reported and non-independence conceded — but the weakest load-bearing sentence as revised.
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek confirmed: its answer opens "with one flag" but flags nothing, and was read as a confirmation. Gemini and Perplexity each flagged an error. GLM confirmed the revision but flagged a suspected error outside it.
+- **Flags, with the drafters' responses, approved by Dan Dodge:**
+  - **Section 6.5's definition of new errors counts an error already in the starting draft, but missed when natural errors were recorded, as "new," even for an arm that changed nothing; and it checks only against sources, missing inconsistencies within the text (Gemini).** Fixed: the graders compare each final text with the seeded draft every arm started from, which reveals no arm, and an error judged against the text and its sources that was not in that draft is new.
+  - **Section 6.5 does not say plainly that the graders score with the rechecked key, or how results under the key as sealed are computed (Perplexity; Gemini named the paragraph's opening sentence the second weakest for the same reason).** Fixed by rewriting the scoring paragraph in the order things happen: the recheck, by a grader who did not write the key, comes first; scores follow the rechecked key; and results under the key as sealed come from the same record. The rewrite also extends the recheck to the key's severity gradings (Perplexity, DeepSeek), has the graders grade the severity of new errors, and settles that an error a revision changes but leaves wrong is the same error, not a new one (Gemini).
+  - **Section 2 names the Verga et al. panel as Command R, Claude 3 Haiku, and GPT-3.5, where GLM recalled Gemini 1.0 Pro in place of Haiku (GLM, from its memory of the full paper).** Declined: the full paper's Section 3.1 names the panel as Command R, Haiku, and GPT-3.5, and its Section 3.2 places Haiku in the Claude 3 family. In checking it, the drafters found that the same sentence's "one small judge alone beat the panel on one dataset" understates the paper's appendix, where single judges also beat the panel on two multi-hop datasets; it will read "on some datasets a single small judge beat the panel."
+- **Other point the drafters will take:** the arm C qualification does not say at which settings the pilot calls run (GLM); "at the test's settings" is added.
+- **Kept for the protocol's own file:** whether "four different answers" means different in wording or in substance (GLM).
+- **Noted without change:** that "chosen the same way" for arm C, read alone, omits the qualification stated two sentences later (GLM): read together, they are accurate.
+- **Weakest sentences:** Section 6.9's "We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows" (DeepSeek): a commitment, stated as one. Section 6.5's sentence defining new errors, and the paragraph's opening sentence (Gemini), and "The key's severity gradings are not rechecked" (Perplexity): all revised. GLM's: the Verga et al. sentence if its parenthetical were wrong, which it is not, and otherwise the arm C qualification, now given its settings.
+- **Deviations:** DeepSeek showed no reasoning this round. Poe attached the abstract pages of the papers the request links to; GLM says it also drew on its memory of the full Verga et al. paper.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
