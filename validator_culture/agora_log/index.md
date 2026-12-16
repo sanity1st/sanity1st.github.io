@@ -109,6 +109,7 @@ Until October 31, 2026, the panel was chosen by Dan Dodge, as noted above. [*How
 | 2026-12-16 | [*No Mind Is the Final Word*: the aiXiv paper, twelfth follow-up](./2026-12-16_1_No_Mind_Is_the_Final_Word_aiXiv_paper_twelfth_follow-up.md) | The paper revised after the twelfth round, with a change to the protocol's design; back to the same four jurors |
 | 2026-12-16 | [*No Mind Is the Final Word*: the aiXiv paper, thirteenth follow-up](./2026-12-16_2_No_Mind_Is_the_Final_Word_aiXiv_paper_thirteenth_follow-up.md) | The paper revised after the thirteenth round; back to the same four jurors |
 | 2026-12-16 | [*No Mind Is the Final Word*: the aiXiv paper, fourteenth follow-up](./2026-12-16_3_No_Mind_Is_the_Final_Word_aiXiv_paper_fourteenth_follow-up.md) | The paper revised after the fourteenth round, with one flag declined; back to the same four jurors |
+| 2026-12-16 | [*No Mind Is the Final Word*: the aiXiv paper, fifteenth follow-up](./2026-12-16_4_No_Mind_Is_the_Final_Word_aiXiv_paper_fifteenth_follow-up.md) | The paper revised after the fifteenth round, with two flags declined; back to the same four jurors |
 
 ---
 
