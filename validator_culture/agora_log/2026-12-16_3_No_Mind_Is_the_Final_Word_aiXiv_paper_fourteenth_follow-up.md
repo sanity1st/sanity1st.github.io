@@ -642,7 +642,7 @@ Sources: I verified Verga claims against the full text provided with this reques
 - **Noted without change:** that the test may be underpowered for the minimum gain if the assumed true gain is larger (DeepSeek, as a design concern): Section 6.7's simulation, published before anything is unsealed, states the gain it assumes and how likely each outcome is under it. That a difference between arms A and B may reflect B's selection for skill (Perplexity): Section 6.3 says so.
 - **Weakest sentences:** Section 4.5's "The two sentences got a pass of their own, pass 8" (DeepSeek): the same section says that the later panel's agreement does not show the sentences true. Section 6.9's "We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows" (Gemini, Perplexity): kept as written; Dan Dodge confirmed that the Sanity First team means the open-ended promise. Arm C's qualification (GLM): revised.
 - **Deviations:** DeepSeek's answer calls itself Claude and departs from its usual form; Dan Dodge checked the reply's information on Poe, which reports that it came from DeepSeek-V4-Pro. Poe attached the full text of Verga et al., which the request linked, and the abstract pages of the other papers; Gemini and GLM say they used them.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 16, and it goes back to the same four in a [fifteenth follow-up](./2026-12-16_4_No_Mind_Is_the_Final_Word_aiXiv_paper_fifteenth_follow-up.md).
 
 ---
 
