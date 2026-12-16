@@ -525,3 +525,89 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the pages behind the request's links, including the full text of Kim et al.; no juror reports a search of its own. Displayed reasoning is omitted, DeepSeek's included. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+1. **Confirm.** The four changes are made correctly and consistently with the rest of the paper: the status line now says twelve rounds; Section 6.5 commits the rechecked key to govern (with sealed-key results also reported) and the reasoning for reversing the eleventh round is sound, since the recheck precedes any sight of final text and therefore cannot favor an arm; the arm C table now matches the prose ("four answers from one model"); and Section 6.7 now commits the simulation to reporting the chance of each outcome. I found no internal contradiction introduced by these changes. (One persisting concern about Section 6 itself is raised under Q3.)
+
+2. **All points met.** Points 1–4 (the changes) are met. Of the points noted without change, 6–11 are adequately handled by their stated reasons and by disclosure in the paper. Point 5 (arm C's sampling) is a legitimate deferral to the protocol file, but I would note again that the paper itself would be safer with one sentence in 6.3 or 6.4 stating that arm C is meaningful only if the model's sampling is non-deterministic; as written, a reader may read "four answers from one model" as four genuine attempts when a deterministic setting would make them one answer repeated.
+
+3. **One persisting gap in Section 6 that could mislead.** Section 6.5 says the graders "score each final text against the key," while Section 6.6 lists "new errors introduced" as a harm. An error introduced by a revision cannot be in the sealed key, which is fixed before the test runs, and blinding step 3 keeps transcripts and intermediate drafts from the graders, so a grader cannot establish that an error is *newly introduced* by comparing final text to the original draft. The sentence "Measures that need transcripts or earlier drafts, *such as* detection and deletion, are scored apart…" does not clearly assign "new errors introduced" to that post-hoc step either. As written, a reader could believe the harm counts come from the same blinded, key-based grading as the primary outcome, when in fact measuring new errors requires a separate final-vs-original comparison whose blinding and timing are unspecified. I suspect this is a real under-specification rather than a deliberate choice; it needs a sentence or two.
+
+4. **Weakest sentence.** "Two graders score each final text against the key, a third settles disagreements, and their agreement is reported" (Section 6.5). It is the load-bearing procedural sentence for grading, yet it quietly assumes all outcomes—including the "new errors introduced" harm—are decided "against the key," which they cannot be. The sentence understates what the grading step actually needs and is where the gap identified above sits.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Confirm.**
+
+The revision introduces no falsehood, internal inconsistency, unfairness to a cited source, or unsupported claim, and nothing elsewhere in the paper contradicts the four changes. *(I used only this request and the attached source pages.)*
+
+**2. Were the points in Part 1 met?**
+
+Yes, all eleven points were met:
+
+* **Items 1–4 (changes made):** Item 1 updates the status line accurately; Item 2 makes explicit that the pre-grading recheck governs the primary score while preserving the as-sealed key as a reported sensitivity check; Item 3 aligns Arm C's table row with the prose; and Item 4 commits the simulation to reporting the probability of each decision outcome under its assumed true gain.
+* **Items 5–11 (noted without change):** Deferring operational specifics (5, 6) to the frozen protocol file is appropriate because neither affects the truth of the paper's claims. The text already states the qualifications raised in 7, 8, 9, and 10 plainly where those topics appear. On 11, the attached full text of Kim et al. (2025, Sections 1 and 3.2; Table 2) explicitly reports from its regressions that models from the same provider, with the same base architecture, or of similar size have more correlated errors, so the paper's summary is faithful to its source.
+
+**3. Does Section 6 still hold anything that would mislead?**
+
+No. Its design, decision rules, and missing-data rules now state their tradeoffs and limitations plainly. One operational detail for the protocol's own file before freezing: when the third grader reclassifies a seeded error as a sound claim, the file should specify (a) whether that item inherits its advance minor/consequential grading for the by-severity harm limits, and (b) how graders record putative "repairs" on that item so the secondary report under the key as sealed remains well-defined.
+
+**4. Weakest sentence in the paper as revised**
+
+In Section 6.5:
+
+> *"The key's list of sound claims, on which the harm counts partly rest, and its severity gradings are not rechecked."*
+
+Having just protected arms against being rewarded for damaging a sound claim mislabeled as a seeded error, this sentence leaves the mirror-image risk untouched without saying why: if a listed "sound claim" in the key actually overstates its supplied sources, an arm that rightly qualifies it will be scored as doing harm—which can falsify Claim 3 under the harm limits—even though the third grader already reads the sources before seeing any final text. Its phrasing also leaves slightly ambiguous whether a seeded error reclassified as sound retains its advance severity grading.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **Flag: arm C’s sampling is still underspecified.** Four calls to one model could be identical if its reasoning setting is deterministic. Then arm C would not provide four distinct answers, making the comparison misleading unless the protocol specifies how repeated answers are handled.
+
+2. **Part 1 points:** 1–4 are met. Point 5 is not met; leaving it for the protocol file does not resolve a design ambiguity that could affect the test. Points 6–9 are adequately answered or made explicit in the paper. Point 10 is adequately hedged by the following sentences, and point 11 is supported by the cited paper’s introduction.
+
+3. **Section 6:** Besides the arm C issue, the A-versus-B comparison is not a clean test of random assignment: B is selected for skill, as the paper acknowledges. That distinction is disclosed, but readers should not interpret the result as isolating assignment alone. The decision rules and missing-data provisions otherwise state how outcomes and replacements are handled; the thresholds are clearly presented as proposed, not already selected.
+
+4. **Weakest sentence:** “Every arm gets the same request template, revision loop, stopping rule, and limits …” It risks suggesting the arms are otherwise directly comparable, though arm B is selected for skill while A is freshly drawn, and arm C differs in model composition. The later caveats explain these differences, but the sentence could make the comparability sound stronger than it is.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**What I used.** The request and Part 2, plus the attached pages for eight of the fifteen references (Du, Hossain, Kim — including the full text — Panickssery, Pombal, Verga, Wei, Zubeldia). I re-derived the paper's internal counts from its own tables and figure descriptions, and checked Section 2's summaries against the attached sources. I did not check the public log (not asked). I could not check the unattached sources (Litvak, Schroter, Jecmen, Agents4Science, aiXiv, drand, TechCrunch) or the Hossain et al. full-text specifics (the main bank's composition, RewardBench, 0.56, 7.7×, Table 7, the Gemini-bank comparison, the mixing claim, the transfer caution); nothing in what was attached contradicts them, and the paper states its figures were checked against the full papers.
+
+**1. Verdict: confirm.** All four changes are present as described. The new 6.5 rule is coherent and, I think, the right one: the recheck runs before any final text is seen, so it cannot be tuned to favor an arm; the same drafter revises in every arm, so a reclassification shifts both arms together and the paired comparison stays fair; and the old ambiguity would have credited an arm for deleting a sound passage as a "repair," which the new text prevents. Reporting results under the key as sealed keeps the pre-registered version visible without offering a second route to support. The change contradicts nothing else in Section 6 (6.2's sealed key still governs what the arms see; 6.6's measures read consistently under either key; the decision rules run on the primary, rechecked score). The counts I can re-derive all agree: 35 rounds, 22 flagged, median 3 per pass, 10 of 19 follow-up rounds flagged, 8 of 9 first rounds, 15 rounds on #42 in 4 passes, 13 distinct drawn jurors, 140 + 3 = 143 answers, and the pass-10 point arithmetic (25 shares = 11 + 2×3 + 4×2).
+
+**2. Points met.** All eleven. Changes 1–4 are in verbatim and do what Part 1 says (the table now matches the prose; the simulation now commits to reporting each outcome's likelihood). On the kept points: **5** is correctly deferred — the paper never claims arm C's four answers differ, so no error, but the protocol file must fix sampling before freeze, since a model that runs deterministically at its highest reasoning setting would make "four separate answers" one answer four times and hollow out the secondary question. **6** holds via 6.2's sealed key; a line in the protocol file would still help. **7** — the hedges ("proposed," "not yet found") and publication before unsealing are there. **8** is disclosed in 6.3's last paragraph. **9** — the premise is carried by "separate contexts"/"fresh context," and the conceded residual (recognizing its own wording, equally in every arm) is in the text. **10** — the hedge sits in the next two sentences, as the twelfth round accepted. **11** — I verified against the attached full text: the three-driver sentence follows the source's own introduction, and the size terms appear in its HuggingFace regression (Helm's models lack consistent parameter counts).
+
+**3. Section 6.** Nothing that misleads. Two small items for the protocol file, not errors: (a) say the third grader who rechecks the key is not whoever wrote it — the stated rationale covers favoring an arm, but the recheck's force also rests on independence from the key's author, which the paper leaves to implication; (b) say plainly that the two graders score against the rechecked key — "is scored as a sound claim" implies it, but the sentence order (graders introduced before the recheck) could be read the other way. A half-line would also help on A-vs-C: that reading inherits both the draw-versus-fixed and the skill-selection confounds the paper already flags for A-vs-B and B-vs-C.
+
+**4. Weakest sentence.** "These results cut hardest against the Agora." It is the one place where the paper's own voice outruns its citations: the studies did not test this procedure, and the claim is made true only by the two sentences after it ("may decorrelate less than it seems"; the authors' caution about transfer). Standing alone — which is how a skimming reader is most likely to carry it, the same skim-risk the paper guards against elsewhere — it asserts more than the sources establish. It survives because its neighbors carry the weight; it is weakest because it borrows that weight in advance.
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek, Gemini, and GLM confirmed. Perplexity flagged one error.
+- **All four found the round's four changes sound, including the rechecked key's governing the primary score.**
+- **Flag, with the drafters' response, approved by Dan Dodge:**
+  - **Arm C's sampling is still underspecified: four calls to one model could be identical if its reasoning setting is deterministic, and the protocol does not say how repeated answers are handled (Perplexity; DeepSeek and GLM also said the point must be settled).** Fixed in the paper itself, where it had been kept for the protocol's own file since the tenth round: arm C's model and its alternate qualify only if four calls with the same pilot request return four different answers; identical answers in the test count as given, and how often they occur is reported.
+- **Other points the drafters will take:** the paper says the graders score "against the key," though new errors, a harm that feeds the harm limits, cannot be in the key (DeepSeek, who named the grading sentence the paper's weakest); Section 6.5 will say that the graders also check each final text against its sources for new errors, defined as errors neither seeded nor among the natural errors recorded before seeding. The key's list of sound claims is not rechecked, so an arm that rightly qualifies a listed claim that overstates its sources would be charged with harm (Gemini, as its weakest sentence); the recheck will cover the listed sound claims too, and one found unsupported is left out of the harm counts. And "These results cut hardest against the Agora," named the paper's weakest sentence for the third round running (GLM), will read "bear hardest on."
+- **Kept for the protocol's own file, which is frozen before any task is unsealed:** whether a seeded error reclassified as sound keeps its advance severity grading, and how graders record repairs for the report under the key as sealed (Gemini); and that the third grader who rechecks the key is not its author, and that the graders score against the rechecked key (GLM).
+- **Noted without change:** that the comparison of arm A with arm C inherits the differences the paper names for A against B and for B against C (GLM): the paper names both, and claims no decision rule for the secondary comparisons. That A against B is not a clean test of random assignment (Perplexity): Section 6.3 says so.
+- **Weakest sentences:** Section 6.5's sentence on the two graders (DeepSeek), Section 6.5's sentence on what is not rechecked (Gemini), and Section 2's "These results cut hardest against the Agora" (GLM): all revised. Section 6.3's "Every arm gets the same request template, revision loop, stopping rule, and limits" (Perplexity): Section 6.3 goes on to state the differences between the arms, as Perplexity notes.
+- **Deviations:** DeepSeek displayed its reasoning this round; it is omitted, as for the others. Poe attached the pages behind the request's links, including the full text of Kim et al.; Gemini and GLM say they used them.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
