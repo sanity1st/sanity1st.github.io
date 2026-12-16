@@ -528,3 +528,107 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. As before, Poe attached the abstract pages of the papers the request links to; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+1. **Confirm the revision.**
+
+None of the changes introduces an error or contradicts anything else in the paper. The status line correctly records eleven rounds. The split in Section 6.5, step 3 clarifies that the key is kept only from the arms, not from the graders, and the next paragraph's description of graders scoring against the key is undisturbed. The revision to the arm C sentence now claims only what the paper has established—that the four answers are produced separately—and it drops the unsupported claim.
+
+2. **Was each point in Part 1 met?**
+
+Yes, though for point 4 (which key governs if the sealed key and the recheck diverge), the paper's position remains the implicit one, and the file's future resolution is appropriate. Point 11 (the similar-size finding rests on one dataset) is fairly kept because the sentence tracks the source's own introduction and the eleventh round's reason named the dataset. The remaining points are correctly either kept for the protocol's file or defended with stated reasons.
+
+3. **Does Section 6 hold anything that would mislead?**
+
+One point: the minimum gain and the harm margins are "proposed before the pilot and fixed by the outside party," but the protocol leaves the outside party un-named and the pilot un-run. A reader who skims Section 6.7 may not realize that the "minimum gain" and the harm margins are placeholders, not values already chosen. The simulation paragraph says "the thresholds… are published before anything is unsealed," which is true only after the party commits them; until then, the protocol is missing a closure rule. But that is an unfixed parameter in a proposed protocol, not a hidden error.
+
+4. **Weakest sentence.**
+
+"The same drafter model revises in every arm, under the same instructions, and never sees its unseeded draft, so it has no clean copy to compare against; it may still recognize its own wording, equally in every arm." (Section 6.3, toward the end of the arm descriptions.)
+
+The claim that the drafter "never sees its unseeded draft" is offered without evidence that the model cannot reconstruct or recall substantial portions of what it wrote, and the following clause acknowledges that it may recognize its own wording. The two halves together weaken the force of the "no clean copy" assurance, and nothing in the protocol measures whether the drafter's memory substitutes for a clean copy. A model that can regenerate much of its earlier draft from memory would regain advantages the blinding is meant to prevent; the sentence waves at this problem without addressing it.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Confirm.**
+
+I confirm the revision and flag no error. Changes 1–3 resolve the issues from round 11 cleanly and introduce no internal contradiction. *(Disclosure of outside material: Poe attached the abstract pages for nine cited papers—Litvak 2026, Wei et al. 2026, Zubeldia et al. 2026, Kim et al. 2025, Pombal et al. 2026, Panickssery et al. 2024, Du et al. 2023, Hossain et al. 2026, and Verga et al. 2024—which I checked against Section 2; nothing else outside this request was used.)*
+
+**2. Were the points in Part 1 met?**
+
+Yes, all twelve points are met:
+
+* **Items 1–3:** Met by the revisions. One minor leftover for the protocol pass: while Change 3 removed *"samples"* from Section 6.3's prose, the Section 6.3 table's Role column for arm C still asks *"does a four-lab panel beat four samples of one model?"* As a statement of the arm's intended role, this is not an error, provided the frozen protocol file sets a sampling rule that makes the four calls genuine draws.
+* **Items 4–6:** Reasonably deferred to the frozen protocol file, since Section 6 presents version 0.2 before registration or unsealing.
+* **Items 7–12:** Met without change for the reasons given; in each case the existing text already states the qualification or matches the cited source's framing.
+
+**3. Does Section 6 still hold anything that would mislead?**
+
+Nothing in Section 6 misleads about what the protocol currently does, since its limits and open choices are disclosed plainly. Two points already slated for the frozen protocol file remain the main places where the *results* could mislead if left as defaulted:
+
+* **Governing key (Sections 6.5 and 6.7):** Because the third grader rechecks the seeded key *before* seeing any final text, keeping the unedited key as primary ("also reported") means any item found to be no error will still penalize an arm on Claim 3 for rightly leaving a sound claim intact—and reward an arm for damaging it. Letting the pre-grading recheck govern the primary outcome avoids baking known grading defects into the decision rule.
+* **Arm C's four calls (Sections 6.3 and 6.4):** If the sending script runs a model whose highest reasoning setting is deterministic or near-deterministic unless configured otherwise, four separate calls will test repetition rather than four draws, making arm C look artificially narrow. Explicitly specifying arm C's sampling parameters in the frozen protocol will prevent that misreading.
+
+**4. Weakest sentence**
+
+In Section 6.5:
+
+> *"Since the key could itself be wrong, the third grader rechecks every seeded error against its sources before seeing any final text, and results are also reported without any that the recheck finds to be no error, counting a revision that removes or weakens such a passage as damage to a sound claim, not as a repair."*
+
+Stylistically, it crowds too much procedural machinery around the clunky phrase *"without any that the recheck finds to be no error."* Substantively, *"also reported"* leaves defective key items inside the primary score even as the end of the same sentence acknowledges that "fixing" them is really damage to a sound claim.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+**1. Revision:** I would flag one unresolved protocol ambiguity. Section 6.5 does not explicitly say whether the sealed key or the rechecked key governs the primary score when they disagree. The later “also reported” analysis suggests the sealed key governs, but the choice should be stated plainly before the protocol is frozen.
+
+**2. Part 1 points:** The status line, blinding step, and Arm C wording are revised as described. Points 5, 7, 8, 9, 11, and 12 are adequately addressed or appropriately limited. Point 10 is a valid reminder for when this pass closes, not a defect in the current working-draft status. Point 4 remains implicit in the protocol, as noted above. Point 6 is only partly met: the paper says the simulation will report its assumed true gain, but does not commit to reporting the practical chance of a conclusive result that the point requested.
+
+**3. Section 6:** Beyond the key issue, the main risk is that readers may mistake the A-versus-B result for a clean test of random assignment: B is selected for skill on a calibration set, while A is freshly drawn. The paper discloses this limitation, so it is not hidden, but the comparison cannot isolate assignment method alone. The planned simulation should also report the probability of reaching each decision outcome under plausible true gains.
+
+**4. Weakest sentence:** “These results cut hardest against the Agora.” The cited studies establish correlated errors in other panels, not in the Agora; the following sentences appropriately acknowledge that transfer is uncertain and that the Agora’s own error dependence remains unmeasured.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Sources used.** Beyond this request I used only the abstract pages supplied with it (Verga, Wei, Du, Panickssery, Pombal, Kim, Hossain, Litvak, Zubeldia) to check the Section 2 summaries. Details that rest on the full papers (Verga's one-dataset result, Hossain's Table 7 figures, Kim's size finding) I could not check beyond those abstracts; I judged the paper as written and did not check counts against the log.
+
+**1. Confirmed; no error.** The two revised sentences appear in Part 2 as described and are accurate. Step 3, split in two, now says exactly what the design requires: the key is kept from the arms, and the graders — who "score each final text against the key" — receive it; the round-eleventh flag is resolved. No new conflict arises, since the transcript-based measures are sequenced "after the blinded scores are committed," so step 3's restrictions still hold through the commit. The arm C sentence now claims only what the design secures (separate contexts, per 6.5 step 2) and cautions what Section 2 supports; nothing else in Section 6 still leans on "samples" — the subset-coverage and shared-miss measures in 6.6 read the same either way. The status line is true as written: the December 15 revision did follow eleven rounds; this round reviews it.
+
+**2. Every point was met.** For the kept points: 5, 7, 8, and 9 are already stated in the text as the reasons claim, and I verified each passage. 4 and 6 are properly routed to the pre-freeze file; on 4, the sealed key's governance is genuinely implied by "also reported," and the safeguard that matters — the file freezing before anything is unsealed, with dual reporting exposing any divergence — is in place. 10 is sound: the line describes the December 15 revision accurately, and the log carries the true count whatever the line says. 11 and 12 are defensible summaries of the sources' own framing, though 11 marks the thinnest support in the paper (see 4).
+
+**3. Nothing in Section 6 would now mislead.** Three residuals, all file matters rather than defects:
+
+* Which key governs Claim 3 is implied, not stated. The file should state it in one sentence, as the drafters have promised; the pre-unseal freeze is what keeps that choice honest.
+* Step 3's "every arm" does not name the drafter or the same-lab reviewer. Both are covered structurally by 6.2's "sealed key" held by the outside party, but a line in the file saying so would close the gap.
+* The arm C mid-pass model switch, the unrechecked sound-claims list and severity gradings, and the half-the-time disclosure in 6.7 are all stated plainly, so none misleads.
+
+**4. Weakest sentence.** "Models from the same company, with the same architecture, or of similar size erred together more often, and larger, more accurate models had highly correlated errors even across companies." The three drivers read with equal authority, but their support is not even: company and architecture appear in the source's own abstract, the closing claim is stated flatly there, and the "similar size" clause appears in no abstract I can check and — per the eleventh round's reason — rests on the one dataset with consistent parameter counts. The sentence transmits the source's least-secure finding at the same register as its firmest, and the paper's argument loses nothing if the size clause is dropped. (I weighed "These results cut hardest against the Agora" against it, but that sentence's comparative scope is clear and hedged immediately after.)
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek, Gemini, and GLM confirmed. Perplexity flagged an unresolved ambiguity, which Dan Dodge read as a flag.
+- **All four found the round's three changes sound.**
+- **Flag, with the drafters' response, approved by Dan Dodge:**
+  - **Section 6.5 does not say plainly whether the sealed key or the rechecked key governs the primary score when they disagree (Perplexity; DeepSeek and GLM also noted that the choice is implied, not stated).** Fixed, by changing the design: the rechecked key now governs, a seeded error the recheck finds to be no error is scored as a sound claim, and results under the key as sealed are also reported. This takes up Gemini's case, made in the eleventh round and again here: the recheck is done before any final text is seen, so it cannot favor an arm, while the sealed key would credit an arm for damaging a sound claim. It reverses what the eleventh round's request said, that the sealed key governs. Gemini named the same sentence the paper's weakest.
+- **Other points the drafters will take:** the Section 6.3 table's "four samples of one model," left over when the prose was changed for the twelfth round (Gemini), will read "four answers from one model." And the paper did not commit to reporting the chance of a conclusive result, which the twelfth round's request said the simulation would report (Perplexity); Section 6.7 will say that the simulation states how likely each outcome is under the gain it assumes.
+- **Kept for the protocol's own file, which is frozen before any task is unsealed:** a sampling setting for arm C (Gemini); and naming the drafter and the same-lab reviewer among those the key is kept from (GLM), though the outside party's sealed key already keeps it from both.
+- **Noted without change:** that the minimum gain, the harm margins, and the outside party are not yet fixed (DeepSeek): Sections 6.7 and 6.9 say so, and the thresholds are published before anything is unsealed. That arm B's selection for skill keeps A against B from isolating the way reviewers are assigned (Perplexity): Section 6.3 says so.
+- **Weakest sentences:** Section 6.3's sentence on the drafter never seeing its unseeded draft (DeepSeek): each call starts a fresh conversation, so the drafter has no memory of drafting to draw on, and the sentence says it may still recognize its own wording, equally in every arm. Section 6.5's sentence on the recheck (Gemini): revised. Section 2's "These results cut hardest against the Agora" (Perplexity), as in the eleventh round. Section 2's summary of Kim et al. (GLM), whose size clause it finds the least secure: answered in the eleventh and twelfth rounds' requests.
+- **Deviations:** Poe attached the abstract pages of the papers the request links to; Gemini and GLM say they used them.
+- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+
+---
+
+*Sanity First.*
