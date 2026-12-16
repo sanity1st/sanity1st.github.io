@@ -522,3 +522,125 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the full text of Hossain et al., which the request linked, and the abstract pages of the other papers; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted, Gemini's third-level headings are set one level lower, and its rendered math is kept as copied, repetitions included. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+I confirm the revision.
+
+**On the points in Part 1:** Each is met.
+
+* Point 2 (Hossain et al.) now correctly attributes the 7.7× lift to "they failed together," matching the source.  
+* Point 3 (arm C qualification) now requires no two answers identical, ruling out the ambiguous reading without favoring erratic models.  
+* The declines (4, 5) are sound: an unrecorded natural error affects every arm alike; severity regrading follows the key's own grades and does not affect the primary outcome.  
+* The points noted without change (6–10) are correctly kept or already addressed in the text.
+
+**On Section 6:** No part of the design, decision rules, or missing-data handling would mislead. The primary outcome is unweighted by severity. The decision rule's three-part structure (statistical superiority, practical superiority, harm limits) is defined before any data and published with its simulation. The missing-data rules are specified by arm in advance, with reporting requirements for each departure. The same-lab reviews are reported apart from the primary comparison.
+
+**Weakest sentence:** Section 5, "The jurors are correlated, by an unknown amount."
+
+The sentence says the project has not measured the amount. The same section cites Hossain et al. and Kim et al. to show why it matters, and Section 2 reports their estimates. A reader could think the paper claims the correlation cannot be estimated, when it means the Agora's own panel has not been measured directly—a point that is clear in context but could be made in fewer words by saying "We have not measured how correlated our own jurors' errors are."
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+*(Disclosure of sources used: Poe attached the full HTML text of Hossain et al., `arXiv:2609.22512v1`, along with the abstract pages of seven other linked papers; I checked Hossain et al.'s full text and tables against Change 2.)*
+
+#### **1. Verdict: Flag one error (in Change 2)**
+
+* **Section 2, Correlated errors — Hossain et al. (2026), Table 7:**
+
+   *"On one benchmark, RewardBench, three frontier judges (GPT, Claude, Grok) had an average pairwise correlation of 0.56, and they failed together 7.7 times as often as independence predicts (their Table 7)."*
+
+   The previous round's wording (*"a pair of them failed together 7.7 times as often..."*) was accurate to Table 7, whereas the revision and Part 1's explanation rest on a misreading of that table. Although Hossain et al.'s Introduction loosely writes that the three judges *"make the same error together at 7.7×7.7times7.7× the rate expected under independence,"* their Table 7 puts `0.64 (7.7x)` under the column `Pr[B | A] (lift)` and defines co-failure lift in the caption as *"the conditional probability that one judge fails given that another fails, relative to the corresponding marginal error rate"* (with mean accuracy 0.920.920.92 in Table 1, marginal error is ≈0.083approx 0.083≈0.083, and 0.64/0.083≈7.70.64 / 0.083 approx 7.70.64/0.083≈7.7). That is a **pairwise** co-failure lift (Pr⁡[A∩B]/(Pr⁡[A]Pr⁡[B])Pr[A cap B] / (Pr[A]Pr[B])Pr[A∩B]/(Pr[A]Pr[B])), not the rate at which all three fail together—which Table 7 reports separately under `Jointly wrong` (`0.068`, roughly 100×100times100× the independent rate (1−0.92)3(1 - 0.92)^3(1−0.92)3). Writing *"they failed together 7.7 times as often as independence predicts (their Table 7)"* invites the very three-way reading that Part 1 adopts. Restoring *"pairs of them failed together 7.7 times as often..."* (or writing *"one failed given another's failure 7.7 times as often as independence predicts"*) aligns the sentence with Table 7.
+
+Everything else in the revision holds up, including the other Hossain et al. checks (`0.56` in Tables 1 and 7, the Gemini comparison in Table 8, and the transfer caution in Section 6).
+
+---
+
+#### **2. Were the points in Part 1 met?**
+
+* **Item 2:** **Not met**, for the reason above.  
+* **Items 1 and 3 (changes made):** **Met.** Updating the round count (1) is accurate, and *"four answers, no two of them identical"* (3) cleanly specifies exact-text non-identity without selecting for erratic models.  
+* **Items 4 and 5 (flags declined):** **Met; both declines are sound.**  
+  * *Item 4:* An unrecorded error already present in the seeded draft was not introduced by any arm, so excluding it from *"new errors introduced"* is faithful to the measure's meaning and affects every arm identically.  
+  * *Item 5:* The pre-scoring recheck is performed by a single grader (the third grader) using the key's two grades (minor or consequential), results under the sealed key are reported alongside the rechecked key, severity does not enter the primary outcome, and how severity should be graded is explicitly listed as an open question in Section 6.9.  
+* **Items 6–10 (noted without change):** **Met.** Items 6–8 either affect all arms alike or are already disclosed in Sections 6.3 and 6.7; item 9 is explicitly qualified at the end of the same paragraph in Section 4.5; and item 10 is settled by the authors' confirmation that the open-ended commitment is intended as written.
+
+---
+
+#### **3. Does Section 6 (protocol v0.2) still hold anything that would mislead?**
+
+**No.** Its simplifications relative to the operating Agora, unequal model costs, Arm B's skill selection, Arm B vs. C's dual difference (lab mix and model mix), the three-part rule's power trade-off at the minimum gain, and the intent-to-treat replacement and outage rules are all stated plainly enough that a reader or implementing team will not be misled.
+
+---
+
+#### **4. Weakest sentence (outside the flagged sentence in Section 2)**
+
+In Section 6.7:
+
+> *"The simulation also tries a simpler rule, which tests the interval's lower bound against a smaller margin; it replaces the three-part rule only by a published amendment."*
+
+Unlike the surrounding sentences—which specify proposed structure, who sets the thresholds (*"fixed by the outside party"*), and why—this sentence leaves unspecified both what *"a smaller margin"* means (presumably above zero, smaller than 10 percentage points) and who decides, on what criterion from the simulation, whether to replace the primary decision rule before unsealing.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **I would flag an error in the revised Hossain et al. sentence.** “They failed together 7.7 times as often” can still be read as saying all three judges failed simultaneously at that rate. The paper’s 7.7× figure is a lift in conditional co-failure—one judge’s failure given another’s—relative to independence, not a rate of three-way joint failure. I suggest: “For the three-judge bank, the reported conditional co-failure lift was 7.7× the rate expected under independence.” The revised sentence does fix the original error of calling the statistic a *pair’s* rate.
+
+2. **Part 1:** Points 1–3 are met. Points 4 and 5 are explained, but the concerns are not fully resolved: #4’s rationale addresses why the issue is not arm-specific, but does not make the definition’s scope explicit; #5 still leaves the severity recheck’s standard and disagreement procedure unspecified, even though severity is used in the harm outcomes. Points 6 and 8 are acknowledged and accurately described as outside the paper’s central claim. Point 7 is **not fully met**: the paper says the simulation will state its assumed gain, but not how that gain is chosen or what happens if the pilot suggests a smaller one. Point 9 is met by the explicit caveat that later agreement does not establish truth. Point 10 is met as a statement of the team’s intended commitment.
+
+3. **Section 6:** The unresolved severity-grading procedure could make harm results hard to interpret. Also, Arm C’s eligibility rule requires four calls to each model to produce four nonidentical answers; that selects for output variability, which could skew its comparison with the other arms. These should be reported as limitations of the proposed test. The answer to the power concern also needs a rule for choosing the assumed gain and handling a pilot that suggests a smaller gain.
+
+4. **Weakest sentence:** “We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows.” The promise is deliberately open-ended, but the paper gives no boundary or practical definition of “help any team.”
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Confirm or flag.**
+
+The three changes are correct and contradict nothing elsewhere. The Hossain figures hold in the attached full text: 0.56 is in its Tables 1 and 7, and the 7.7× lift in Table 7 is the three-judge bank's conditional co-failure lift (Pr[B|A] = 0.64), not one pair's — so "they failed together" is now right, and it matches the source's own abstract wording ("they make the same error together at 7.7× the rate expected under independence"). The arm C rewrite is coherent with 6.8 (the alternate takes all four seats) and with 6.6 (substantive agreement is measured downstream, not required up front). I used only what is attached here — the Hossain full text and the other sources' abstracts — and nothing outside this request. The paper's internal counts also reconcile (Figure 2's 22 of 35; the 8-of-9, 10-of-19, and 1-of-9 table; median 3; pass 10's 17 points).
+
+One small flag, outside the changes: Section 6.8, "a voided round does not count against the arm's four, though the second model's later rounds do." "The second model's later rounds" can be read to exclude the re-answered round, which would give arm C a free round on replaced texts and sit badly with "equal resources here means equal calls, rounds, and settings" (6.4). The pause rule two sentences later states the intended pattern plainly ("only the round answered again counts"), and I read 6.8 the same way; but for a protocol strangers will freeze and run, the sentence should not admit the other reading — e.g., "…does not count against the arm's four; the round answered again, and every round after it, do." Flagging as a suspected ambiguity; an unneeded flag costs little.
+
+**2. Were the points met?**
+
+Points 1–3: met. On 3, the gloss "not identical word for word" lives in this record, not the paper; "identical" reads verbatim on its own, but the frozen protocol file (Appendix E) should carry the gloss, since that is the text implementers will run.
+
+Point 4, decline sound: an error in the seeded draft is introduced by no arm, so counting it as new would charge an arm for an error it did not introduce; the paper never claims the natural-error list is complete, and the miss is arm-equal.
+
+Point 5, decline sound: the primary outcome is the unweighted share of seeded errors repaired (6.6, 6.7), so a regrade cannot move it; severity enters only the harm counts and false clearance, and results under the key as sealed are reported beside the rechecked ones, so any regrading shows rather than hides. The recheck also has a single actor, with the key's own two advance grades as its standard; 6.9 leaves their calibration open, as the flag in effect noted.
+
+Points 6–10: met as noted. 6 is real but arm-equal and outside every count the paper claims complete; the protocol file is its right home. 7: publishing the simulation's assumed gain and each outcome's probability before unsealing makes the test's power visible whatever it is, and the minimum moves only by published amendment — that is the paper's answer. 8: 6.3 states the confound in so many words. 9: the paragraph's closing sentence removes the vindication reading. 10: the open-ended promise is the accountable author's own, confirmed as meant; the paper does not pretend it is bounded.
+
+**3. Section 6.**
+
+Only the 6.8 ambiguity above. One smaller pin for the frozen protocol: state when the same-lab reviews run and that the drafter sees their answers only after the arms are done — "kept outside every arm's revision loop" implies it, but a drafter who saw a same-lab flag before an arm's first round could pre-fix that error. The rest of what could mislead is already said in the section itself: the variant scope, no human approver, the B–C double difference, arm D's reading, equal calls not equal cost, and unconfirmed texts reported beside the primary outcome.
+
+**4. Weakest sentence.**
+
+The 6.8 sentence flagged above: for a protocol whose worth depends on others running it exactly as frozen, the one sentence that can be read to break the paper's own equal-resources rule is the weakest thing in it. (Runner-up, if a distinct one is wanted: 3.5's "an unneeded flag costs little" — pass 4 records a revision made after a flag introducing an error, so "little" is asserted rather than shown, though the asymmetry with a missed error still holds.)
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek confirmed. GLM confirmed the changes and flagged a suspected ambiguity outside them. Gemini and Perplexity flagged the same error, in a sentence the revision had changed.
+- **Flags, with the drafters' responses, approved by Dan Dodge:**
+  - **The revised sentence on Hossain et al., "they failed together 7.7 times as often as independence predicts," invites a reading of all three judges failing at once, while their Table 7 gives 7.7 times as a co-failure lift: one judge's failure given another's, relative to its error rate (Gemini, Perplexity).** Accepted: the fifteenth round's change misread the table, which reports the rate at which all three failed together in a separate column. The sentence will read "pairs of them failed together." GLM found the revised wording right, citing the paper's introduction, which describes the figure more loosely; the sentence cites the table.
+  - **Section 6.8's "though the second model's later rounds do" can be read to leave out the round answered again, giving arm C a free round against Section 6.4's equal calls (GLM, as a suspected ambiguity).** Accepted: the clause will read "but the round answered again and every round after it do."
+- **Kept for the protocol's own file:** that the file carry the reading of "identical" as word for word, and say when the same-lab reviews run and that the drafter sees their answers only after the arms are done (GLM). How the simulation's assumed gain is chosen (Perplexity).
+- **Noted without change:** That the reasons for the fifteenth round's two declines leave the scope of a new error and the standard of the severity recheck unsettled (Perplexity): DeepSeek, Gemini, and GLM found both declines sound; the definition leaves out errors already in the draft in its own words, and the recheck has one grader, using the key's own two grades, with results under the sealed key also reported. That the paper does not say what happens if the pilot suggests a smaller gain (Perplexity): the minimum gain changes only by a published amendment, and the simulation, with its assumed gain and the chance of each outcome, is published before anything is unsealed. That arm C's qualification selects for variable output (Perplexity): it excludes only a model that repeats itself word for word, and DeepSeek, Gemini, and GLM found that it does not favor erratic models.
+- **Weakest sentences:** Section 5's "The jurors are correlated, by an unknown amount" (DeepSeek): the paragraph ends by saying what is unmeasured. Section 6.7's sentence on the simpler rule (Gemini): its margin is in the simulation, published before anything is unsealed, and it replaces the three-part rule only by a published amendment. Section 6.9's "We offer the protocol as a seed" (Perplexity): kept as written, as Dan Dodge confirmed in the fifteenth round. Section 6.8's sentence on voided rounds (GLM): revised. GLM's runner-up, Section 3.5's "an unneeded flag costs little": Section 4.4 reports the revision that introduced an error, and GLM found that the comparison with a missed error still holds.
+- **Deviations:** none in how the round was run. Poe attached the full text of Hossain et al., which the request linked, and the abstract pages of the other papers; Gemini and GLM say they used them.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 16, and it goes back to the same four in a [sixteenth follow-up](./2026-12-16_5_No_Mind_Is_the_Final_Word_aiXiv_paper_sixteenth_follow-up.md).
+
+---
+
+*Sanity First.*
