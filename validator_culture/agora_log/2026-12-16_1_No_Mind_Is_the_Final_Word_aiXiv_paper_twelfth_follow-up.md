@@ -606,7 +606,7 @@ Having just protected arms against being rewarded for damaging a sound claim mis
 - **Noted without change:** that the comparison of arm A with arm C inherits the differences the paper names for A against B and for B against C (GLM): the paper names both, and claims no decision rule for the secondary comparisons. That A against B is not a clean test of random assignment (Perplexity): Section 6.3 says so.
 - **Weakest sentences:** Section 6.5's sentence on the two graders (DeepSeek), Section 6.5's sentence on what is not rechecked (Gemini), and Section 2's "These results cut hardest against the Agora" (GLM): all revised. Section 6.3's "Every arm gets the same request template, revision loop, stopping rule, and limits" (Perplexity): Section 6.3 goes on to state the differences between the arms, as Perplexity notes.
 - **Deviations:** DeepSeek displayed its reasoning this round; it is omitted, as for the others. Poe attached the pages behind the request's links, including the full text of Kim et al.; Gemini and GLM say they used them.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 16, and it goes back to the same four in a [thirteenth follow-up](./2026-12-16_2_No_Mind_Is_the_Final_Word_aiXiv_paper_thirteenth_follow-up.md).
 
 ---
 
