@@ -639,7 +639,7 @@ If the Verga parenthetical is wrong, it is the weakest sentence in the paper: a 
 - **Noted without change:** that "chosen the same way" for arm C, read alone, omits the qualification stated two sentences later (GLM): read together, they are accurate.
 - **Weakest sentences:** Section 6.9's "We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows" (DeepSeek): a commitment, stated as one. Section 6.5's sentence defining new errors, and the paragraph's opening sentence (Gemini), and "The key's severity gradings are not rechecked" (Perplexity): all revised. GLM's: the Verga et al. sentence if its parenthetical were wrong, which it is not, and otherwise the arm C qualification, now given its settings.
 - **Deviations:** DeepSeek showed no reasoning this round. Poe attached the abstract pages of the papers the request links to; GLM says it also drew on its memory of the full Verga et al. paper.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 16, and it goes back to the same four in a [fourteenth follow-up](./2026-12-16_3_No_Mind_Is_the_Final_Word_aiXiv_paper_fourteenth_follow-up.md).
 
 ---
 
