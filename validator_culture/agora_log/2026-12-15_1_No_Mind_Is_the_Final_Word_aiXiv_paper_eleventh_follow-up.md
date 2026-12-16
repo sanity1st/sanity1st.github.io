@@ -627,7 +627,7 @@ Stylistically, it crowds too much procedural machinery around the clunky phrase 
 - **Noted without change:** that the minimum gain, the harm margins, and the outside party are not yet fixed (DeepSeek): Sections 6.7 and 6.9 say so, and the thresholds are published before anything is unsealed. That arm B's selection for skill keeps A against B from isolating the way reviewers are assigned (Perplexity): Section 6.3 says so.
 - **Weakest sentences:** Section 6.3's sentence on the drafter never seeing its unseeded draft (DeepSeek): each call starts a fresh conversation, so the drafter has no memory of drafting to draw on, and the sentence says it may still recognize its own wording, equally in every arm. Section 6.5's sentence on the recheck (Gemini): revised. Section 2's "These results cut hardest against the Agora" (Perplexity), as in the eleventh round. Section 2's summary of Kim et al. (GLM), whose size clause it finds the least secure: answered in the eleventh and twelfth rounds' requests.
 - **Deviations:** Poe attached the abstract pages of the papers the request links to; Gemini and GLM say they used them.
-- **Next:** the drafters revise; once Dan Dodge approves, the revision goes back to the same four.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 16, and it goes back to the same four in a [twelfth follow-up](./2026-12-16_1_No_Mind_Is_the_Final_Word_aiXiv_paper_twelfth_follow-up.md).
 
 ---
 
