@@ -503,3 +503,99 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the abstract pages of the cited papers; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Confirm the revision.** The two changes (status line, arm C qualification) are consistent and the added sentence accurately states the consequence of the exclusion rule. I see no false claim, inconsistency, or overstated support introduced by the revision.
+
+1. **Point 2 was met.** The reason that was false to the rule is withdrawn, and the added sentence ("Arm C's result therefore applies to models whose answers vary from call to call, not to every strong model") correctly follows from "no two of them identical." Points 3–6 were noted without change and the reasons for keeping them stand; nothing in the revision contradicts them.
+
+2. **Section 6 still has one misleading aspect.** The thresholds for the minimum gain and harm margins remain unspecified (point 3 in Part 1). The paper acknowledges this and the question is left open in Section 6.9, so it does not claim otherwise—but a reader who skips 6.9 could take 6.7's decision rules as fully specified when they are not. Not a new error, and the paper is honest about it.
+
+3. **Weakest sentence:** "Arm C's result therefore applies to models whose answers vary from call to call, not to every strong model." It is true to the rule, but the phrase "not to every strong model" leans on an unstated premise—that strong models exist whose answers do *not* vary enough to pass the exclusion—without citation or argument. A skeptical reader could ask: do we know such models exist among frontier LLMs, or is this a logical possibility dressed as a practical limitation? The sentence would be stronger with "may not apply" rather than the flat "not to every strong model," or with a brief note that whether frontier models routinely produce identical answers under these settings is an open empirical question.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Confirm.**
+
+No error is introduced by the two changes, and neither contradicts anything elsewhere in the paper. (I used only the text of this request, including the eight linked abstracts attached by Poe.)
+
+**2. Were the points in Part 1 met?**
+
+Yes, all six:
+
+* **1–2 (Status line; Section 6.3, Arm C's qualification):** Both changes are accurate. Withdrawing the mistaken rationale from earlier rounds and stating explicitly in Section 6.3 that Arm C's result applies to models whose answers vary across calls, rather than to every strong model, resolves both Round 18 flags.  
+* **3–5 (Section 6.7 thresholds; Section 6.4 equal resources; Section 6.3 same-lab "first look"):** Each decline is sound because the surrounding text already states the exact scope and limits of what is specified or measured.  
+* **6 (Section 3.5, "an unneeded flag costs little"):** Acceptable to defer until after this pass closes, as it is a matter of voice rather than a false claim, though it remains the draft's weakest sentence below.
+
+**3. Does Section 6 (protocol v0.2) still hold anything that would mislead?**
+
+No. Its remaining open parameters (the pre-pilot thresholds, the calibration selection rule for Arms B and C, and the single drafting family) and its structural limits (removing the human loop, Arm C's call-variation filter, and the confounding of model diversity with lab diversity between Arms B and C) are all stated plainly.
+
+**4. Weakest sentence in the paper as revised**
+
+In Section 3.5: *"Jurors are asked to flag a suspected error even when unsure, since an unneeded flag costs little and a missed one costs more."*
+
+Writing *"since..."* in the paper's own voice asserts as settled fact an asymmetric cost assumption that the paper's own record (the revision-introduced error in Pass 4, Section 4.4) and its proposed test (the harm measures and limits in Sections 6.6–6.7) rightly treat as an open empirical question. Framing the clause as the drafters' rationale rather than a settled premise, as planned for a later revision, will fix it.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **Flag: the same-lab “first look” is described too strongly.** Section 6.3 says the extra reviews give “a first look at what leaving that lab out costs.” But one model’s standalone reviews can show which errors it catches that the drawn panel misses; they do not establish what including that lab would have changed in the review process or its final texts. The later qualifications narrow the claim, but do not fully remove that implication.
+
+2. **Point-by-point:**
+
+   * **1 (status line): met.**  
+   * **2 (Arm C qualification): met.** The added sentence states the selection limits the result to models whose answers vary across calls.  
+   * **3 (thresholds): not fully met in the paper alone.** The numerical harm margins remain unspecified, so a reader cannot evaluate the decision rule’s properties from the paper. The paper does clearly say they will be fixed and published before unsealing; that makes the limitation transparent, but does not supply the values.  
+   * **4 (equal resources): met.** The paper distinguishes equal calls, rounds, and settings from equal cost, and says costs will be reported.  
+   * **5 (same-lab reviews): only partly met.** The paper limits the exercise to one model of one lab and describes what it will measure, but “what leaving that lab out costs” still suggests a counterfactual the design cannot establish.  
+   * **6 (“an unneeded flag costs little”): not met in this revision.** The sentence still states that judgment in the paper’s own voice, rather than identifying it as the drafters’ judgment.  
+3. **Section 6:** Beyond the same-lab issue above, I don’t see another design, decision-rule, or missing-data statement that is materially misleading as written. The unresolved thresholds are disclosed, and the decision rule treats an inconclusive harm limit as inconclusive rather than as evidence of success.
+
+4. **Weakest sentence:** “Jurors are asked to flag a suspected error even when unsure, since an unneeded flag costs little and a missed one costs more.” It presents a contestable trade-off as settled, although the paper’s own measures and account show that false flags can have costs.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**What I used.** Only this request and the texts of the linked pages provided with it earlier in this conversation; nothing else. Figures the paper draws from full papers beyond those abstracts (e.g., Hossain et al.'s Table 7 numbers) I could not check, and nothing in the abstracts contradicts them.
+
+**1.** I confirm. Both changes match Part 1's account and contradict nothing. The status line accurately records the December 17 revision after eighteen rounds, and the new sentence in 6.3 removes the false reason's implication without disturbing the arm table, 6.8's replacement rule (which still speaks of "its alternate"), or Section 2's caution.
+
+**2.** Each point was met.
+
+1. Met.  
+2. Met: the reason is withdrawn, the sentence states the scope plainly, and the rule survives on a rationale that holds — four distinct pilot answers show a model can give arm C what it tests. A residual imprecision in the sentence's positive half is under 4.  
+3. Decline sound: the paper claims no reproducibility for the rule as written; 6.7 fixes and publishes the thresholds before anything is unsealed, and 6.9 keeps the question behind the margins open.  
+4. Decline sound, as the answer itself says: 6.4 defines the term at the head and reports costs beside it.  
+5. Decline sound, though the closest of the four. "The exclusion itself" reaches past what one undrawn, uncalibrated model outside every revision loop can show; but "a first look" and the next sentence's "from one model of one lab, at what leaving that lab out costs" bound it before it can mislead.  
+6. Met as a recorded deferral, and within the drafters' discretion since the point is voice, not error — the flaggers themselves judged the weighing probably right. One caution: the next revision exists only if something prompts one, and the fix is one clause.
+
+**3.** No. The decision rule is coherent end to end: supported requires all three findings; "against" is an interval ruling out the minimum gain (wholly below zero included) or a broken harm limit; straddling intervals and undecided limits are inconclusive; the three example rows and the "gain that falls short" labeling all match; and the half-power quirk at a true gain of exactly the minimum is disclosed and routed to the simulation. Missing data keeps every text in the primary analysis, keeps arm C's rounds single-model by voiding and redoing (reported, with the comparison also run without such texts), and treats pauses symmetrically across arms. Two wrinkles remain, both disclosed rather than hidden: voided rounds put raw calls above the counted budget (most often in arm C), so "equal calls" holds under the round-counting definition rather than a raw count — but every call is recorded and reported by arm; and arm B confounds skill selection with fixity, which 6.3 states itself. The two sentences closest to misleading are handled above (the 6.3 "first look" sentence) and below.
+
+**4.** "Arm C's result therefore applies to models whose answers vary from call to call, not to every strong model." The contrast is the correction this round demanded, and it is right; but the positive half leaves the same boundary blurred that undid the withdrawn reason. The qualification is an event — four pairwise-distinct answers on one pilot — not the disposition "varies from call to call," and, as Part 1 itself notes, a model with that disposition can fail the rule by one chance duplicate. Strictly, the result applies to the models that pass it, a subset of varying models. I confirm anyway: the rule the sentence glosses sits immediately before it, and the sentence blocks the misreading it was added to block. "Applies to the models that pass it" would make it airtight.
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek, Gemini, and GLM confirmed. Perplexity flagged an error.
+- **Flag, with the drafters' response, approved by Dan Dodge:**
+  - **Section 6.3 says the same-lab reviews give "a first look … at what leaving that lab out costs," which implies a counterfactual the design cannot establish: one model's standalone reviews show which errors it catches that the drawn panel misses, not what including that lab would change in the review or the final texts (Perplexity, which also found the last round's reason for keeping "a first look at the exclusion itself" only partly met).** Accepted: the sentence will say that the reviews show how a reviewer from that lab compares with the drawn jurors, and that, staying outside every revision loop, they cannot show what including that lab would change in the final texts. The clause "a first look at the exclusion itself," which GLM called the closest call among the points kept, is removed.
+- **Changes beyond the flag, approved by Dan Dodge:** the sentence on arm C's result, which DeepSeek and GLM named as the weakest, will read "applies to models that pass this rule, which need not include every strong model," in GLM's wording. Section 3.5's reason for asking jurors to flag when unsure, which Gemini and Perplexity named as the weakest, will read "since we judge that an unneeded flag costs less than a missed one"; Perplexity found the plan to change it after this pass not met, and GLM noted that the plan depended on a later revision.
+- **Noted without change:** That the harm margins remain unspecified, so the decision rule cannot be evaluated from the paper alone (Perplexity, which called the limitation transparent, and DeepSeek, which noted that a reader who skips Section 6.9 could take Section 6.7's rules as fully specified): Section 6.7 itself says the values are fixed by the outside party and published before anything is unsealed, and Gemini and GLM found the decline sound. That voided rounds put raw calls above the counted budget, most often in arm C (GLM, which judged it disclosed, not hidden).
+- **Weakest sentences:** Section 6.3's sentence on arm C's result (DeepSeek, GLM) and Section 3.5's reason for flagging when unsure (Gemini, Perplexity): both revised.
+- **Deviations:** none in how the round was run. Gemini and GLM say they used the attached abstract pages of the cited papers.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 17, and it goes back to the same four in a [nineteenth follow-up](./2026-12-17_2_No_Mind_Is_the_Final_Word_aiXiv_paper_nineteenth_follow-up.md).
+
+---
+
+*Sanity First.*
