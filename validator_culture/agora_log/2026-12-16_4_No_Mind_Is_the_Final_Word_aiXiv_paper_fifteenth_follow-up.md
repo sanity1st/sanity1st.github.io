@@ -641,6 +641,10 @@ The 6.8 sentence flagged above: for a protocol whose worth depends on others run
 - **Deviations:** none in how the round was run. Poe attached the full text of Hossain et al., which the request linked, and the abstract pages of the other papers; Gemini and GLM say they used them.
 - **Next:** the drafters revised, Dan Dodge approved the revision on December 16, and it goes back to the same four in a [sixteenth follow-up](./2026-12-16_5_No_Mind_Is_the_Final_Word_aiXiv_paper_sixteenth_follow-up.md).
 
+## Correction
+
+*Added December 17, 2026.* The outcome above says that arm C's qualification "excludes only a model that repeats itself word for word." That is false to the rule, four answers "no two of them identical," which also excludes a model whose four answers include one duplicate pair. GLM found the error in the eighteenth round; the drafters withdrew the reason, and the paper's response is in the [eighteenth follow-up](./2026-12-17_1_No_Mind_Is_the_Final_Word_aiXiv_paper_eighteenth_follow-up.md).
+
 ---
 
 *Sanity First.*

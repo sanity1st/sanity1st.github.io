@@ -520,3 +520,108 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the abstract pages of the cited papers; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted, and GLM's second-level headings are set two levels lower. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Confirm.** I see no error in the changes or their surroundings. The status line update is accurate. The decline of point 2 is correct: no sentence in the decision rules is false or misleading as written; the thresholds decide only whether a result supports Claim 3, not what a reader sees, and the open questions are acknowledged in Section 6.9.
+
+1. **Each point met.** The flag on decision rules (point 2) was rightly declined for the reasons given. Points 3–10 were kept without change, and the reasons for keeping them are sound. On point 3: the recheck uses the key's own two-grade severity scheme, results under both the sealed key and the recheck are reported, and the open question is listed in 6.9. On point 4: the qualification rule excludes only the degenerate case of four identical answers, and identical answers in the test count as given; the rule does not favor erratic models. Points 5–10 rest on already stated reasons or are deferred to the protocol's own file, and none points to an error in the paper.
+
+2. **One concern remains, but it is acknowledged.** The decision rule's minimum gain and harm margins are not specified in the paper; the paper says they will be proposed before the pilot and fixed by the outside party. That is a gap in what is published now, but the paper does not claim otherwise—Section 6.9 lists the open questions, and Section 6.7 states that the thresholds will be published before anything is unsealed. A reader who sees only the paper cannot evaluate the rule's properties; the paper does not promise that they can.
+
+3. **Weakest sentence.** "The same-lab reviews below give a first look at the exclusion itself" (end of Section 6.3's first paragraph). It introduces the same-lab reviews as if they address whether excluding the drafter's lab helps, but the reviews use one model of one lab, not drawn or calibrated like the other arms, and they only flag errors without revising. A reader expecting a test of the exclusion rule will find a much weaker probe than the sentence suggests. The design is honestly described in the sentences that follow, but the first sentence overpromises.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+*Note on sources: I used only the text of this request and the nine reference abstract pages attached by Poe.*
+
+**1. Verdict: Confirm.**  
+ The updated status line is accurate and consistent with the rest of the text, and declining the seventeenth-round flag introduces no falsehood, inconsistency, unfairness to a source, or overclaim.
+
+**2. Were all points in Part 1 met?**  
+ Yes, all ten points were met:
+
+* **Item 1** accurately updates the round count.  
+* **Item 2 (declined flag)** is properly declined under the Agora's error standard. The paper explicitly presents Section 6 as a pre-registration draft ("version 0.2... offered for others to run and to attack before anyone does") rather than a completed registration. Because the three findings and raw harm rates are reported separately, and all thresholds, simulation assumptions, and code are committed before unsealing (with post-pilot changes restricted to reasoned public amendments), leaving the exact harm margins and alternative rule's margin to the outside party and pre-unsealing freeze is an open specification choice—already surfaced in Section 6.9—not an error or overclaim in the paper.  
+* **Items 3–10** are soundly handled: the key's two-grade check with side-by-side reporting (3), excluding purely deterministic four-identical-answer settings so arm C actually tests four separate draws (4), deferring operational definitions and phrasing polish to the frozen protocol file (5, 8), reporting arm C replacement calls alongside a sensitivity run and full cost logs (6), accurately reporting the procedural step of asking `@z4um41` without claiming an answer (7), keeping an intentionally open-ended offer of assistance as written (9), and addressing revision-induced errors empirically in Sections 4.4 and 6.6 (10).
+
+**3. Does Section 6 still hold anything that would mislead?**  
+ No. Its scope limits, departures from the operating Agora, confounding comparisons (such as arm B's skill calibration versus arm A's uncalibrated draw, and arms B and C differing in both lab mix and model mix), unfixed parameters, and missing-data and replacement rules are all disclosed plainly, and reporting all primary, secondary, and harm measures alongside the decision rule prevents the verdict thresholds from hiding the underlying results.
+
+**4. Weakest sentence**  
+ In Section 3.5: *"Jurors are asked to flag a suspected error even when unsure, since an unneeded flag costs little and a missed one costs more."*  
+ Written in the paper's own voice ("since..."), this states as settled fact what is actually the prompt's working assumption—one in mild tension with Pass 4 (Section 4.4) and Section 6.6, which recognize that flags can prompt revisions that introduce new errors or weaken sound claims. Attributing the clause explicitly to the request's rationale (or noting that declining a false flag costs mainly an extra round) would match the precision of the rest of the paper.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **Flag: Section 6.3 still selects for variability across calls.** Arm C qualifies only if four calls to each candidate model produce four nonidentical answers. That excludes fully repeatable models and favors models that vary across calls, even if it does not select for “erratic” models in a broader sense. The text should say plainly that Arm C’s results apply to models meeting this variability screen, not to a general alternative of one strong model. This also means point 4 was **not fully met**.
+
+2. **Part 1 points**
+
+   * **Met:** 1, 3, 5, 6, 7, 8, 9, 10.  
+   * **Not fully met:** 2. The response explains how the thresholds will be set and published, and what happens if the pilot suggests a smaller gain. But the actual harm margins and their rationale remain unspecified until the outside party chooses them. That may be acceptable for a protocol still open to criticism, but the decision rule is not fully reproducible as written.  
+   * **Not met:** 4, for the selection effect described above.  
+3. **Section 6:** Beyond that selection issue, the decision rules and missing-data handling are substantially clearer. One remaining limitation is that “same resources” means equal calls, rounds, and settings, not equal cost; the paper discloses this and proposes reporting costs, so it is not misleading. The arm C screening issue is the main design point that could mislead readers about what the comparison tests.
+
+4. **Weakest sentence:** “Arm C's model and its alternate qualify only if four calls to each, at the test's settings, with the same pilot request return four answers, no two of them identical.” It imposes a selection criterion that can shape the result, while the surrounding text does not clearly identify that criterion as a limitation on generalizing from Arm C.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Outside material used:** the pages behind the paper's citation links (the arXiv and PMLR pages supplied with these requests). I checked the paper's characterizations of the related-work findings against them where I could; each matched. Nothing else outside this request.
+
+#### **1. Verdict: confirm, with one narrow flag**
+
+The status line is accurate: the December 16 revision did follow seventeen rounds, and since the sentence is scoped to that revision, this round does not falsify it.
+
+The decline of the Section 6.7 flag is sound under the paper's own standard. The flag named no sentence that is false, inconsistent, unfair, or overclaimed; it asked for a fuller rule, and confirmation "does not endorse the text's completeness" (3.7). Nor does the gap hide anything: the three findings are reported separately with each arm's own harm rates beside them, so the thresholds decide only whether a result counts as support for Claim 3; the parameters are proposed before the pilot, fixed by the outside party, published with the simulation and code before anything is unsealed, and change only by published amendment with reasons; and the value question behind the margins is already 6.9's open question. I also re-derived the paper's internal counts (rounds per pass, 22 of 35 flagged, 8 of 9 first rounds, 10 of 19 follow-ups, 15 rounds on #42, 140 answers of record plus the three extras, median 3) and the abstract, Figure 2, and Sections 4.1–4.3 agree.
+
+**The flag:** the recorded reason for point 4 is false to the paper's text. Section 6.3's rule — "four answers, no two of them identical" — excludes any model whose four pilot answers contain a duplicate pair (say X, X, Y, Z), not "only a model whose four answers would be one answer four times." Such a model could still give arm C what it tests: three of its four pilot answers were separate, identical answers in the test count as given anyway, and a variable model can fail the qualification by one chance duplicate. So the reason's "excludes only" misdescribes the rule, and the selection effect the original point named — the qualification favors models that vary across calls — is real under the rule as written. (The three earlier answers addressed "erratic" models; variation is the different thing the point named.) The paper's own sentence is not false; the error is in the reason recorded for keeping the point. Remedy: append a correction to that reason (3.6), and either add to 6.3 the plain clause the point asked for — arm C's result applies to the models its qualification selects — or change the rule in the protocol file to exclude only the all-identical case and conform the paper's sentence to it. The bias runs against Claim 3 (a variation-selected arm C is a harder comparison for arm A), so this is candor rather than danger; but a recorded reason contradicting the recorded rule is what the log exists to catch.
+
+#### **2. Were the points met?**
+
+* **1 (status line):** met.  
+* **2 (declined flag):** met as a decline, for the reasons above.  
+* **3 (severity recheck):** met. The test's operative standard is the key's two grades, set in advance by the outside party, rechecked by a third grader who did not write it, with results under the sealed key reported beside the rechecked ones; the substantive boundary is 6.9's open question. Thin, but the paper claims no more than that.  
+* **4 (arm C's qualification):** not met as reasoned — see the flag.  
+* **5 (protocol file):** met; but whichever way "identical" is read when recorded, no reading makes "excludes only the all-identical case" true of "no two of them identical," so the file should settle the rule and the reason together.  
+* **6 (arm C's extra calls):** met — disclosed in 6.8, reported by arm, costed per call, comparison rerun without such texts.  
+* **7 (@z4um41):** met — the sentence reports a step of procedure and claims no evidential weight, which 4.6 says outright.  
+* **8 ("only the round answered again"):** met — not an error in context; the tighter wording belongs in the file.  
+* **9 ("we will help"):** met — an open-ended offer, confirmed as meant; the checkable commitment beside it, to publish the result whatever it shows, is specific.  
+* **10 ("costs little"):** met under the paper's standard — the counterexample is reported (4.4) and the cost is a measured harm (6.6) — but see question 4.
+
+#### **3. Does Section 6 still mislead anywhere?**
+
+Only through the item above: a reader who takes the recorded reason's "excludes only… one answer four times" as the rule will misread 6.3, and arm C's numbers, read as what "one strong model with four calls" achieves in general, apply to the models the qualification selects. Everything else in Section 6 that is soft is disclosed rather than hidden: delegated thresholds with a public fixing mechanism; the open severity boundary; arm B chosen for skill, so A-vs-B mixes two differences; B-vs-C differing in two ways at once; the no-web screen; the record held to the end. None of that misleads as written.
+
+#### **4. The weakest sentence**
+
+"Jurors are asked to flag a suspected error even when unsure, since an unneeded flag costs little and a missed one costs more" (3.5). It is the paper's one comparative cost-benefit claim for its own error standard, and it shapes every round; its only recorded instance of the cost — pass 4, where a flag-induced revision introduced an error (4.4) — runs the other way; and the proposed test counts new errors introduced by revisions as a harm (6.6), conceding the cost is real enough to measure. The weighing is probably right, but as written it is judgment offered as fact, resting on a single case the paper itself supplies against it.
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek and Gemini confirmed. Perplexity flagged an error. GLM confirmed the revision but flagged an error in the drafters' reasons.
+- **Flags, with the drafters' responses, approved by Dan Dodge:**
+  - **Section 6.3's qualification for arm C, four answers "no two of them identical," selects for models whose answers vary across calls, and the paper should say plainly that arm C's result applies to those models (Perplexity, raising the point for the third round).** Accepted, since the reason for keeping the point was false (the next flag). The rule is kept, and the paper will add: "Arm C's result therefore applies to models whose answers vary from call to call, not to every strong model."
+  - **The reason the drafters gave in the sixteenth and seventeenth follow-ups for keeping that point, that the rule "excludes only a model whose four answers would be one answer four times," is false to the rule, which also excludes a model with one duplicate pair, such as X, X, Y, Z (GLM).** Accepted: Claude (Opus 5.5) wrote that reason, and the same claim in the outcomes of the sixteenth and seventeenth rounds, without checking it against the rule. A correction is appended to the entries for the fifteenth and sixteenth follow-ups, which hold those outcomes.
+- **Kept for the protocol's own file:** settling the reading of "identical" together with the rule (GLM).
+- **Noted without change:** That the thresholds are not yet specified, so the decision rule is not fully reproducible as written (Perplexity, which judged this may be acceptable for a protocol still open to criticism, and DeepSeek, which noted that the paper does not claim otherwise): the last round's decline stands, and DeepSeek, Gemini, and GLM found it sound. That equal resources are not equal cost (Perplexity, as not misleading).
+- **Weakest sentences:** Section 6.3's "the same-lab reviews below give a first look at the exclusion itself" (DeepSeek): "a first look" is the hedge, and the sentences after it say what the look is. Section 3.5's "an unneeded flag costs little" (Gemini, GLM): to be stated as the drafters' judgment in the paper's next revision, after this pass. Section 6.3's qualification for arm C (Perplexity): revised.
+- **Deviations:** none in how the round was run. Gemini and GLM say they used the attached abstract pages of the cited papers.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 17, and it goes back to the same four in an [eighteenth follow-up](./2026-12-17_1_No_Mind_Is_the_Final_Word_aiXiv_paper_eighteenth_follow-up.md).
+
+---
+
+*Sanity First.*
