@@ -522,3 +522,117 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the abstract pages of the cited papers; no juror reports a search of its own. Displayed reasoning, which DeepSeek showed this round, is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+1. **Confirm, with one low-confidence flag.** The five changes are made as described and the paper reads consistently overall. One suspected inconsistency: §6.4 now states that a fetch found later is "reported, not replaced," while §6.8 says arm C's second model "takes all four seats for the rest of that text's pass" "after any replacement, a found fetch included." The parenthetical can be read as "any found fetch triggers the second model," which would contradict "not replaced." The intended reading is clearly *fetch-caused* replacement, but one clause ("including a replacement caused by a fetch") would remove the doubt, and would also settle whether arm C keeps a model that has shown web access when the fetch is found only later.
+
+2. **Yes.** Changes 1–5 appear verbatim in the revised text and match their stated reasons. Of the kept points: 6 — "each outcome" under "the whole decision rule" does denote the joint outcome, so it is covered; 7 — qualification on the pilot and test-time counting of identical answers are different stages and are not contradictory; 8 — the protocol's own file is frozen before unsealing, so both deferred details are fixed in time; 9 — the sentence is honestly meant to discount Section 4, with Appendix B as the audit path; 10 — the open-ended commitment is confirmed as intended.
+
+3. Two residual items, neither an error but each worth a clause. (a) The fetch/arm-C ambiguity in point 1. (b) §6.3's same-lab "first look" gives one first-round review yet compares it against "the jurors drawn for arm A" without naming which of arm A's rounds; as written "errors they miss" could span a full pass, making the comparison apples-to-oranges. Saying "in their first-round answers" would close it.
+
+4. Weakest sentence: "a fetch found later is reported, not replaced, and each comparison is also run without the text it affected." It compresses two distinct consequences — a reporting rule and a sensitivity re-run — and leaves unstated what happens to a juror (or, in arm C, the model) whose late fetch is discovered: whether it continues in later rounds, and whether the second model takes over. The reader must reconcile §6.4 with §6.8 unaided.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Flag an error (in Changes 3 and 4, Section 6.4).**
+
+Both revised sentences in Section 6.4 assume that every counted round goes to the drafter, overlooking rounds that end a pass without going to the drafter—namely any clean round with zero flags, which closes the pass as confirmed (Figure 1, Section 3.7, Section 6.3), and any round that stops a pass unconfirmed because fewer than three seats can be filled (Section 6.8):
+
+* **Section 6.4, paragraph 2 (Change 4):** *"If a fetch is found in an answer before its round goes to the drafter, that answer is replaced by the seat's next alternate (in arm C, the whole round; Section 6.8), and both are reported, by arm; a fetch found later is reported, not replaced, and each comparison is also run without the text it affected."*  
+   A round with no flags never goes to the drafter. Yet if the sending script catches a fetch in a confirming answer when that round returns, the answer still must be replaced before the round closes the pass (both because it broke the no-web rule and because its alternate might flag an error); conversely, if a fetch in a round that closed the pass is discovered only after the run, "found later" (after going to the drafter) has no referent because the round never went to the drafter.  
+* **Section 6.4, paragraph 1 (Change 3):** *"Calls whose answers never reach the drafter, because they fail, are replaced, or fall in a voided round (Section 6.8), do not count against those limits, so some arms may make more attempts than others; these calls are reported by arm."*  
+   With the non-restrictive comma before *because*, *"Calls whose answers never reach the drafter"* also describes every answer in a clean closing round (and in a round stopping below three seats), whose answers never reach the drafter even though a clean round's four answers do count as a round.
+
+*Suggested fix:* Define both boundaries by when a round either goes to the drafter or ends the pass—for example: *"Calls that fail, are replaced, or fall in a voided round (Section 6.8)—whose answers never reach the drafter or end a pass—do not count against those limits..."* and *"If a fetch is found in an answer before its round goes to the drafter or ends the pass..."*
+
+---
+
+**2. Were the points in Part 1 met?**
+
+* **Points 1, 2, and 5 (changes) and Points 6–10 (noted without change):** Yes. Each change meets the objection raised, and the reasons for keeping 6–10 without change are sound (6 and 7 are already covered by the existing text, 8 belongs in the frozen protocol file, 9 is an intended warning backed by Appendix B, and 10 is a confirmed authorial commitment).  
+* **Points 3 and 4:** They meet the specific objections from Round 21 (distinguishing equal counted limits from attempts, dropping "during the run," and adding sensitivity runs without texts affected by late-discovered fetches), except for the omission of pass-ending rounds flagged in (1).
+
+---
+
+**3. Does Section 6 (protocol v0.2) still hold anything misleading?**
+
+Apart from the Section 6.4 wording flagged in (1), **no**. Its design, decision rules, and missing-data rules state their limits plainly—including what the variant leaves out of the operating Agora, what confounders remain between arms A, B, and C, what the bootstrap conditions on for fixed-panel arms versus arm A's per-text draws, and what the out-of-loop same-lab review can and cannot show.
+
+---
+
+**4. Weakest sentence in the paper as revised**
+
+> *"If a fetch is found in an answer before its round goes to the drafter, that answer is replaced by the seat's next alternate (in arm C, the whole round; Section 6.8), and both are reported, by arm; a fetch found later is reported, not replaced, and each comparison is also run without the text it affected."* (Section 6.4)
+
+Beyond omitting rounds that end a pass without going to the drafter, this single sentence packs five separate rules—single-seat replacement, arm C's whole-round voiding, per-arm reporting, post-cutoff non-replacement, and leave-one-text-out sensitivity analyses—into one crowded construction; splitting the pre-cutoff rule from the post-cutoff rule would make both easier to follow.
+
+*(Nothing outside this request was used; the link abstracts prepended to the prompt were checked only to confirm consistency with Section 2.)*
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+**1. I would flag two points; I would not confirm the revision as written.**
+
+* **Section 6.4 still overstates what is equal.** It says arms have “the same limits on … settings,” but then says each model uses the highest reasoning level it offers. Different models can therefore run at different settings. The protocol should say whether it equalizes the *rule for choosing settings* or the settings themselves.  
+* **The late-fetch exclusion is underspecified.** “Each comparison is also run without the text it affected” does not say how a text is judged to have been affected, or whether the exclusion applies to the whole text or only the answer containing the fetch. That leaves a consequential analysis choice unclear.
+
+**2. Part 1:** Points **1–3 and 5–8, and 10, are met**. Point **4 is met in its main correction**—it now makes replacement conditional on detection before the round reaches the drafter—but the late-fetch comparison remains unclear, as noted above. **Point 9 is only partly addressed:** Appendix B would let readers inspect classifications, but the paper does not say it will quantify how the inconsistent flag readings affected the counts. Point 6’s joint-outcome concern is answered by the simulation reporting how likely each outcome is.
+
+**3.** Besides the settings and late-fetch issues, one design caveat is worth making explicit: the four-round cap can leave a final revision unreviewed, and the paper correctly says that it will be scored as unconfirmed. That is not itself misleading, provided results are read alongside the unconfirmed-text rate, as the protocol specifies.
+
+**4. Weakest sentence:** “If a fetch is found later is reported, not replaced, and each comparison is also run without the text it affected.” It leaves the scope and rule for that exclusion unclear.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Outside materials:** I used only the abstract pages of the cited papers supplied earlier in this conversation, to check Section 2's summaries; nothing else. The summaries match where the abstracts speak. Figures attributed to full papers (Hossain et al.'s Table 7 details, Schroter et al.'s counts, Verga et al.'s model names) I could not check.
+
+**1. Verdict: confirmed. No flags.**
+
+All five changes are applied as Part 1 describes, and I found nothing false, internally inconsistent, unfair to a cited source, or overclaimed in the changes or in what they touch. Checks worth recording: the revised replacement rule (6.4) is consistent with 6.8's arm-C takeover and voiding rules, including the case of a fetch found after the round reaches the drafter (no replacement, so no takeover; the sensitivity re-run covers it); "equal counted limits" is consistent with every 6.8 rule — retries, replacements, pauses, and voided rounds all preserve the cap of four counted rounds of four counted answers; the added bootstrap sentence is statistically right — arm A's draws are per-text, so a text-level bootstrap carries draw variability, and its side speaks for draw-from-pool while arms B–D stay conditional on their fixed reviewers; and the counts the changes border still hold internally (4.3's 8/9, 10/19, and 22/35 against Figure 2).
+
+**2. All ten points were met.**
+
+Changes 1–5: met as described. Point 3: the drafters' rejection of "arm C can obtain more usable reviews" is sound — a voided round is re-answered, not added — and the new phrasing concedes the true residue, unequal attempts, reported by arm. Point 4: the new boundary matches the one step at which replacement still works, and the added sensitivity analysis answers the second juror's information-advantage point. Point 1: the status line correctly records round 21; this round will add itself if the pass continues.
+
+Kept points: 6, kept rightly — 6.7 already promises "how likely each outcome is," and an outcome there is defined as the joint result of all three findings. 7, rightly — the two rules are consecutive in 6.3 and do not conflict. 8, rightly — the window and failure rule are protocol-file details, and the file is frozen before any task is unsealed, so both are fixed before the run; this deferral also covers the same-lab sentence's "errors they miss," whose window is unspecified in the paper. 9, rightly — the sentence is true and Section 5 exists to give readers exactly that discounting reason; the effect cannot be quantified without the outside check Section 5 says has not happened, and Appendix B lets a reader audit the classifications. 10, kept, and not an error — a promise, confirmed as intended; see 4.
+
+**3. Section 6: nothing that would mislead.** Three residuals, none an error:
+
+* 6.8's aside "a found fetch included" now carries 6.4's pre-drafter timing implicitly; a reader of 6.8 alone could take any found fetch as triggering arm C's takeover. The governing clause is "after any replacement," and 6.4 defines when replacement happens and cross-references 6.8, so the design is determinate — but a phrase in the protocol file ("a replacement, one caused by a fetch found in time") would close it.  
+* What happens if the same-lab reviewer or its alternate is found by the probe to reach the web is unstated; presumably the alternate serves, and if both fetch, the addition drops. A protocol-file detail of the kind point 8 already covers.  
+* The cost range covers review answers only; "plus the drafter's revisions" is stated immediately before it, and a pilot measures the real figure, so the hedged estimate is not misleading.
+
+**4. Weakest sentence:** "We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows." (6.9)
+
+It is the paper's only unhedged, open-ended promise, and its sole support is the drafters' stated intent — the very class of self-certification the paper elsewhere sets aside as no evidence (Section 4.6 on @z4um41's third condition; Section 5 on the drafters' readings). It has now survived two jurors' flags on exactly this ground, resolved by self-confirmation. The "publish its result, whatever it shows" half is valuable and fits the paper's ethos; the weak clause is "we will help any team that runs it," unbounded in effort and time. Not false — but the sentence a reader is most entitled to discount, and this paper, of all papers, has taught them to.
+
+## Outcome
+
+- **Not yet confirmed.** GLM confirmed. DeepSeek confirmed with one low-confidence flag. Gemini flagged an error in two sentences, and Perplexity flagged two errors.
+- **Flags, with the drafters' responses, approved by Dan Dodge:**
+  - **Section 6.4's two revised sentences assume that every round goes to the drafter, overlooking a round with no flags, which closes the pass without a revision: the uncounted calls, named as those whose answers "never reach the drafter," take in such a round, and the check for fetches leaves it undefined (Gemini).** Accepted: the passage is rewritten whole. The uncounted calls are named by what happens to them, and each answer is checked for fetches as it arrives, before its round is used to revise the text or to close the pass.
+  - **"The same limits on … settings" overstates, since each model runs at its own highest reasoning level; and "the text it affected" does not say which texts the second run leaves out (Perplexity).** Accepted: the definition will say that the rule for settings is the same, not the settings, and the second run will leave out every text whose review contained a fetch found late. A fetch found late leaves the answer and the juror in place.
+  - **Section 6.8's "a found fetch included" could be read as handing arm C to its second model whenever a fetch is found, even one found too late to replace, contradicting Section 6.4 (DeepSeek, with low confidence; GLM noted the same looseness without flagging it).** Accepted: the clause will read "including one for a fetch (Section 6.4)."
+- **Change beyond the flags, approved by Dan Dodge:** the same-lab comparison in Section 6.3 is now with the drawn jurors' first-round answers (DeepSeek; a window was asked for in each of the last three rounds).
+- **On the drafting:** Claude (Opus 5.5) had patched Section 6.4's sentences in three successive rounds, each patch leaving a new edge, as with Section 6.5 before its rewrite in the fifteenth round. This time the passage was rewritten whole and checked against each case before it was sent.
+- **Kept for the protocol's own file:** what happens if the same-lab reviewer or its alternate is found by the probe to reach the web (GLM).
+- **Noted without change:** That the paper does not say Appendix B will measure how much the drafters' inconsistent readings affected the counts (Perplexity): that cannot be measured without the outside check Section 5 says has not been made. That a last revision after the fourth round goes unreviewed (Perplexity) and that the cost range covers review answers only (GLM): both judged not misleading by the answers that raised them.
+- **Weakest sentences:** Section 6.4's sentence on fetches (DeepSeek, Gemini, Perplexity): rewritten. Section 6.9's "We offer the protocol as a seed" (GLM): kept as written for this pass; Dan Dodge will consider its phrasing in the revision after December 29.
+- **Deviations:** none in how the round was run. Gemini and GLM say they used the attached abstract pages of the cited papers.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 18, and it goes back to the same four in a [twenty-second follow-up](./2026-12-18_3_No_Mind_Is_the_Final_Word_aiXiv_paper_twenty-second_follow-up.md).
+
+---
+
+*Sanity First.*
