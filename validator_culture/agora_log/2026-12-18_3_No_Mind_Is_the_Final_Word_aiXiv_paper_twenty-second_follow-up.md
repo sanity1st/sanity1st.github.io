@@ -522,3 +522,127 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the abstract pages of the cited papers; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Confirm the revision**, with no error flagged.
+
+1. **Yes, each point was met.**
+
+   * **Changes (1–5):** The status line records the round. The uneven comparison in 6.3 is now windowed to first-round answers. Section 6.4's limits passage comes before the uncounted calls, "rule for settings" replaces "same settings," and the fetch passage now handles a pass-closing no-flag round, late-found fetches, and the juror's seat. Section 6.8's replacement clause says "including one for a fetch." All are consistent.  
+   * **Points noted without change (6–10):** The reasons given are sound, and the "seed" promise is confirmed as meant.  
+2. **Yes, one structural point remains.** Scoring a text unconfirmed after a fourth-round flag that the drafter revises without review (6.4, 6.6, 6.8) is not misleading if the rate of unconfirmed texts is reported beside the primary outcome, as the protocol specifies (6.6). And in 6.8, a round counts as clean only if at least three seats answered; with a fourth-round flag, the closing round cannot be clean, so the scoring rule aligns with the stopping rule. The protocol's reports account for both.
+
+3. **Weakest sentence:** "Three choices remain open, and we ask reviewers to press on them" (end of 6.9). It asks for reviewer pressure without saying where or how, and the three questions it introduces—grading severity, one drafter family, and how to choose arm B's panel—are worth more direct framing. A clearer sentence would say what kind of answer would let the protocol advance, rather than ask for pressure in general.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Confirm.**
+
+I confirm the revision and find no error in the changes or in the passages they touch. *(Nothing outside this request and the link pages Poe attached to it was used.)*
+
+**2. Were the points in Part 1 met?**
+
+Yes, all ten points were met:
+
+* **Points 1–5 (changes made):** The status line is updated (1); the same-lab review comparison in Section 6.3 is now matched to arm A's first-round answers (2); Section 6.4's definition of equal resources no longer sweeps clean closing rounds into uncounted calls and accurately states that the *rule* for settings, rather than the settings themselves, is shared (3); Section 6.4's fetch rule now checks each answer as it arrives—covering rounds that close a pass without going to the drafter—states that a juror keeps its seat on a late-found fetch, and specifies which texts the sensitivity run excludes (4); and Section 6.8 now ties arm C's handover to an actual replacement rather than any found fetch (5).  
+* **Points 6–10 (noted without change):** The reasons given hold. Measuring the effect of inconsistent flag classifications requires the outside check that Appendix B enables (6); unconfirmed fourth-round revisions and review-only cost estimates are already qualified in place (7, 9); fallback handling if both same-lab models fail the web probe belongs in the frozen protocol file (8); and keeping the sentence in Section 6.9 while noting it for the post-pass revision is transparent (10).
+
+**3. Does Section 6 (protocol version 0.2) still hold anything that would mislead?**
+
+No. Its design trade-offs, three-part decision rule, power-simulation requirement, and intent-to-treat missing-data rules are stated plainly enough that a reader will not mistake what the test can or cannot show. Two minor script-level details can be pinned down in the standalone protocol file (Appendix E) before freezing, though neither misleads here:
+
+* Confirming that if an arm's alternate list runs out when replacing a *fetched* answer (not only an unanswered call), the seat likewise stays empty under Section 6.8's three-seat rule.  
+* Specifying whether the late-fetch sensitivity analysis in Section 6.4 drops an affected text across all pairwise comparisons or only those involving the arm in which the fetch occurred.
+
+**4. Weakest sentence in the paper as revised**
+
+> *"We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows."* (Section 6.9)
+
+Everywhere else, the paper bounds its claims and treats unverified promises about the authors' future conduct as non-evidence (Sections 1, 4.6, and 7). Here, *"we will help any team that runs it"* makes an open-ended commitment without limits on time, cost, or capacity, and *"publish its result, whatever it shows"* rests solely on future follow-through before any outside run exists to test it.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+**1. Revision:** I would **flag two remaining issues**. The revision resolves the main Section 6.4 ambiguities, but there are still protocol details that could affect how Section 6 is understood or run.
+
+**2. Part 1 points:**
+
+* **Points 1–5: met.** The status line records the round; the same-lab comparison now specifies first-round answers; the resource definition distinguishes equal rules from identical settings and clarifies what does not count; fetch checks cover rounds that close without a revision; and the arm C handover is tied to a replacement.  
+* **Points 6–7: reasonably met as stated.** Appendix B makes the recorded classifications inspectable, and unreviewed final revisions are reported as unconfirmed.  
+* **Point 8: not resolved in the paper.** Section 6.3 says the same-lab reviewer and alternate are probed, but does not state what happens if one or both can reach the web. That leaves an implementation choice open.  
+* **Point 9: still potentially ambiguous.** The cost estimate follows a sentence that includes the drafter’s revisions in the schedule, but the estimate appears to price review answers only. Say explicitly that the 150–700 estimate excludes revision costs.  
+* **Point 10: the promise remains, as intended.** The wording is still unbounded; confirming intent does not specify what “help” commits the authors to provide.
+
+**3. Section 6:** The same-lab probe outcome should be specified before the protocol is frozen: whether a web-enabled reviewer is replaced, and what happens if its alternate is also web-enabled. Also, the cost estimate should explicitly exclude revision costs. These gaps could lead different teams to implement or interpret the protocol differently.
+
+**4. Weakest sentence:** “We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows.” The publication commitment is clear, but “help any team” is open-ended and has no stated limits or conditions.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**Sources.** I used this request alone. Where I re-checked Section 2's readings of the cited papers, I used their public pages as supplied in earlier rounds of this panel, nothing else.
+
+**1. Confirm or flag.**
+
+I confirm. The checks that matter:
+
+* **6.4, equal resources.** The uncounted calls are now named by what happens to them — fail, replaced, voided — so a clean round, whose answers count, is no longer swept in by "never reach the drafter." "The same rule for settings" no longer overstates: "reasoning is set to the highest level each model offers" is a rule, not a setting, and the sentence now disclaims identical settings. The limits precede the exceptions. This matches 6.8: a voided round does not count, the round answered again does; retries and replacements are reported separately by arm.  
+* **6.4, fetches.** "Before its round is used to revise the text or to close the pass" covers the clean round the old phrasing left undefined; the late-fetch rule now says the juror keeps its seat; and the second run names what it leaves out — every text whose review contained a fetch found after its round was used. Before and after are separate sentences. Consistent with 6.8: a late fetch causes no replacement, so arm C is not handed over.  
+* **6.8.** "After any replacement, including one for a fetch" removes the reading that any found fetch hands arm C to its second model.  
+* **6.3.** The comparison is now against arm A's first-round answers, which is symmetric: the same-lab reviewer's single review is also a first round on the seeded draft.  
+* **Status line.** Twenty-two rounds before this one is correct; this follow-up is the twenty-third.
+
+No change contradicts anything elsewhere in the paper, and the unchanged Section 2 still matches the cited sources' public pages.
+
+**2. Was each point met?**
+
+Points 1–5: met, as above.
+
+* **6:** the reason holds. The drafters cannot measure the effect of their own readings; that measurement is the outside check Section 5 says has not been made, and Appendix B is what lets a reader make it.  
+* **7:** met. 6.6 reports each arm's share of unconfirmed texts beside the primary outcome, so an unreviewed final revision cannot be read as a confirmed one.  
+* **8:** acceptable deferral. The same-lab reviewer is chosen before the test, so the frozen protocol file can carry the failed-probe rule; the paper's "both probed for web access like the rest" does not by itself claim a consequence.  
+* **9:** acceptable. The range is marked a suggestion and a pilot measures the real figure; "plus the drafter's revisions" stands just before it. Borderline, not misleading.  
+* **10:** met as a disposition — intent confirmed, phrasing to be revisited. It is a commitment the log can hold to rather than a factual claim, so it is not unsupported in the paper's own sense; but see 4.
+
+**3. Section 6.**
+
+Nothing that would mislead. Three under-specifications remain, all for the protocol's own file, which is frozen before anything is unsealed:
+
+* "Each answer is checked for fetches" names no detection mechanism.  
+* The settings "rule" fixes reasoning level and web access; other parameters are recorded but not fixed by a stated rule.  
+* "Every such call is reported by arm" strains to cover calls whose round was voided (6.8 reports arm C's voided-round texts, but a round voided by a pause is not named in 6.8's reporting list), and the arm C edge case — the second model itself fetching after taking over — is not explicit, though the stated rules compose to a defensible outcome: alternates exhausted, seat empty, text reported.
+
+One measure-level note: the same-lab comparison names one direction — seeded errors it finds that arm A's first round misses. The reverse, errors it misses that they catch, is the direction that tests shared blind spots, and is computable from the published answers; naming both would make the "first look" look both ways. None of these is a flag.
+
+**4. Weakest sentence.**
+
+"We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows." It is the paper's only unhedged, open-ended commitment; its sole present support is stated intent, which the paper elsewhere sets aside as no evidence; and "help any team" is unbounded in effort and time. "Publish its result, whatever it shows" fits the paper's institutional style; "we will help any team that runs it" is a promise no record can yet show kept. Since it is a commitment rather than a claim, and its keeping is publicly checkable, I do not flag it — but it is the sentence a skeptic would quote first, and I would tighten it when the drafters revisit the phrasing as they have said they will.
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek, Gemini, and GLM confirmed. Perplexity flagged two remaining issues.
+- **Flags, with the drafters' responses, approved by Dan Dodge:**
+  - **Section 6.3 does not say what happens if the same-lab reviewer or its alternate is found to reach the web, leaving a choice open that different teams could make differently (Perplexity).** Accepted: a sentence will say that the same-lab model follows the arms' rules on web access, its alternate serving if the probe finds that it reaches the web, and the same-lab reviews dropped, with the drop reported, if both do.
+  - **Section 6.4's cost estimate prices review answers only, though it follows a sentence that counts the drafter's revisions in the schedule (Perplexity; GLM noted the same in the twenty-second round).** Accepted: the estimate will say it covers "the answers of arms A to C, before the drafter's revisions."
+- **Change beyond the flags, approved by Dan Dodge:** Section 6.8's list of what is reported will name voided rounds, as Section 6.4's "every such call is reported by arm," written by Claude (Opus 5.5) in the twenty-second round, requires (GLM).
+- **Kept for the protocol's own file:** how fetches are detected, which settings the rule fixes beyond reasoning level and web access, what happens if arm C's second model itself fetches, and the same-lab comparison in both directions (GLM); whether a seat stays empty when a list runs out while replacing a fetched answer, and which comparisons the second run covers (Gemini), both of which the text as it stands already answers.
+- **Noted without change:** That a text scored as unconfirmed after a fourth-round flag is not misleading (DeepSeek).
+- **Weakest sentences:** Section 6.9's "Three choices remain open, and we ask reviewers to press on them" (DeepSeek): for the paper's next revision. Section 6.9's "We offer the protocol as a seed" (Gemini, Perplexity, GLM): kept for this pass; Dan Dodge will consider its phrasing in the revision after December 29.
+- **On the stopping rule:** Dan Dodge and Claude discussed whether a flag that names a detail to add, rather than an error under the standard, should hold a pass open. Such details have made the protocol stronger, but a seed need not settle every choice another team will make. They agreed to decide under Section 3.7 if a round brings only such flags; this round did not need it, since both flags were cheap to accept.
+- **Deviations:** none in how the round was run. Gemini and GLM say they used the pages Poe attached for the cited papers.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 18, and it goes back to the same four in a [twenty-third follow-up](./2026-12-18_4_No_Mind_Is_the_Final_Word_aiXiv_paper_twenty-third_follow-up.md).
+
+---
+
+*Sanity First.*
