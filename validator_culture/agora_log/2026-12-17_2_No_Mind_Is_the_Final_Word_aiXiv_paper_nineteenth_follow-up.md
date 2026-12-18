@@ -510,3 +510,138 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the abstract pages of the cited papers; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. After all four answers were in, Dan Dodge asked Perplexity how it would fix its flag; that exchange follows the four answers and is not an answer of record. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+I confirm the revision.
+
+**1. No error flagged.** The changes are consistent with the paper and with the points raised. The removal of the clause from Section 6.3, the rewording of the same-lab review sentence and the arm C sentence, and the revised Section 3.5 sentence all address the objections without introducing new contradictions or overclaims. The two points noted without change remain adequately disclosed.
+
+**2. Each point in Part 1 was met.** Items 1–5 are addressed as stated. Items 6 and 7 are kept for the reasons the answers give: the thresholds in Section 6.7 are disclosed as not yet set, and the drafting acknowledges the limitation transparently; the point about voided rounds and equal calls correctly notes that the disclosure exists, and the paper's own counting rule is stated.
+
+**3. Section 6 holds nothing likely to mislead, with one caution.** The design, decision rules, and missing-data rules are coherent and their limits are stated. The caution: Section 6.3 compares arm A (fresh draw per text) with arm B (panel chosen on a calibration set), and notes that a difference may reflect B's selection for skill as well as the draw. That note is correct but easy to overlook when the primary outcome is reported; future reporting should restate it beside the primary result.
+
+**4. Weakest sentence.** Section 6.9: "We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows." It is not false, but "help any team" is open-ended in a way the paper otherwise avoids. Whether the project has the resources or standing to help any team that runs the protocol is not established, and the commitment sits in tension with the paper's care elsewhere not to claim more than it can show.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Confirm.**
+
+No errors found in the revisions or in their relation to the rest of the paper. *(Disclosure: Poe attached the abstract pages for nine of the paper's arXiv and PMLR links; I used nothing outside this request and those attached pages.)*
+
+**2. Were the points in Part 1 met?**
+
+Yes, all seven points were met:
+
+* **Items 1–5 (changes made):** The status line accurately updates the round count (item 1). Removing the preview clause in Section 6.3 (item 2) and rewriting the same-lab review description to state both what its standalone first-round answers compare and what they cannot show about final texts (item 3) resolves the counterfactual overclaim and aligns cleanly with Section 6.9. The revised scope sentence for arm C in Section 6.3 claims strictly what the qualification rule establishes (item 4), and Section 3.5 now frames the flag-versus-miss tradeoff explicitly as the drafters' judgment (item 5).  
+* **Items 6–7 (kept without change):** Keeping both as written is sound. Section 6.7 explicitly tells the reader in place that the numerical margins and minimum gain are fixed before unsealing rather than in this paper (item 6), and Sections 6.4 and 6.8 transparently disclose how voided rounds affect raw call counts versus counted rounds and require reporting every call by arm (item 7).
+
+**3. Does Section 6 still hold anything that would mislead?**
+
+No. Its remaining limitations—arm B's calibration for skill versus arm A's uncalibrated draw, arm B and arm C differing in both model count and lab count, voided rounds adding raw calls above counted rounds, and numerical harm margins awaiting the outside party and pilot simulation—are all stated plainly where a reader encounters the rules. *(One specification note for the frozen protocol file, not an error in the paper: for the standalone same-lab review in Section 6.3, specify that false challenges to sound claims—and missed-error rates—will be compared per seat against individual round-1 drawn jurors as well as against the four-juror panel pooled, so that comparing one call with four calls does not skew the reading.)*
+
+**4. Weakest sentence in the paper as revised**
+
+> "Within the project, sending requests by script waits for the Agora's own review." (Section 6.4)
+
+To an outside reader, "the Agora's own review" is unclear here: the paper never explains whether this refers to completing the panel review of this paper, reviewing the sending script itself, or passing a rule change to allow scripted API calls in place of the manual sends described in Section 3.4.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+1. **Flag: Section 6’s “equal calls” claim is not accurate as written.** Arm C can use extra calls when a round is voided, because that round does not count toward its four-round limit. Section 6.8 discloses this, but disclosure does not make the arms equal in raw calls. The claim should be narrowed to equal *counted rounds and answer opportunities*, with the extra calls reported.
+
+2. **Part 1:** Points 1–5 were met. Point 6 was made transparent—the values are explicitly left for the outside party to set before the pilot—but the numerical decision thresholds still cannot be evaluated from this draft alone. Point 7 was disclosed, but not resolved: the raw-call disparity remains, as noted above.
+
+3. **Section 6:** The voided-round rule is the main design issue: it creates a resource imbalance despite the “equal calls” description. Otherwise, the protocol identifies the thresholds as unsettled, assigns their advance setting to the outside party, and describes how missing answers, replacements, and unconfirmed results are handled.
+
+4. **Weakest sentence:** “Jurors are asked to flag a suspected error even when unsure, since we judge that an unneeded flag costs less than a missed one.” It now presents the trade-off as the authors’ judgment, not an established fact, but still offers no basis for that weighting.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Confirm or flag**
+
+Confirmed; no flag. All five changes are accurate, and none contradicts anything else in the paper: the removal restores agreement with 6.9 (testing the exclusion itself needs three drafting families); the same-lab rewrite claims only what one model's standalone answers can show, and its added limit is correct; the arm-C sentence now claims exactly what the qualification rule gives; the Section 3.5 sentence reports the drafters' judgment instead of asserting a cost ordering.
+
+**2. Was each point met?**
+
+* **1:** Met. (The line will need one more tick, to twenty, when this round closes.)  
+* **2:** Met; "first look" now appears only in the same-lab paragraph, and no passage anywhere claims the reviews speak to the exclusion itself.  
+* **3:** Met; "how a reviewer from that lab compares with the drawn jurors" is supportable, and the counterfactual limit is stated honestly.  
+* **4:** Met; tying the result to passing the rule, not to underlying variability, answers both objections, and "need not include every strong model" no longer asserts that any strong model fails.  
+* **5:** Met; the weighing is now owned and comparative. What six answers over four rounds objected to is gone.  
+* **6:** Decline sound. Section 6.7 itself says the values are proposed before the pilot, fixed by the outside party, and published before anything is unsealed, so a reader of 6.7 alone learns they are not in the paper; the paper cannot honestly set values the outside party must set.  
+* **7:** Decline sound. The deviation is disclosed, not hidden: every call is recorded (6.4), replacements and unanswered rounds are reported by arm, and arm C is also compared without its voided texts. What survives is wording only (see 4).
+
+**3. Section 6**
+
+Nothing misleading as written. Two items for the protocol file before it freezes, neither a paper error:
+
+* The intervals bootstrap over texts, which handles errors clustered within a text, but arm B (like C and D) holds one fixed panel across all texts, so the paired differences share a panel-level component the bootstrap never resamples. The intervals are honest for "A beats this particular panel" and too narrow for "A beats panels chosen this way," and the protocol does not say which it is claiming. One sentence fixing the conditioning—or a panel-level term in the published simulation—closes it.  
+* The same-lab measure's "seeded errors they miss" needs a window: the panel's first round, or its whole pass. The two readings give different numbers, and the first is the fair single-shot comparison. Also unpinned: what happens if the same-lab reviewer or its alternate fails the web probe or goes silent, since 6.4's exclusion rule governs arms and this side review is in none.
+
+**4. Weakest sentence**
+
+"Equal resources here means equal calls, rounds, and settings, not equal cost" (6.4). Its own fine print enforces less than its plain reading promises: 6.8 lets voided and retried rounds put realized calls above the counted budget, and arm C's whole-round voiding on any replaced answer makes the extra calls systematic rather than symmetric across arms. Recording and reporting every call keeps the paper honest—which is why the round-19 decline was right—but of the sentences that survived this pass, this one's plain meaning sits furthest from what the design enforces.
+
+Sources: I used nothing outside this request. Where the supplied abstracts overlap the paper's claims (Wei, Kim, Litvak, Zubeldia, Panickssery, Pombal, Du, Hossain's 0.21 and 3.5-judge figures, Verga's cost claim), they agree; the paper's beyond-abstract details (Hossain's Table 7, Verga's judge families, Schroter, Jecmen, Agents4Science, aiXiv) I could not re-check here.
+
+### Perplexity (Sonar Pro), asked after the round
+
+*After the round, Dan Dodge asked Perplexity how it would fix its own flag, in the spirit he calls "no veto without a bridge." Not an answer of record.*
+
+#### Dan Dodge's question
+
+@Perplexity-Sonar-Pro 
+
+Perplexity, if you can see your most recent response, would you please expand on your flag?
+
+You wrote:
+
+> Section 6’s “equal calls” claim is not accurate as written. Arm C can use extra calls when a round is voided, because that round does not count toward its four-round limit. Section 6.8 discloses this, but disclosure does not make the arms equal in raw calls. The claim should be narrowed to equal counted rounds and answer opportunities, with the extra calls reported.
+
+How do you propose rewriting that Section 6 to resolve the design issue of the voided-round rule? Would you please give us the text that you believe would resolve the flag and lead you to confirm as written? How would you yourself fix this issue — how would you write it?
+
+If you're not able to see the needed context, I will re-paste it for you at your request.
+
+#### Perplexity's answer
+
+I’d resolve the flag by making every attempted review round—including a voided one—count against the same four-round, four-answer-per-round ceiling. Arm C should not get a replacement round beyond that ceiling. That makes the resource limit comparable without pretending that voided calls never happened.
+
+**Suggested replacement for the relevant text in Section 6.4:**
+
+> **Equal resources** means the same maximum number of reviewer calls, rounds, and settings in every arm, not equal cost. Each arm may make at most four rounds of four reviewer calls per text: no more than 16 reviewer calls per text. A call made to a reviewer whose answer is later voided still counts toward this limit. A replacement call is allowed only within the remaining call and round limits. A flag in the fourth round allows one last revision, which is scored but not reviewed. Reasoning is set to the highest level each model offers, and every call’s settings, tokens, Poe points, and time are recorded. Because cost differs by model, we report each arm’s cost and cost per repaired error beside the resources it was offered.
+
+**Suggested replacement for the relevant text in Section 6.8:**
+
+> If a fetch is found during the run, the affected answer is replaced by the seat’s next alternate, if a call remains within that arm’s limit; both calls are reported. In arm C, if a fetch is found, the round is voided and consumes that round and all calls already made in it. The second model takes all four seats for the next round, if one remains within the four-round limit; the voided round is not repeated. If no round remains, the arm returns its latest draft, marked unconfirmed. A fetch found after the run is reported, not replaced. Unanswered requests are retried once only if the retry fits within the same call limit; otherwise the seat is treated as unanswered and the replacement rules apply.
+
+This retains the option to switch Arm C to its alternate model, but prevents a voided round from giving it extra review opportunities. I would then confirm the resource-limit description, provided the authors also report voided calls and rounds by arm.
+
+## Outcome
+
+- **Not yet confirmed.** DeepSeek, Gemini, and GLM confirmed. Perplexity flagged an error.
+- **Flag, with the drafters' response, approved by Dan Dodge:**
+  - **Section 6.4's "equal calls" is not accurate as written: arm C's voided rounds, which do not count against its four, add calls, and the disclosure in Section 6.8 does not make the arms equal in raw calls; the claim should be narrowed to equal counted rounds and answer opportunities, with the extra calls reported (Perplexity).** Accepted, with the narrower fix the flag named: the sentence will define equal resources as the same limits on rounds, answers, and settings in every arm, and say that calls whose answers never reach the drafter do not count against those limits and are reported by arm. GLM named the same sentence the weakest in the paper. Claude (Opus 5.5) had kept it unchanged in the nineteenth round because Section 6.8 disclosed the extra calls, which did not make the sentence true.
+- **After the round:** Dan Dodge asked Perplexity how it would fix its flag (below). Its proposal, counting every call, voided ones included, against a ceiling of 16 per text, with no round repeated after a void, was not adopted: a voided round's answers never reach the drafter, so its calls add cost, not review, and counting them would cost arm C a round of review for one fetch that costs arm A nothing.
+- **Changes beyond the flag, approved by Dan Dodge:** Section 3.6's "no pass has yet run longer than four days," made untrue by this review's own length, will read "until the review of this paper, begun December 12, no pass had run longer than four days" (raised by the drafters). Section 6.7 will say that the bootstrap treats the reviewers arms B to D fix in advance as given, so a comparison speaks for the reviewers chosen (GLM). Section 6.4's sentence on sending by script, which Gemini named the weakest, will say that the Agora will send its own requests by script only after a drawn panel reviews that change.
+- **Kept for the protocol's own file:** restating the caveat on arm B's selection for skill beside the primary result (DeepSeek); comparing the same-lab reviewer per seat as well as against the pooled panel (Gemini); the window for "seeded errors they miss," and what happens if the same-lab reviewer or its alternate fails (GLM).
+- **Noted without change:** That the thresholds still cannot be evaluated from the draft alone (Perplexity): Section 6.7 says they are fixed by the outside party and published before anything is unsealed, and DeepSeek, Gemini, and GLM found the decline sound.
+- **Weakest sentences:** Section 6.9's "We offer the protocol as a seed" (DeepSeek): kept as written. Section 6.4's sentence on sending by script (Gemini): revised. Section 3.5's reason for flagging when unsure (Perplexity): kept, since the reason for an instruction is a judgment and the sentence now says so. Section 6.4's definition of equal resources (GLM): revised.
+- **Deviations:** one, a follow-up question to Perplexity after the round, logged below apart from the answers of record. Gemini and GLM say they used the attached abstract pages of the cited papers.
+- **Next:** the drafters revised, Dan Dodge approved the revision on December 18, and it goes back to the same four in a [twentieth follow-up](./2026-12-18_1_No_Mind_Is_the_Final_Word_aiXiv_paper_twentieth_follow-up.md).
+
+---
+
+*Sanity First.*
