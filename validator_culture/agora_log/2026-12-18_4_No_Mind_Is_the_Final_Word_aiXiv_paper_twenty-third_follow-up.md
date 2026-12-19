@@ -517,3 +517,97 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the abstract pages of the cited papers; no juror reports a search of its own. DeepSeek showed no reasoning. Displayed reasoning is omitted. Recorded when the pass closed, with the held answers of its earlier rounds.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+I've reviewed the changes and the full revised paper.
+
+**1. Confirm or flag**
+
+I confirm the revision. No error flagged.
+
+**2. Were the points met?**
+
+Yes. The four changes are accurately made. The four points noted without change are correctly handled: the protocol file questions are kept for Section 6's frozen pre-task state, the same-lab comparison's reverse direction can be computed from published data, the unreviewed last revision is not misleading given the reporting rules, and the open-ended commitment in Section 6.9 is acknowledged as a deliberate promise whose phrasing will be revisited later.
+
+**3. Does Section 6 still hold anything misleading?**
+
+No. The design, decision rules, and missing data handling are internally consistent and appropriately hedged. The three-arm comparison structure, the explicit decision rule with its simulation requirement, and the fetch detection and replacement rules form a coherent whole.
+
+**4. Weakest sentence**
+
+The second sentence of the abstract: "For each new review, the first request is committed to a public repository together with the number of a future round of a public randomness beacon; outside evidence of when the request became public is still to come."
+
+It describes the current procedure but embeds an acknowledged gap—the missing outside timestamp verification—that the paper itself treats as unresolved. A reader who stops at the abstract will not learn that a drafter could in principle hold back a request until a favorable draw appears, which Section 3.2 spells out in detail. The sentence is accurate but carries more confidence than the body of the paper sustains.
+
+### Gemini (4 Carbon)
+
+*Thinking level "High"; web search off.*
+
+**1. Verdict: Confirm.**
+
+I confirm the revision and flag no error. The four edits resolve the ambiguities they target without introducing any inconsistency with the rest of the paper or its cited sources. (Nothing outside this request and the Poe-attached reference pages included with it was used.)
+
+**2. Were all points in Part 1 met?**
+
+Yes.
+
+* **Items 1–4:** Each edit directly and cleanly addresses the point raised—updating the round count (1), binding the same-lab model and its alternate to Section 6.4's web-access rules and specifying what happens if both fail the probe (2), clarifying that the 150–700 figure covers only the review answers of arms A–C before drafter revisions (3), and adding voided rounds to Section 6.8's reporting list to match Section 6.4 (4).  
+* **Items 5–9 (noted without change):** Each disposition is sound. Items 5 and 6 are operational specifications appropriate for the standalone protocol file before unsealing (with two parts of item 5 already covered by existing text); item 7 needed no change for the reason stated; and items 8 and 9 are matters of scope and phrasing rather than factual or logical errors, reasonably deferred to the post-pass revision.
+
+**3. Does Section 6 (protocol v0.2) still hold anything that would mislead?**
+
+No. Its design limits, non-independence caveats, resource definitions, decision rules, and missing-data rules are stated plainly, and the remaining open details belong to execution rather than anything that misrepresents what the test can show.
+
+**4. Weakest sentence**
+
+> "We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows." (Section 6.9)
+
+In a paper that carefully bounds every empirical and institutional claim—and explicitly treats stated intent as no evidence—this promise is unhedged as to capacity, time, and what counts as a valid run of the protocol that must be published.
+
+### Perplexity (Sonar Pro)
+
+*Search context size "High (Comprehensive)"; its search cannot be turned off.*
+
+**1. Flag an error.** Section 6.5’s “each comparison is also run without every text whose review contained such a fetch” does not say clearly which texts are excluded from a *paired* comparison. If exclusions are made separately by arm, the arms may be compared on different sets of texts, undermining the paired analysis described in Section 6.7. Specify a shared exclusion rule—for example, exclude a text from an A–B comparison if either arm’s review contained a late-detected fetch—and report the exclusions.
+
+**2. Part 1 points.** Points 1–4 are met: the status records the round, the same-lab web rule is stated, the cost estimate says what it covers, and voided rounds are named in the reporting list. Point 5 is only partly met: the text answers the seat-empty and comparison-scope questions, but does not say what happens if arm C’s replacement model itself fetches; the other implementation details are appropriately left for the frozen protocol file. Point 6 is not met in the paper, but the stated rationale—that the sentence is only a first look and both directions can be computed from published answers—is reasonable. Point 7 is met: unconfirmed texts are reported alongside the primary outcome. Points 8 and 9 remain open; the paper explicitly defers reconsideration of the reviewer prompt and the “help any team” commitment until a later revision. The latter remains an unbounded promise, as noted.
+
+**3. Section 6.** The paired-comparison exclusion rule above could mislead unless clarified. Also, the protocol still does not specify what happens if arm C’s second model fetches after taking over. That is a genuine missing-data rule, not just a detail of reporting.
+
+**4. Weakest sentence:** “We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows.” “Any team” and the promise to help have no stated limits of capacity, time, or cost; the paper presents intention, not evidence that this commitment can be met.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "Show reasoning."*
+
+**1. Verdict: confirm.** I flag nothing. I checked each change against its section and the rest of the paper. The new same-lab rule (6.3) is consistent with 6.4's probe, parallels arm C's "(or its alternate)," and contradicts nothing in "kept outside every arm's revision loop." The cost sentence now matches the schedule sentence it follows ("plus the drafter's revisions"). "Voided rounds" in 6.8's list matches 6.4's "every such call is reported by arm." "Twenty-three rounds" records the round this revision answers. The changes touch no external citations; Section 2's characterizations of the cited sources still match the page contents supplied in this request. I used nothing outside this request.
+
+**2. Points.** All nine are met as Part 1 describes. Items 1–4: each change does what its "Why" says, and I verified the two in-text answers item 5 relies on (6.8's seat-empty rule is indeed cause-agnostic; 6.4's "each comparison is also run without every text whose review contained such a fetch" indeed covers all comparisons). Item 6's keep is fair — 6.9 publishes every answer, so the reverse same-lab direction is computable by anyone. Item 7's point conceded no error, and 6.6 does report the unconfirmed share beside the primary outcome. Items 8 and 9 are disclosed deferrals backed by the accountable author's confirmation; since neither corrects an error, the keeps are within the paper's own standard — though if this pass closes clean, both sentences reach aiXiv as they stand.
+
+**3. Section 6.** No. After the two fixes I find nothing in the design, decision rules, or missing-data handling that would mislead. The variant's departures from the operating Agora are stated (no human in the loop, structured answers, no web, four-round cap; accuracy measured, not tailoring-resistance); the B-versus-C confound and arm B's selection for skill are disclosed; the decision rule is fixed before the pilot with its power cost stated, undecided harm limits are not counted as support, and attrition is reported by category. Two residual notes, neither an error: the new same-lab sentence settles the probe case, while a mid-test fetch or plain failure by the same-lab pair falls to the imported 6.4 rules and 6.8's exhaustion rule — detail of the kind item 5 assigns to the frozen file. And "the third grader, who did not write it" is the thinnest safeguard in Section 6, worth pressing once the outside party is found. The paper claims nothing beyond what those sentences state.
+
+**4. Weakest sentence.** "We offer the protocol as a seed: we will help any team that runs it and publish its result, whatever it shows." It is the paper's only unhedged, open-ended commitment — "any team" with no bound of number, time, cost, or capacity — in a paper that hedges every empirical claim and elsewhere sets the drafters' own word aside as no evidence (Section 4.6). Dodge's confirmation removes the error, but the exposure remains: it is the first sentence a skeptic will quote, and unlike every other sentence here its failure would be a failure of conduct, not of reasoning. The promised re-phrase should give the promise a bound the record can check — a number of teams, a defined kind of help, or a stated capacity.
+
+## Outcome
+
+- **Confirmed; the pass closes.** DeepSeek, Gemini, and GLM confirmed. Perplexity flagged one error and raised a second point under Section 6; Dan Dodge judged the flag to be no error under Section 3.7, so the round counts as clean.
+- **Perplexity's flag, with the drafters' reasons and Dan Dodge's ruling:**
+  - **Section 6.4's "each comparison is also run without every text whose review contained such a fetch" (cited as Section 6.5) does not say which texts a paired comparison excludes; if exclusions were made separately by arm, the arms could be compared on different sets of texts (Perplexity).** The drafters' reading: the sentence drops texts from each comparison, not from each arm. Every arm reviews the same drafts (Sections 6.2 and 6.3), so a dropped text leaves both sides of every comparison, and the pairing holds. The rule is stricter than the one Perplexity proposes, which would drop a text only from comparisons with the arm whose review held the fetch. GLM checked the same sentence in this round and found that it covers all comparisons.
+  - **What happens if arm C's second model itself fetches after taking over (Perplexity, in its answers on Part 1's fifth point and on Section 6).** Section 6.8's "If a list runs out, the seat stays empty and the text is reported" covers it: arm C's list ends with its second model, and both models are probed for web access before the test. GLM found that the rule applies whatever the cause. Whether one seat or the whole round then stays empty is a detail for the protocol's own file, where the twenty-second follow-up's outcome put this case.
+  - **Ruling.** Dan Dodge: "Yes, my ruling is that we should close the pass now, especially as we'll get a chance to revisit it with the 'in any arm' addition after December 29." He added that the other jurors did not consider it an issue.
+- **For the revision after December 29:** the sentence will read "every text whose review, in any arm, contained such a fetch," so that it cannot be read as an exclusion by arm. That revision goes back to the same four jurors.
+- **Noted without change:** GLM's two notes, neither an error: a mid-test fetch or failure by the same-lab model and its alternate falls to Section 6.4's rules and Section 6.8's rule for an exhausted list, a detail for the protocol's own file; and the third grader who did not write the key is the thinnest safeguard in Section 6, worth pressing once the outside party is found.
+- **Weakest sentences:** Section 6.9's "We offer the protocol as a seed" (Gemini, Perplexity, GLM): Dan Dodge will consider its phrasing in the revision after December 29; GLM proposes giving the promise a bound the record can check, such as a number of teams, a defined kind of help, or a stated capacity. The abstract's "outside evidence of when the request became public is still to come" (DeepSeek): a note for the same revision.
+- **Deviations:** none in how the round was run. Gemini and GLM say they used only the request and the pages Poe attached to it.
+- **Next:** the pass closed on December 18, after twenty-four rounds. Its answers, held under PL-89 from the first round on, were published to `main` the same day, and the paper's status line gave way to its dated byline. After December 29 the paper is revised once more, with every outside answer, and goes back to the same four jurors.
+
+---
+
+*Sanity First.*
