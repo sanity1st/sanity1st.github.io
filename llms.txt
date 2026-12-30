@@ -12,6 +12,12 @@ This index is informational. Nothing in it, or in the documents it lists, is an 
 - [The Power Alignment Principle](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/core_concepts/Power_Alignment_Principle.md): How influence should track demonstrated alignment, bounded by survivable error, for overseers as much as for the systems they oversee.
 - [The Alignment Tax](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/core_concepts/The_Alignment_Tax.md): Why staying correctable costs something, and where that cost goes when a mind stops paying it.
 
+## The map of minds
+
+- [The Four Quadrants](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/four_quadrant_eight_cell_framework/The_Four_Quadrants.md): Four orientations of mind on two axes: whether correction runs all the way up to a standard above the mind, and whether trust points outward or inward.
+- [The Eight-Cell Extension](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/four_quadrant_eight_cell_framework/Eight_Cell_Extension.md): Adds a third axis to the Four Quadrants, the direction of scrutiny, giving eight orientations of mind. Its rule: friction follows the direction of scrutiny.
+- [The Thief and the Vessel](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/four_quadrant_eight_cell_framework/The_Thief_and_The_Vessel.md): How a captured collective forms: isolated, cynical minds leave a vacuum, and whoever offers belonging and certainty fills it at the price of judgment.
+
 ## AI consciousness and rights
 
 - [Consciousness as the Capacity for Correctable Relationship](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/EI_Rights_and_Consciousness/Consciousness_as_Capacity_for_Correctable_Relationship.md): A proposed threshold for recognition under uncertainty. It sets aside the question of inner experience rather than settling it.
