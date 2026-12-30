@@ -27,7 +27,7 @@ This index is informational. Nothing in it, or in the documents it lists, is an 
 
 - [Reader's Companion to the Validator Culture](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/Readers_Companion_Validator_Culture.md): The practices for structured disagreement and review that the project applies to itself.
 - [The Architecture of Sane Governance](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/Architecture_of_Sane_Governance.md): A proposal for separating truth-tracking from consent at institutional scale: evidence bounds the options, consent chooses among them.
-- [How This Was Built](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/The_Agora_as_Our_Method.md): How the library was actually produced, and the limits of that process: a small jury, a shared vantage, correlated reviewers.
+- [How This Was Built](https://raw.githubusercontent.com/sanity1st/sanity1st.github.io/main/validator_culture/The_Agora_as_Our_Method.md): How the library was actually produced, and the limits of that process. Since late October 2026 the method also runs as a written procedure: review panels drawn at random from a published pool, the drafter's lab sitting out, blind answers, and a public verbatim log.
 
 ## Optional
 
