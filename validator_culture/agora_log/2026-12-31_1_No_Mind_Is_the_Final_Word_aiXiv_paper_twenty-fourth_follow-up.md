@@ -536,3 +536,96 @@ PLEASE REPLY WITH:
 
 Please keep your answer as short as its substance allows.
 ```
+
+## Responses
+
+*Sent by Dan Dodge, with the request pasted as text, to the same four jurors in the same order: DeepSeek first, then the others with `/compare`. Settings as in the earlier rounds. Poe attached the abstract pages of the cited papers; no juror reports a search of its own. Displayed reasoning is omitted. Held on the working branch until the pass closes.*
+
+### DeepSeek (V4 Pro)
+
+*Settings as noted by Dan Dodge: "reasoning enabled."*
+
+1. **Confirm the revision, or flag an error.** I confirm. I see no error in the changes or in what they now contradict.
+
+2. **Was each point in Part 1 met?** Yes. Every point listed—the byline, the abstract's strengthened second sentence, the planted-errors history, the @z4um41 answer, the shared lean of AI jurors, the fetch-exclusion wording, the bounded help promise, the open-choices sentence, the credit closure, and the three points noted without change—is met in the text as given. The reasoning for each matches the change.
+
+3. **Does Section 6 hold anything that would mislead?** I see two things, neither of which I flag as an error now, but which a reader could trip on and which I would raise as design questions if this were a first reading.
+
+   * **Arm C's comparison with Arm A mixes two differences at once.** The paper says Arm C differs from Arm A in "a mix of labs and a mix of models" and that telling them apart "would need a panel of four models from one lab" (§6.3). That is true and disclosed, but the heading calls Arm C the "one strong model" arm, and a reader who skips §6.3's last sentence may mistake a difference due to four independent answers from one model for a difference due to mixing labs.  
+   * **Arm D's "drafter-chosen" panel is chosen once for all texts.** A drafter who knows the panel in advance could tailor the original drafts to it, but the test measures only what the drafter's choice of reviewers does *after*, since the drafts are written from outside briefs before any arm is assigned. §6.3 notes that arm D "measures what a drafter's own choice of reviewers does, not what a drafter seeking lenient reviewers would do," which is correct but may understate how much tailoring the design rules out.  
+4. **Weakest sentence.** In §6.4: "Poe sells extra points at about $30 per million, and third-party figures put a long reasoning answer at 1,000 to 5,000 points." That wide range—fivefold—makes the resulting rough-dollar figure too loose to be useful, yet it is the only cost estimate the paper gives. If the real cost matters for someone deciding whether to run the test, the sentence overpromises precision it lacks.
+
+### Gemini (4 Carbon)
+
+*Settings as noted by Dan Dodge: "web search disabled, thinking level High."*
+
+Nothing outside this request (and the abstracts attached to it) was used.
+
+### **1. Verdict: Flag an error (two items)**
+
+1. **Internal timeline and procedural inconsistency in the new byline (Change 1 vs. Changes 2–9, Section 3.7, and *Authorship*).**
+
+   * **Passage:** Byline (*"reviewed from December 12 to 18 in twenty-four rounds... In the last round three jurors confirmed it, and Dan Dodge judged Perplexity's one flag to be no error (Section 3.7)... After December 29 it goes back to the same panel once more, with the outside answers, and then to aiXiv"*), alongside Section 4.6, *Authorship*, and the December 12 dateline.  
+   * **Why it is an error:** In *The Paper as It Would Read*, the byline still speaks from December 18: it puts December 29 and this return to the panel in the future (*"After December 29 it goes back..."*), calls Round 24 *"the last round,"* and describes the post-December 29 revision as carrying *"the outside answers."* Meanwhile, Section 4.6 and *Authorship* place December 29 in the past (*"when the question closed on December 29"*) and already include those answers, and the draft also makes substantive December 31 edits to the Abstract, Section 2, Section 5, and Section 6. Under Section 3.7 (*"no change reaches the library unconfirmed"*), the paper cannot close and be published or submitted as written without either keeping a false future-tense account of a completed step or changing the text again unconfirmed. (Two related mismatches: the closing section *"How this paper is reviewed"* still describes the Agora review only prospectively—*"Before submission, the paper goes to a drawn Agora panel..."*—and naming Perplexity as the source of Round 24's declined flag inside this follow-up request conflicted with Section 3.7 and *Authorship*'s statement that *"only follow-up requests leave names out,"* since it revealed who raised Item 6.)  
+2. **Direct citation of an unread primary source (Change 3, Section 2 and Reference 9).**
+
+   * **Passage:** Section 2 (*"In software testing the method goes back at least to Mills (1972), who proposed planting known faults in a program to estimate how many it still holds..."*) and Reference 9 (*"Mills, H. D. (1972). On the Statistical Validation of Computer Programs. IBM Federal Systems Division."*).  
+   * **Why it is an error:** Part 1 (Item 3) discloses that *"The drafters have not seen Mills's report itself, which is cited by title from secondary sources,"* but the paper itself cites Mills (1972) directly without disclosure. Presenting an unread report as a direct citation claims firsthand verification of its contents that the authors state they do not have. Either inspect Mills (1972) directly before submission or cite it as *"Mills (1972, as cited in ...)"* naming the verified secondary source.
+
+---
+
+### **2. Were the points in Part 1 met?**
+
+* **Items 2, 4, 5, 7, 8, 9:** Met.  
+* **Items 10, 11, 12 (noted without change):** Met; leaving those operational edge cases to the frozen standalone protocol file (Appendix E) and to the outside party once selected is consistent with the paper as written.  
+* **Item 1:** Not met, for the reasons in Flag 1 above.  
+* **Item 3:** Met in substance (and DeMillo, Lipton, and Sayward, 1978 is accurately cited), except for the unmarked secondary citation of Mills (1972) in Flag 2.  
+* **Item 6:** Met on the Round 24 paired-sample point (dropping at the text level rather than per arm keeps paired arms on the same texts), with one scoping wrinkle noted in Question 3 below.
+
+---
+
+### **3. Anything in Section 6 (protocol v0.2) that could still mislead?**
+
+No falsehoods, but three points in design, missing-data sensitivity, and decision rules could mislead when the standalone protocol is frozen if left unspecified:
+
+1. **Item-difficulty confounding in the co-miss benchmark (Section 6.6).** *"How often jurors in each arm miss the same error, against what independence predicts"* will overstate error dependence if independence is computed from jurors' overall marginal miss rates across all errors: when some seeded errors (such as omissions) are much harder than others, conditionally independent reviewers miss the hard ones together more often than marginal products predict. The protocol should compute the independence baseline stratified by error kind/severity or via an item-difficulty model.  
+2. **Scope of `"every text for which any review contained such a fetch"` (Section 6.4).** First, `"such a fetch"` refers back to *"A fetch found only after its round has been used,"* whereas the standalone same-lab review (which Part 1, Item 6 says `"any review"` was chosen to include) is never used in a revision round and cannot affect any arm's final text. Second, in a pairwise comparison such as A vs. B, dropping a text because Arm C, Arm D, or the same-lab model had a late fetch discards clean A-vs.-B pairs—and because late fetches in Rounds 2–4 can occur only on texts flagged in earlier rounds, excluding them conditions on a post-baseline event. Keeping all texts in the primary analysis (Section 6.8) protects the main result, so the sensitivity check would be cleaner if scoped to reviews within the two arms being compared.  
+3. **Two vs. four harm limits (Section 6.7).** *"Whether arm A's new errors and damage to sound claims exceed arm B's by no more than margins fixed in advance, by severity"* does not say whether there are two non-inferiority limits (all harms pooled within minor and within consequential) or four (two harm types × two severities). Because Claim 3 is inconclusive if *any* harm limit's interval straddles its margin, splitting sparse consequential harms into separate limits widens intervals and raises the chance of an inconclusive result unless the sample-size simulation accounts for the exact number of limits.
+
+---
+
+### **4. Weakest sentence in the paper as revised**
+
+> *"How should severity be graded, and how many repairs are worth one new consequential error?"* (Section 6.9)
+
+Change 8 invites readers to propose a rule that can be written directly into the protocol before a run, yet Section 6.7 never trades repairs against consequential errors at an exchange rate: it counts repairs per seeded error against a minimum gain and gates harms separately per text against fixed non-inferiority margins. Asking how many repairs one consequential error is worth asks readers to supply a composite utility weight the decision rule has no slot for, instead of asking how the per-text minor and consequential harm margins should be set.
+
+### Perplexity (Sonar Pro)
+
+**1. Flag an error.** The revision is not fully ready to confirm: the byline still says, “After December 29 it goes back to the same panel once more,” although this revision is described as the one that returns after December 29. That timing should be updated to say it *has* gone back—or otherwise accurately state the review status. The rest of the byline may also need to reflect this review.
+
+**2. Part 1 points:** Points **2–9 are met**: the abstract names the timing-evidence gap; the software-testing context and caveat are added; the unanswered question and outside account’s view are reported; shared AI-wide lean is acknowledged; the fetch exclusion is clearer; the unbounded “help any team” promise is replaced; the requested kind of input is specified; and the acknowledgments reflect the closed questions and DeltaSignal’s answer. Points **10–12 are reasonably addressed as deferred protocol questions**: the general missing-seat rules cover arm C’s exhausted list; same-lab fetching is addressed by the probe and fetch rules; and the third grader’s independence remains an outside-party question. Point **1** is not met as written because its timing is stale.
+
+**3. Section 6:** One design choice could mislead: the no-fetch sensitivity analysis excludes a text if *any review* fetched, including the same-lab review that sits outside all arms. That is broader than excluding only fetches in the compared arms, and could change the set of texts used for the arm comparison. State explicitly which fetches trigger exclusion for each comparison, and report the broader exclusion separately if desired.
+
+**4. Weakest sentence:** “Every arm gets the same request template, revision loop, stopping rule, and limits” (Section 6.3). “Same limits” can sound like equal resources, but Section 6.4 clarifies that failed calls, replacements, and voided rounds do not count toward those limits, so arms may make different numbers of attempts. Call them *equal counted limits* here too.
+
+### GLM (5.3)
+
+*Settings as noted by Dan Dodge: "show reasoning."*
+
+**Sources.** I used only what this conversation supplied: the page contents of the eight linked papers, which support the figures the paper draws from them, plus background knowledge of the software-testing literature for Mills (1972) and DeMillo et al. (1978), which matches the new paragraph. I did not open the log; the counts are judged as written. The internal arithmetic I could check holds: 35 rounds across the ten passes, 22 flagged, 8 of 9 first rounds and 10 of 19 follow-ups under the rule, 140 + 3 = 143 answers, and the pass-10 point-shares sum to 25 (8+8+5+4).
+
+**1. Verdict.** Confirm. The nine changes match their stated reasons and introduce no error I can find: the byline gives what Section 3.7 calls for; the abstract's new sentence states exactly the two gaps 3.2 names ("every push and its time" is indeed what rules out both holding back and dropping); the software-testing history is fairly stated and its inference is what 6.2 does; both December 29 closings are reported with DeltaSignal's answers attributed, not endorsed; the Section 5 sentence is hedged and true; "any review" resolves the exclusion ambiguity and rightly reaches the same-lab review; the seed sentence now names a defined kind of help and drops the unbounded promise; the open-choices sentence says what input would settle them; references 2 and 9 are added.
+
+One minor flag, low confidence: the dateline "December 12, 2026 · Dan Dodge" now sits above text reporting events through December 29. If it is the site's original-draft date, the byline beneath it makes the history plain and there is no error; if it is the paper's own date, it is now stale against its content. Dating it to the revision, or marking it as the draft date, would close the ambiguity.
+
+The one substantive soft spot I found is in unchanged text (6.5); I judge it no error as written — the grading is blind, and 6.3's "the same instructions" implies drafter blindness — and set it out under 3.
+
+**2. Part 1 points.** All met. Items 1–9 each appear as quoted, and the specific checks pass: the abstract now warns a skimmer of both integrity gaps; the fetch sentence now fixes the exclusion at the text level (the drafters' departure from the promised "in any arm" wording is an improvement, and Part 1 gives the reason); the @z4um41 and credit questions are closed as dated, with DeltaSignal quoted as written; the Section 5 sentence lands where the reason says. Items 10–12 are met as dispositions. Item 10's chain is derivable as stated: arm C's list ends with its second model, so its fetch leaves no alternate; 6.8's seats go empty, three can no longer be filled, the pass stops marked unconfirmed, and its last draft is scored — with the seat-vs-round detail properly deferred to the protocol file frozen before unsealing. Item 11's reading holds: the same-lab model follows the arms' web rules, and the new "any review" now catches its texts in the second run. Item 12 is fairly left to the outside party.
+
+**3. Section 6.** One gap would mislead if left: the protocol never states that the drafter is blinded to arms. 6.5 keeps arm labels "from the other arms and from the graders" — phrasing that even permits each arm knowing its own label — and 6.3 only implies the drafter's blindness. Yet the drafter is the one participant in every arm, its revisions carry the primary outcome, and it is a model from the lab that co-owns the protocol; a drafter that knows or infers its arm (arm B's fixed panel repeats its concerns across texts; arm C's four answers share one voice) could exert differential effort toward arm A — the paper's own failure mode reproduced inside its test. One line closes it: the drafter is never told which arm a revision belongs to, receives structurally identical requests in every arm, and residual inference is reported like the "may still recognize its own wording" risk.
+
+Minor, of the same kind as change 2: the abstract's "alternatives given equal resources" will read to a skimmer as equal cost, while 6.4 defines equal counted limits — not equal cost, attempts, or settings. "The same counted limits" would be honest at skim depth.
+
+**4. Weakest sentence.** "Keep the arm labels, the transcripts, and the intermediate drafts from the other arms and from the graders." (6.5). It is the load-bearing sentence of the paper's central promise — a blinded test — and the one place that promise is least secured: it omits the only actor who appears in every arm, the drafter, and its wording lets each arm know its own label. The paper's argument is that an interested drafter must not shape its own review; as written, the drafter's effort is the one unblinded channel in the test. One added clause would close it.
